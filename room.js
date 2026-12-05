@@ -108,7 +108,7 @@ const KIT = [
   { title: 'Video editing', accent: '#5B8CFF', tags: ['Premiere Pro', 'After Effects', 'DaVinci Resolve', 'CapCut'],
     skills: ['Storytelling cuts', 'Color grading', 'Motion graphics', 'Sound design', 'Music sync', 'AI video', 'Podcasts', 'Documentaries'] },
   { title: 'Content creation', accent: '#F5B95B', tags: ['Photoshop', 'Canva', 'Buffer', 'Notion'],
-    skills: ['Hooks & scripts', 'Shooting & directing', 'Lighting setups', 'Short-form strategy', 'Thumbnails', 'Captions', 'Posting calendars'] },
+    skills: ['Hooks & scripts', 'Shooting & directing', 'Lighting setups', 'Campaigns', 'Content strategy', 'Thumbnails', 'Captions', 'Posting calendars'] },
   { title: 'Code', accent: '#9CC0FF', tags: ['VS Code', 'Visual Studio', 'GitHub', 'Claude', 'Python', 'JavaScript', 'C++', 'OpenGL', 'HTML', 'CSS'],
     skills: ['TypeScript', 'Node.js', 'SQL', 'Three.js', 'Web design', 'Full-stack apps', 'Real-time systems', '3D graphics'] }
 ];
@@ -217,7 +217,7 @@ const cvC = canvasTex(600, 840);
   const x = cvC.ctx;
   x.fillStyle = '#f7f5f0'; x.fillRect(0, 0, 600, 840);
   x.fillStyle = '#0b1224'; x.font = '800 46px Unbounded, Archivo, sans-serif'; x.fillText('EYAD ZEIN', 44, 96);
-  x.fillStyle = '#3b6bff'; x.font = '600 20px JetBrains Mono, monospace'; x.fillText('EDITOR · CREATOR · DEVELOPER', 44, 132);
+  x.fillStyle = '#3b6bff'; x.font = '600 20px JetBrains Mono, monospace'; x.fillText('SOFTWARE ENG · CREATOR · EDITOR', 44, 132);
   x.fillStyle = '#3b6bff'; x.fillRect(44, 156, 512, 4);
   let y = 200;
   [['EXPERIENCE', 6], ['EDUCATION', 2], ['SKILLS', 3]].forEach(([h, n]) => {
@@ -228,7 +228,7 @@ const cvC = canvasTex(600, 840);
   cvC.t.needsUpdate = true;
 }
 add(RB(CVW + 0.04, CVH + 0.04, 0.02, 0.006), M(0x14161d, 0.45, 0.4), 0, 0, -0.005, cvG);
-const cvPaper = add(new THREE.PlaneGeometry(CVW, CVH), new THREE.MeshStandardMaterial({ map: cvC.t, roughness: 0.85, emissive: 0xffffff, emissiveIntensity: 0.06 }), 0, 0, 0.0065, cvG);
+const cvPaper = add(new THREE.PlaneGeometry(CVW, CVH), new THREE.MeshStandardMaterial({ map: cvC.t, color: 0xaaa69e, roughness: 1 }), 0, 0, 0.0065, cvG);
 cvPaper.userData = { kind: 'cv' };
 add(RB(0.06, 0.02, 0.012, 0.004), M(0x9aa6c2, 0.3, 0.8), 0, CVH / 2 + 0.012, 0.012, cvG);   // little clip
 
@@ -661,19 +661,32 @@ const ease = t => t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
 function flyTo(to, ms, done) {
   fly = { from: { pos: pose.pos.clone(), tgt: pose.tgt.clone() }, to, t0: performance.now(), ms: reduce ? 1 : ms, done };
 }
-const CV_HTML = `<header class="cv-h"><h2>Eyad Zein</h2><p class="cv-role">Video editor · Content creator · Developer</p><p class="cv-contact"><a href="mailto:eyadzeinbuisness@gmail.com">eyadzeinbuisness@gmail.com</a><a href="https://wa.me/201205162798" target="_blank" rel="noopener">+20 120 516 2798</a><a href="https://www.instagram.com/eyadzein32/" target="_blank" rel="noopener">@eyadzein32</a><a href="https://www.linkedin.com/in/eyad-zein-056952198/" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/Eyadzein32" target="_blank" rel="noopener">GitHub</a></p></header>
-<section><h3>Profile</h3><p>Nine years of video editing and six years making content for social media. I plan, shoot, cut, grade and add the motion graphics myself. I'm also an engineering student at the German University in Cairo, and I build web apps and 3D graphics.</p></section>
+const CV_HTML = `<header class="cv-h"><h2>Eyad Zein</h2><p class="cv-role">Software engineering student · Content creator · Video editor</p><p class="cv-contact"><a href="https://wa.me/201205162798" target="_blank" rel="noopener">(+20) 120 516 2798</a><a href="mailto:eyadzeinbuisness@gmail.com">eyadzeinbuisness@gmail.com</a><a href="https://www.linkedin.com/in/eyad-zein-056952198/" target="_blank" rel="noopener">LinkedIn</a><a href="https://www.instagram.com/eyadzein32/" target="_blank" rel="noopener">Instagram</a><a href="https://github.com/Eyadzein32" target="_blank" rel="noopener">GitHub</a></p></header>
+<section><h3>Profile</h3><p>Passionate and creative software engineering student with a strong background in tech content creation, video editing and digital marketing. Known for blending technical skills with storytelling to produce engaging content across platforms. Experienced in both freelance and corporate environments, with a track record of delivering impactful visuals and strategies that drive engagement. A proactive team player with a sharp eye for detail and a drive to keep learning and creating.</p></section>
+<section><h3>Education</h3>
+<div class="cv-job"><h4>B.S. in Software Engineering · German University in Cairo (GUC)</h4><span>Oct 2024 – present</span></div>
+<div class="cv-job"><h4>El Quds International School · American Diploma</h4><span>2014 – 2024</span></div></section>
 <section><h3>Experience</h3>
-<div class="cv-job"><h4>Freelance video editor &amp; content creator</h4><span>9 years</span><p>Reels, long-form YouTube, podcasts, documentaries and AI video for brands in Egypt. Clients include Paragon Developments, Glassroom, Tecno, Catch Egypt, EverGold, Build Hardware Store and Zataa.</p></div>
-<div class="cv-job"><h4>Paragon Developments</h4><span>Video &amp; marketing content</span><p>Edit reels and marketing videos for the developer's projects. Built Paragon Studio, the team's app for planning, approving and auto-posting content.</p></div>
-<div class="cv-job"><h4>Glassroom</h4><span>Reels</span><p>Edit the brand's reels in Premiere Pro and After Effects, keeping one visual system across every piece.</p></div>
-<div class="cv-job"><h4>Zataa</h4><span>Shoot &amp; edit</span><p>Filmed and edited testimonial reels and educational product videos.</p></div>
-<div class="cv-job"><h4>Build Hardware Store</h4><span>Product reels</span><p>Product reels edited in Premiere Pro.</p></div>
-<div class="cv-job"><h4>Developer · Bagha OS</h4><span>For Bagha Store, with AuraCode</span><p>Built the full platform for a car-care garage: the customer site and booking, plus the admin system with orders, POS, CRM, inventory, accounting, payroll and AI assistants.</p></div>
-</section>
-<section><h3>Education</h3><div class="cv-job"><h4>German University in Cairo</h4><span>Engineering student</span><p>Coursework includes data structures and algorithms, databases, computer graphics, computer networks and media engineering.</p></div></section>
-<section><h3>Skills</h3><p class="cv-tags"><span>Premiere Pro</span><span>After Effects</span><span>DaVinci Resolve</span><span>Photoshop</span><span>Canva</span><span>Color grading</span><span>Motion graphics</span><span>Sound design</span><span>Shooting &amp; lighting</span><span>JavaScript</span><span>TypeScript</span><span>Python</span><span>C++ / OpenGL</span><span>Node.js</span><span>SQL</span><span>Three.js</span></p></section>
-<section><h3>Languages</h3><p>Arabic (native) · English</p></section>`;
+<div class="cv-job"><h4>Co-founder &amp; CEO · Darsify Education</h4><span></span><ul><li>Co-founded an education technology platform focused on simplifying teaching and learning management.</li><li>Lead product vision and development priorities for tools supporting classes, payments, attendance, assessments and student progress.</li></ul></div>
+<div class="cv-job"><h4>Co-founder &amp; CEO · AuraCode</h4><span></span><ul><li>Co-founded AuraCode and lead its business direction, operations and strategic planning.</li><li>Coordinate product development, branding and client-facing initiatives.</li></ul></div>
+<div class="cv-job"><h4>Content creator &amp; video editor (freelance contract) · Glassroom Podcast Production</h4><span>Aug 2026 – present</span><ul><li>Create and edit podcast content, including long-form episodes and short-form clips for digital platforms.</li><li>Develop engaging visual storytelling through pacing, audio refinement, captions and post-production.</li><li>Collaborate on content planning and production workflows to keep a consistent publishing schedule.</li></ul></div>
+<div class="cv-job"><h4>Content creator / creative (part time) · Paragon Developments</h4><span>Aug 2025 – present</span><ul><li>Develop and refine digital content consistent with Paragon's brand identity.</li><li>Plan and execute social media campaigns, including reels, carousel posts and static visuals.</li><li>Write and edit marketing copy aligned with the brand's pillars: Community, Design, Technology and Sustainability.</li><li>Work with the marketing team on creative strategies and campaign execution.</li><li>Produced viral social media content that significantly boosted audience interaction.</li></ul></div>
+<div class="cv-job"><h4>UGC creator (freelance) · OG-Bees</h4><span>Nov 2025 – present</span><ul><li>Produce high-performing UGC videos focused on engagement and conversion.</li><li>Create short-form content optimized for Reels, TikTok and Shorts.</li><li>Manage full production: concept, shooting, editing and post-production.</li><li>Work with brands to deliver content aligned with their marketing goals.</li></ul></div>
+<div class="cv-job"><h4>Freelancer · Self-employed</h4><span>2020 – present</span><ul><li>Video editor, graphic designer and videographer for clients across different industries.</li><li>Created tech content for social media, building a personal brand and growing audience engagement.</li><li>Produced videos for products, places and UGC from concept to post-production.</li><li>Delivered high-quality visuals tailored to digital marketing and branding strategies.</li></ul></div></section>
+<section><h3>Courses</h3>
+<div class="cv-job"><h4>Concepts of Computer Programming (Prolog, Haskell, C) · GUC</h4><span>Mar – Jun 2025</span></div>
+<div class="cv-job"><h4>Algorithmic Toolbox · Coursera</h4><span>Aug – Sep 2025</span></div>
+<div class="cv-job"><h4>Motion Graphics · Self-learned</h4><span>Mar 2022 – May 2023</span></div>
+<div class="cv-job"><h4>C# Programming · Self-learned</h4><span>Jul – Sep 2021</span></div>
+<div class="cv-job"><h4>Video Editing · Self-learned</h4><span>Jun – Aug 2019</span></div></section>
+<section><h3>Skills</h3><p class="cv-tags"><span>Adobe Premiere Pro</span><span>After Effects</span><span>CapCut</span><span>DaVinci Resolve</span><span>UGC</span><span>Videography</span><span>Video editing</span><span>Visual Studio</span><span>Python</span><span>Java</span><span>C</span><span>C#</span><span>Prolog</span><span>Haskell</span></p></section>
+<section><h3>Languages</h3><p>Arabic (native) · English (advanced) · German (beginner)</p></section>
+<section><h3>Extra-curricular</h3>
+<div class="cv-job"><h4>Graphics &amp; marketing member · Insider Club, GUC</h4><span>Oct 2025 – present</span><p>Designed visual content and supported marketing campaigns, event promotions and brand-aligned content.</p></div>
+<div class="cv-job"><h4>Content creator, event coverage · EGYcon Summer Cosplay</h4><span>Sep 2023</span><p>Produced event coverage content focused on cosplay and fan engagement.</p></div>
+<div class="cv-job"><h4>Event participant · EGYcon X</h4><span>Sep 2023</span><p>Annual event on Japanese culture and gaming, featuring tech organizations like Samsung, Intel and MSI.</p></div>
+<div class="cv-job"><h4>Grant recipient &amp; project competitor · Ebhar Misr</h4><span>Sep 2022</span><p>Awarded a grant for gifted students; competed with a low-cost 3D printer project priced at $120. Supported by the Crédit Agricole Egypt Foundation, Education First Foundation, Ministry of Education and Ministry of Social Solidarity.</p></div>
+<div class="cv-job"><h4>MUN organizer · El Quds International School</h4><span>Nov 2023</span><p>Organized and facilitated school MUN conferences on global issues.</p></div></section>`;
 // the screen view: the portfolio page runs inside the monitor
 const sv = document.createElement('div');
 sv.className = 'screen-view';
@@ -737,9 +750,10 @@ function enterKit() {
 // the CV: zoom to the frame, then the real, scrollable CV sits on the paper
 const cvView = document.createElement('div');
 cvView.className = 'cv-view';
-cvView.innerHTML = '<article class="cv-paper" tabindex="0" aria-label="Eyad Zein CV">' + CV_HTML + '</article><div class="sv-bar"><button type="button" class="sv-back">← Back to the room</button><span class="sv-hint">Scroll the page</span><a class="sv-full" href="mailto:eyadzeinbuisness@gmail.com">Email me ↗</a></div>';
+cvView.innerHTML = '<article class="cv-paper" tabindex="0" aria-label="Eyad Zein CV">' + CV_HTML + '</article><div class="sv-bar"><button type="button" class="sv-back">← Back to the room</button><span class="sv-hint">Scroll the page</span><a class="sv-full" href="Eyad_Zein_CV.pdf" download>Download PDF ↓</a></div>';
 section.appendChild(cvView);
 const cvBox = cvView.querySelector('.cv-paper'), cvBar = cvView.querySelector('.sv-bar');
+{ const dl = cvView.querySelector('a[download]'); dl.hidden = true; fetch(dl.href, { method: 'HEAD' }).then(r => { dl.hidden = !r.ok || !/pdf/.test(r.headers.get('content-type') || ''); }).catch(() => {}); }
 function enterCv() {
   if (fly || view || root.dataset.mode !== 'home') return;
   pop.hidden = true; showBubble(null); setHover(null);
