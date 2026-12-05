@@ -32,7 +32,7 @@ renderer.toneMappingExposure = 1.55;
 const scene = new THREE.Scene();
 scene.background = new THREE.Color(0x03050a);
 scene.fog = new THREE.Fog(0x03050a, 6, 13);
-const camera = new THREE.PerspectiveCamera(38, 1, 0.05, 40);
+const camera = new THREE.PerspectiveCamera(38, 1, 0.08, 30);
 
 // ---------- helpers ----------
 const RB = (w, h, d, r = 0.02, s = 3) => new RoundedBoxGeometry(w, h, d, s, Math.min(r, w / 2 - 1e-3, h / 2 - 1e-3, d / 2 - 1e-3));
@@ -47,7 +47,7 @@ const canvasTex = (w, h) => { const c = document.createElement('canvas'); c.widt
 // ---------- room shell ----------
 const floor = add(new THREE.PlaneGeometry(16, 12), M(0x1a1d27, 0.55, 0.12));
 floor.rotation.x = -Math.PI / 2;
-const rug = add(new THREE.CircleGeometry(1.5, 64), M(0x1a2442, 0.95), 0.2, 0.003, 1.1);
+const rug = add(new THREE.CircleGeometry(1.5, 64), M(0x1a2442, 0.95), 0.2, 0.006, 1.1);
 rug.rotation.x = -Math.PI / 2;
 add(new THREE.PlaneGeometry(16, 6), M(0x262d44, 0.9), 0, 3, -0.86);
 const lwall = add(new THREE.PlaneGeometry(12, 6), M(0x232a3e, 0.9), -3.4, 3, 2);
@@ -440,7 +440,7 @@ head.children.forEach(m => { if (m.isMesh) m.userData = {}; });
   const plant = (x, z, h, sc = 1) => {
     const g = new THREE.Group(); g.position.set(x, 0, z); g.scale.setScalar(sc); scene.add(g);
     add(new THREE.CylinderGeometry(0.17, 0.13, 0.36, 24), pot, 0, 0.18, 0, g);
-    add(new THREE.CylinderGeometry(0.155, 0.155, 0.02, 24), M(0x2a1d14, 0.9), 0, 0.35, 0, g);
+    add(new THREE.CylinderGeometry(0.15, 0.15, 0.02, 24), M(0x2a1d14, 0.9), 0, 0.335, 0, g);
     for (let i = 0; i < 14; i++) {
       const a = i * 2.4, r = 0.04 + (i % 4) * 0.025, y = 0.4 + (i / 14) * h;
       const stem = add(new THREE.CylinderGeometry(0.006, 0.008, y - 0.33, 5), M(0x24432c, 0.8), Math.cos(a) * r * 0.5, 0.33 + (y - 0.33) / 2, Math.sin(a) * r * 0.5, g);
@@ -473,7 +473,7 @@ head.children.forEach(m => { if (m.isMesh) m.userData = {}; });
   add(RB(1.15, 0.035, 0.12, 0.01), M(0xd9dce4, 0.5), 0, -0.68, 0.06, win);
   // low cabinet under the tools wall, with a speaker, a 3D printer and a camera bag
   add(RB(1.25, 0.56, 0.4, 0.02), darkWood, 2.15, 0.28, -0.62);
-  [1.85, 2.45].forEach(x => { add(RB(0.58, 0.24, 0.01, 0.004), wood, x, 0.4, -0.415); add(RB(0.58, 0.24, 0.01, 0.004), wood, x, 0.14, -0.415); add(RB(0.12, 0.012, 0.012, 0.004), M(0x9aa6c2, 0.3, 0.8), x, 0.42, -0.405); add(RB(0.12, 0.012, 0.012, 0.004), M(0x9aa6c2, 0.3, 0.8), x, 0.16, -0.405); });
+  [1.85, 2.45].forEach(x => { add(RB(0.58, 0.24, 0.01, 0.004), wood, x, 0.4, -0.408); add(RB(0.58, 0.24, 0.01, 0.004), wood, x, 0.14, -0.408); add(RB(0.12, 0.012, 0.012, 0.004), M(0x9aa6c2, 0.3, 0.8), x, 0.42, -0.405); add(RB(0.12, 0.012, 0.012, 0.004), M(0x9aa6c2, 0.3, 0.8), x, 0.16, -0.405); });
   const printer = new THREE.Group(); printer.position.set(1.78, 0.56, -0.62); scene.add(printer);
   add(RB(0.28, 0.03, 0.26, 0.006), M(0x1a1d25, 0.5, 0.4), 0, 0.015, 0, printer);
   [[-0.12, -0.11], [0.12, -0.11]].forEach(([x, z]) => add(new THREE.BoxGeometry(0.02, 0.34, 0.02), M(0x9aa6c2, 0.35, 0.8), x, 0.2, z, printer));
@@ -500,6 +500,67 @@ head.children.forEach(m => { if (m.isMesh) m.userData = {}; });
   add(RB(0.05, 0.5, 0.025, 0.008), M(0x2a1d14, 0.5), 0, 0.88, 0.03, gtr);
   add(RB(0.08, 0.12, 0.03, 0.01), M(0x2a1d14, 0.5), 0, 1.17, 0.03, gtr);
   [-1, 1].forEach(s => add(new THREE.CylinderGeometry(0.006, 0.006, 0.35, 6), standMat, s * 0.1, 0.17, 0.08, gtr).rotation.z = s * 0.5);
+}
+
+// ---------- the right side: a wall, a bookcase, a reading chair and a floor lamp ----------
+{
+  const rwall = add(new THREE.PlaneGeometry(12, 6), M(0x232a3e, 0.9), 3.6, 3, 2); rwall.rotation.y = -Math.PI / 2;
+  const oak = M(0x3a2a1e, 0.65, 0.05), shelfDark = M(0x15171f, 0.6, 0.2);
+  // bookcase against the right wall
+  const bc = new THREE.Group(); bc.position.set(3.4, 0, 1.15); bc.rotation.y = -Math.PI / 2; scene.add(bc);
+  add(RB(1.0, 1.9, 0.34, 0.02), shelfDark, 0, 0.95, -0.02, bc);
+  const BOOK = [0x5b8cff, 0xf5b95b, 0xe8ecf3, 0x2f6a43, 0x9c3b3b, 0x3a2f55, 0xc9a66b, 0x1d3a8a];
+  let seed = 7; const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+  [0.12, 0.5, 0.88, 1.26, 1.64].forEach((y, r) => {
+    add(RB(0.94, 0.025, 0.3, 0.005), oak, 0, y, 0.0, bc);
+    if (r === 4) return;
+    let x = -0.44;
+    while (x < 0.4) {
+      if (r === 1 && x > 0.05) { // a camera, a lens and a small figure on this shelf
+        add(RB(0.13, 0.085, 0.07, 0.014), M(0x1a1d25, 0.45, 0.3), 0.18, y + 0.055, 0.03, bc);
+        add(new THREE.CylinderGeometry(0.032, 0.034, 0.07, 20), M(0x0d0f14, 0.4, 0.4), 0.18, y + 0.055, 0.09, bc).rotation.x = Math.PI / 2;
+        add(new THREE.CylinderGeometry(0.035, 0.035, 0.11, 20), M(0x0d0f14, 0.4, 0.4), 0.34, y + 0.068, 0.02, bc);
+        break;
+      }
+      const w = 0.03 + rnd() * 0.035, h = 0.2 + rnd() * 0.12, lean = x > 0.3 ? -0.25 : 0;
+      const b = add(RB(w, h, 0.2, 0.004), M(BOOK[Math.floor(rnd() * BOOK.length)], 0.7), x + w / 2, y + 0.0125 + h / 2, 0.02, bc); b.rotation.z = lean;
+      x += w + 0.004;
+      if (r === 2 && x > -0.05 && x < 0) x += 0.28;   // a gap with a plant
+    }
+    if (r === 2) { add(new THREE.CylinderGeometry(0.06, 0.05, 0.1, 16), M(0xd9d4ca, 0.6), 0.1, y + 0.06, 0.02, bc); add(new THREE.SphereGeometry(0.08, 12, 10), M(0x3f8a55, 0.7), 0.1, y + 0.16, 0.02, bc).scale.set(1, 0.8, 1); }
+  });
+  // reading chair facing the desk
+  const ch = new THREE.Group(); ch.position.set(2.75, 0, 1.95); ch.rotation.y = -2.4; scene.add(ch);
+  const fabricC = M(0x7a4a2e, 0.85);
+  add(RB(0.72, 0.2, 0.7, 0.08), fabricC, 0, 0.33, 0, ch);
+  add(RB(0.72, 0.55, 0.16, 0.08), fabricC, 0, 0.66, -0.28, ch);
+  [-1, 1].forEach(s => add(RB(0.14, 0.3, 0.66, 0.06), fabricC, s * 0.36, 0.5, 0.0, ch));
+  [[-0.3, -0.28], [0.3, -0.28], [-0.3, 0.28], [0.3, 0.28]].forEach(([x, z]) => add(new THREE.CylinderGeometry(0.018, 0.012, 0.24, 8), oak, x, 0.12, z, ch));
+  add(RB(0.36, 0.08, 0.3, 0.04), M(0x5b8cff, 0.9), 0.05, 0.47, 0.05, ch).rotation.set(0.2, 0.3, 0);   // cushion
+  // side table with a mug and a book
+  add(new THREE.CylinderGeometry(0.2, 0.2, 0.03, 28), oak, 3.25, 0.52, 2.55);
+  add(new THREE.CylinderGeometry(0.02, 0.02, 0.5, 8), shelfDark, 3.25, 0.26, 2.55);
+  add(new THREE.CylinderGeometry(0.15, 0.15, 0.02, 24), shelfDark, 3.25, 0.01, 2.55);
+  add(new THREE.CylinderGeometry(0.035, 0.03, 0.08, 16), M(0xe8ecf3, 0.5), 3.2, 0.575, 2.5);
+  add(RB(0.16, 0.025, 0.22, 0.004), M(0xf5b95b, 0.7), 3.3, 0.55, 2.62).rotation.y = 0.4;
+  // floor lamp: warm, soft light in the corner
+  const fl = new THREE.Group(); fl.position.set(3.25, 0, 0.35); scene.add(fl);
+  add(new THREE.CylinderGeometry(0.15, 0.17, 0.03, 24), shelfDark, 0, 0.015, 0, fl);
+  add(new THREE.CylinderGeometry(0.012, 0.012, 1.5, 10), M(0x9aa6c2, 0.3, 0.8), 0, 0.77, 0, fl);
+  add(new THREE.CylinderGeometry(0.16, 0.22, 0.28, 28, 1, true), M(0xf3e6cf, 0.9, 0, { side: THREE.DoubleSide, emissive: 0xffb860, emissiveIntensity: 0.22 }), 0, 1.58, 0, fl);
+  L(new THREE.PointLight(0xffb45a, 3.2, 4.5, 1.8)).position.set(3.25, 1.5, 0.35);
+  // framed prints on the right wall
+  [[0.35, 2.0, 0.5, 0.65, '#1d3a8a', '#f5b95b'], [0.95, 2.1, 0.38, 0.5, '#9c3b3b', '#e8ecf3'], [0.95, 1.55, 0.38, 0.38, '#2f6a43', '#c9a66b']].forEach(([z, y, w, h, a, b], i) => {
+    const c = canvasTex(256, 320), x = c.ctx;
+    x.fillStyle = '#f2efe8'; x.fillRect(0, 0, 256, 320);
+    x.fillStyle = a; if (i === 0) { x.beginPath(); x.arc(128, 150, 80, 0, 7); x.fill(); x.fillStyle = b; x.fillRect(48, 210, 160, 50); }
+    else if (i === 1) { for (let k = 0; k < 5; k++) { x.fillStyle = k % 2 ? a : b; x.fillRect(40 + k * 36, 60 + k * 30, 120, 22); } }
+    else { x.beginPath(); x.moveTo(40, 260); x.lineTo(128, 70); x.lineTo(216, 260); x.fill(); x.fillStyle = b; x.beginPath(); x.arc(180, 90, 26, 0, 7); x.fill(); }
+    c.t.needsUpdate = true;
+    const f = new THREE.Group(); f.position.set(3.58, y, z); f.rotation.y = -Math.PI / 2; scene.add(f);
+    add(RB(w + 0.04, h + 0.04, 0.025, 0.004), M(0x14161c, 0.5, 0.3), 0, 0, -0.008, f);
+    add(new THREE.PlaneGeometry(w, h), new THREE.MeshStandardMaterial({ map: c.t, roughness: 0.9 }), 0, 0, 0.006, f);
+  });
 }
 
 // ---------- lights ----------
@@ -731,7 +792,9 @@ function homePose(o = orb) {
   const d = Math.max(1.5 / tanH, 0.95 / (tanH * aspect), 2.3) * o.zoom;
   sph.setFromVector3(new THREE.Vector3(-0.2, 0.42, 1).normalize());
   sph.theta += o.yaw; sph.phi = THREE.MathUtils.clamp(sph.phi - o.pitch, 0.75, 1.5);
-  return { pos: tgt.clone().add(new THREE.Vector3().setFromSpherical(sph).multiplyScalar(d)), tgt };
+  const pos = tgt.clone().add(new THREE.Vector3().setFromSpherical(sph).multiplyScalar(d));
+  pos.x = THREE.MathUtils.clamp(pos.x, -2.95, 3.15); pos.y = Math.max(pos.y, 0.6);   // stay inside the walls
+  return { pos, tgt };
 }
 function screenPose(m, fill = 0.98) {
   const wp = new THREE.Vector3(), n = new THREE.Vector3(0, 0, 1);
@@ -840,7 +903,7 @@ function enter(mode) {
 // the toolkit close-up: just the board, big
 const kitBar = document.createElement('div');
 kitBar.className = 'kit-bar';
-kitBar.innerHTML = '<button type="button" class="sv-back">← Back to the room</button><span class="sv-hint">Grab any keychain to pull it off the board and turn it around</span>';
+kitBar.innerHTML = '<button type="button" class="sv-back">← Back to the room</button><span class="sv-hint">Point at a keychain to bring it closer · drag it to pull it off the board</span>';
 section.appendChild(kitBar);
 function enterKit() {
   if (fly || view || root.dataset.mode !== 'home') return;
@@ -864,6 +927,7 @@ function enterCv() {
 }
 function leaveView() {
   if (!view) return;
+  hoverKey = null;
   sv.classList.remove('on'); kitBar.classList.remove('on'); cvView.classList.remove('on'); section.classList.remove('viewing');
   Object.assign(orbT, ORB0);   // always come back to the full room
   flyTo(homePose(orbT), 1000, () => { view = null; Object.assign(orb, ORB0); });
@@ -906,7 +970,7 @@ canvas.addEventListener('click', e => {
   if (u.kind === 'screen') enter(u.mode); else if (u.kind === 'hot') openPop(u.id); else if (u.kind === 'kit') enterKit(); else if (u.kind === 'cv') enterCv();
 });
 // toolkit view: grab a keychain, pull it off the board and turn it around
-let heldKey = null, lastKX = 0;
+let heldKey = null, hoverKey = null, lastKX = 0;
 const kPlane = new THREE.Plane(new THREE.Vector3(0, 0, 1), 0), kHit = new THREE.Vector3();
 function keyTarget(e) {
   const r = canvas.getBoundingClientRect();
@@ -932,7 +996,8 @@ canvas.addEventListener('pointermove', e => {
     const r = canvas.getBoundingClientRect();
     ndc.set((e.clientX - r.left) / r.width * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
     ray.setFromCamera(ndc, camera);
-    section.classList.toggle('grabbable', !!ray.intersectObjects(keyPick, false)[0]);
+    const kh = ray.intersectObjects(keyPick, false)[0]; hoverKey = kh ? kh.object.userData.tag : null;
+    section.classList.toggle('grabbable', !!kh);
   }
 });
 const dropKey = () => { if (!heldKey) return; heldKey.held = 0; heldKey.amp = 0.4; heldKey = null; section.classList.remove('holding'); };
@@ -1029,6 +1094,8 @@ function tick(now) {
       p.tilt *= 0.9; return;
     }
     p.amp = Math.max(0.03, p.amp * 0.985);
+    const hov = p === hoverKey && view && view.type === 'kit';
+    if (hov) { if (!p.up) p.up = p.rest.clone().add(new THREE.Vector3(0, 0.05, 0.14)); p.pivot.position.lerp(p.up, 0.2); p.pivot.scale.setScalar(THREE.MathUtils.lerp(p.pivot.scale.x, 1.9, 0.2)); p.pivot.rotation.set(0, 0, p.pivot.rotation.z * 0.8); return; }
     p.pivot.position.lerp(p.rest, 0.18); p.pivot.scale.setScalar(THREE.MathUtils.lerp(p.pivot.scale.x, 1, 0.18));
     p.pivot.rotation.x *= 0.85; p.pivot.rotation.y *= 0.85; p.pivot.rotation.z = Math.sin(t * 2.1 + p.ph) * p.amp;
   });

@@ -746,7 +746,10 @@ html.embed body::before{display:none}
 .case-h{grid-area:h;display:grid;gap:12px}
 .case-media{grid-area:media;position:sticky;top:90px;display:grid;gap:10px;min-width:0}
 .case-body{grid-area:body;display:grid;gap:20px;min-width:0}
-#p-site{grid-template-areas:"h" "body";grid-template-columns:1fr}
+#p-site,.case-text{grid-template-areas:"h" "body";grid-template-columns:1fr}
+.case-text .case-body{grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));column-gap:48px}
+.shot-missing{display:grid;place-items:center;min-height:240px;padding:24px;text-align:center;font:500 13px/1.5 var(--mono);color:var(--muted);background:repeating-linear-gradient(45deg,#0e1528 0 12px,#0b1122 12px 24px);border-radius:inherit}
+.phones .shot-missing{aspect-ratio:390/844;min-height:0;border-radius:18px;border:5px solid #1b2236}
 .case-h .path{font:500 12px/1 var(--mono);color:var(--accent2)}
 .case-h h3{font-size:clamp(26px,3.2vw,36px)}
 .case-h h3 small{font-size:.5em;color:var(--muted);font-weight:500}
@@ -1171,6 +1174,25 @@ html.embed body::before{display:none}
             <li>Shader effects such as a damage tint and greyed-out locked cards, plus menus, buttons and game states.</li>
           </ul></section>
           <section><h4>How it's built</h4><div class="tags"><span>C++</span><span>OpenGL 4.3</span><span>GLFW</span><span>GLAD</span><span>GLM</span><span>CMake</span></div></section>
+        </div>
+      </article>
+
+      <article class="case case-text" id="p-dash">
+        <header class="case-h">
+          <span class="path">~/projects/dashzone</span>
+          <h3>DashZone</h3>
+          <p class="case-one">A local delivery marketplace web app, built on our SQL Server database for Databases I. Customers order from local businesses, riders deliver, partners run their shops and admins govern zones, all from one site.</p>
+          <div class="case-meta"><span>Team 117 · Databases I</span><a href="https://github.com/KiritoBloom/dashzone-milestone-3" target="_blank" rel="noopener">Code ↗</a></div>
+        </header>
+        <div class="case-body">
+          <section><h4>What it does</h4><ul>
+            <li>Four roles with their own login and home page: customer, partner (business owner), rider and admin (super admin or zone admin).</li>
+            <li>Admins approve or reject new businesses, suspend and reinstate them, create admins and assign them to zones, issue vouchers and blacklist customers.</li>
+            <li>Every action on the site calls the matching stored procedure, function or view in the database. The site never writes to the tables directly.</li>
+            <li>Pages are guarded by role, every role sees live context (recent orders, deliveries, approvals, zone fees), with a light and dark theme.</li>
+            <li>A backend test suite exercises every endpoint against the live database: 100 passed, 0 failed.</li>
+          </ul></section>
+          <section><h4>How it's built</h4><div class="tags"><span>Python</span><span>FastAPI</span><span>Next.js</span><span>SQL Server</span><span>T-SQL procedures</span><span>pyodbc</span></div></section>
         </div>
       </article>
 
@@ -1790,10 +1812,11 @@ if(renderer){
     });
   });
   document.querySelectorAll('[data-shots]').forEach(s => {
-    const tabs = [...s.querySelectorAll('.shots-tabs button')], views = [...s.querySelector('.shots-view').children];
-    tabs.forEach((b, i) => b.addEventListener('click', () => { tabs.forEach(t => t.classList.toggle('on', t === b)); views.forEach((v, j) => { v.hidden = j !== i; }); }));
+    const tabs = [...s.querySelectorAll('.shots-tabs button')];
+    tabs.forEach((b, i) => b.addEventListener('click', () => { tabs.forEach(t => t.classList.toggle('on', t === b)); [...s.querySelector('.shots-view').children].forEach((v, j) => { v.hidden = j !== i; }); }));
   });
-  document.querySelectorAll('.cases img').forEach(img => img.addEventListener('error', () => { img.style.minHeight = '220px'; img.style.background = 'repeating-linear-gradient(45deg,#0e1528 0 12px,#0b1122 12px 24px)'; img.alt = 'Image loading soon'; }));
+  const miss = img => { const d = document.createElement('div'); d.className = 'shot-missing'; d.hidden = img.hidden; d.textContent = 'Screenshot on its way'; img.replaceWith(d); };
+  document.querySelectorAll('.cases img').forEach(img => { if (img.complete && !img.naturalWidth) miss(img); else img.addEventListener('error', () => miss(img)); });
 })();
 </script>
 <script type="module">if (!document.documentElement.classList.contains('embed')) import('./room.js');</script>
