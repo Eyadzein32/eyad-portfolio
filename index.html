@@ -807,6 +807,7 @@ html.embed body::before{display:none}
 .cv-view{position:absolute;inset:0;z-index:6;pointer-events:none;opacity:0;transition:opacity .45s}
 .cv-view.on{opacity:1}
 .cv-view.on .cv-paper,.cv-view.on .sv-bar{pointer-events:auto}
+.bf video.gm-vid{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#000}
 .cv-view .sv-bar{position:absolute;display:flex;align-items:center;justify-content:flex-start;gap:10px;flex-wrap:nowrap}
 .cv-view .sv-bar .sv-full{order:1}.cv-view .sv-bar .sv-hint{order:2;margin-left:auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .cv-paper{position:absolute;overflow-y:auto;background:#F7F5F0;color:#151a26;border-radius:3px;padding:clamp(18px,4.5%,34px);box-shadow:0 30px 80px rgba(0,0,0,.55);font:400 clamp(11px,1.1vw,14px)/1.5 var(--body);scrollbar-width:thin;scrollbar-color:#c9ccd6 transparent;outline:none}
@@ -1267,19 +1268,57 @@ html.embed body::before{display:none}
         <header class="case-h">
           <span class="path">~/projects/computer-graphics-project</span>
           <h3>Lanes, a 2D OpenGL game</h3>
-          <p class="case-one">Our 2D game for the computer graphics course, built on a small rendering framework we wrote ourselves on top of OpenGL, with no game engine.</p>
+          <p class="case-one">A lane tower-defense game in a blocky, Minecraft-inspired style, made for our computer graphics course on a small rendering framework we wrote ourselves on top of OpenGL, with no game engine.</p>
           <div class="case-meta"><span>Team project</span><span>Private repo · code on request</span></div>
         </header>
         <div class="case-media">
-          <div class="gm-card gm-card-2"><div class="gm-card-in"><b>Gameplay video coming soon</b><span>Sand lanes, cards, menus and game states</span></div></div>
+          <div class="bf"><div class="bf-h"><i></i><i></i><i></i><span class="bf-url">Lanes · gameplay</span></div>
+            <video class="gm-vid" src="projects/lanes/lanes/gameplay.mp4" poster="projects/lanes/lanes/poster.webp" controls playsinline preload="none"></video>
+          </div>
+          <p class="case-note">The full run: menu, intro, then all three waves.</p>
         </div>
         <div class="case-body">
-          <section><h4>What's in it</h4><ul>
+          <section><h4>The game</h4><ul>
+            <li>A start menu with sound on or off, and an intro scene you can skip.</li>
+            <li>Click a lane, then a card, to place a defender. Cards cost 10, 20 or 30 emeralds, and you earn more as you go.</li>
+            <li>Hold the lanes through three waves of mobs. Jump and duck with W and S, pause with Esc.</li>
+          </ul></section>
+          <section><h4>What's under the hood</h4><ul>
             <li>A renderer with shapes (rectangles, circles, polygons, rounded rects), gradients, textures and text, following learnopengl.com.</li>
             <li>Hierarchical models: every shape can hang off a parent transform, so characters and objects move as one.</li>
             <li>Shader effects such as a damage tint and greyed-out locked cards, plus menus, buttons and game states.</li>
           </ul></section>
           <section><h4>How it's built</h4><div class="tags"><span>C++</span><span>OpenGL 4.3</span><span>GLFW</span><span>GLAD</span><span>GLM</span><span>CMake</span></div></section>
+        </div>
+      </article>
+
+      <article class="case" id="p-doordash">
+        <header class="case-h">
+          <span class="path">~/projects/doordash</span>
+          <h3>DoorDasH <small>(Scare vs Laugh Touchdown)</small></h3>
+          <p class="case-one">A two-player board game set in the world of Monsters, Inc. Pick Scarers or Laughers, race across a 100-cell factory floor and reach the last cell with 1,000 energy first. Java and JavaFX, made for CS4.</p>
+          <div class="case-meta"><span>CS4 · Computer Science 4 · GUC</span><a href="https://github.com/Eyadzein32/DoorDash" target="_blank" rel="noopener">Code ↗</a></div>
+        </header>
+        <div class="case-media">
+          <div class="bf"><div class="bf-h"><i></i><i></i><i></i><span class="bf-url">DoorDasH · JavaFX</span></div>
+            <div class="shots" data-shots>
+              <div class="shots-tabs" role="tablist"><button class="on">Board</button><button>Main menu</button><button>Pick a side</button></div>
+              <div class="shots-view">
+                <img src="projects/doordash/board.webp" alt="The game board mid-match, with both players' stats, the dice and the event log" loading="lazy">
+                <img src="projects/doordash/menu.webp" alt="DoorDasH main menu with Exit, Start Game and Instructions doors" loading="lazy" hidden>
+                <img src="projects/doordash/roles.webp" alt="Choosing between the Laugher and Scarer doors" loading="lazy" hidden>
+              </div>
+            </div>
+          </div>
+          <p class="case-note">Real screens from the running game.</p>
+        </div>
+        <div class="case-body">
+          <section><h4>The game</h4><ul>
+            <li>Roll the dice along a 10×10 snake board. Doors give energy to your side and drain the other, conveyor belts carry you forward, and contamination socks send you back.</li>
+            <li>Eight monsters in four types, each with its own movement, energy rule and power: freeze the opponent, triple speed, chain-steal energy or focus mode.</li>
+            <li>Eight cards, including swaps, shields, energy theft and the 2319 Alert that sends your rival back to the start.</li>
+          </ul></section>
+          <section><h4>How it's built</h4><p>A game engine with no UI code (an abstract Monster, Cell and Card, each with subclasses that override movement, landing and power effects), loaded from CSV files, plus a JavaFX GUI with an animated intro, a countdown, a live event log and music.</p><div class="tags"><span>Java 21</span><span>JavaFX</span><span>OOP and polymorphism</span><span>Custom exceptions</span><span>CSV data</span></div></section>
         </div>
       </article>
 
