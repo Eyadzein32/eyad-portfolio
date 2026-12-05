@@ -541,11 +541,12 @@ add(new THREE.SphereGeometry(0.016, 10, 8), beard, 0, -0.098, -0.075, head).scal
   // a light beard line along the jaw, like his
 }
 [-1, 1].forEach(s => add(new THREE.SphereGeometry(0.022, 12, 10), skin, s * 0.104, -0.01, 0, head));
-add(new THREE.TorusGeometry(0.125, 0.013, 8, 40, Math.PI), M(0x0f1220, 0.35, 0.5), 0, 0.005, -0.005, head);
+const headset = new THREE.Group(); headset.matrixAutoUpdate = false; scene.add(headset);   // he takes it off when he leaves the desk
+add(new THREE.TorusGeometry(0.125, 0.013, 8, 40, Math.PI), M(0x0f1220, 0.35, 0.5), 0, 0.005, -0.005, headset);
 [-1, 1].forEach(s => {
-  const cup = add(new THREE.CylinderGeometry(0.048, 0.048, 0.04, 24), M(0x0f1220, 0.4, 0.4), s * 0.125, -0.02, 0, head);
+  const cup = add(new THREE.CylinderGeometry(0.048, 0.048, 0.04, 24), M(0x0f1220, 0.4, 0.4), s * 0.125, -0.02, 0, headset);
   cup.rotation.z = Math.PI / 2;
-  add(new THREE.TorusGeometry(0.044, 0.005, 8, 32), E(0x3b6bff, 2.2), s * 0.147, -0.02, 0, head).rotation.y = Math.PI / 2;
+  add(new THREE.TorusGeometry(0.044, 0.005, 8, 32), E(0x3b6bff, 2.2), s * 0.147, -0.02, 0, headset).rotation.y = Math.PI / 2;
 });
 head.children.forEach(m => { if (m.isMesh) m.userData = {}; });
 const roomRefs = {};
@@ -1104,7 +1105,11 @@ const seatRoot = (spot) => spot === 'desk' ? { x: seat.position.x, z: seat.posit
 const heading = (dx, dz) => Math.atan2(-dx, -dz);
 const angLerp = (a, b, t) => { let d = ((b - a + Math.PI) % (Math.PI * 2) + Math.PI * 2) % (Math.PI * 2) - Math.PI; return a + d * t; };
 const smooth = k => k * k * (3 - 2 * k);
-const rig = { spot: 'desk', q: [], step: null, x: 0, z: 0, yaw: 0, ph: 0, pending: null, guitar: 0 };
+const rig = { spot: 'desk', q: [], step: null, x: 0, z: 0, yaw: 0, ph: 0, pending: null, guitar: 0, hs: 1 };
+// where the headset rests on the desk while he's away
+const HS_DESK = new THREE.Matrix4().compose(V(0.4, 0.812, -0.02), new THREE.Quaternion().setFromEuler(new THREE.Euler(-Math.PI / 2, 0, 0.5, 'YXZ')), V(1, 1, 1));
+const _hp = [new THREE.Vector3(), new THREE.Quaternion(), new THREE.Vector3()], _hd = [new THREE.Vector3(), new THREE.Quaternion(), new THREE.Vector3()];
+HS_DESK.decompose(..._hd);
 { const r = seatRoot('desk'); rig.x = r.x; rig.z = r.z; rig.yaw = r.yaw; }
 // the guitar: where it rests on its stand, and where it sits in his lap
 const gRest = { p: new THREE.Vector3(), q: new THREE.Quaternion() };
@@ -1140,11 +1145,13 @@ function goSit(to) {
   const from = rig.spot, pts = ROUTE[from + '>' + to].map(k => NODE[k]);
   const q = [];
   if (from === 'bag') q.push({ type: 'guitar', dur: 0.7, on: 0 });
+  if (from === 'desk') q.push({ type: 'hs', dur: 1.3, off: 1 });
   q.push({ type: 'up', dur: 0.85, to: pts[0], next: pts[1] });
   for (let i = 1; i < pts.length; i++) q.push({ type: 'walk', a: pts[i - 1], b: pts[i] });
   q.push({ type: 'turn', dur: 0.45, spot: to });
   q.push({ type: 'down', dur: 0.95, spot: to });
   if (to === 'bag') q.push({ type: 'guitar', dur: 0.8, on: 1 });
+  if (to === 'desk') q.push({ type: 'hs', dur: 1.3, off: 0 });
   rig.q = q; rig.spot = to; rig.leaving = from;
   if (camFocus) setCamFocus(null);   // pull back to the whole room so you can watch him walk
   syncHotspots();
@@ -1165,7 +1172,23 @@ function updateRig(t, dt) {
   const s = rig.step;
   if (s) {
     s.t += dt; const k = Math.min(1, s.t / s.dur), e = smooth(k);
-    if (s.type === 'guitar') { rig.guitar = s.on ? e : 1 - e; seatPose(rig.spot === 'bag' && s.on ? 'bag' : (rig.leaving || 'bag'), curPose); }
+    if (s.type === 'hs') {
+      // hands up to the ears, carry the headset to the desk (or back), hands down again
+      seatPose('desk', curPose);
+      const kk = s.off ? k : 1 - k, sideX = [-1, 1];
+      body.updateMatrixWorld(true);
+      const deskL = body.worldToLocal(_hd[0].clone());
+      [0, 1].forEach(i => {
+        const ear = curPose.h.clone().add(V(sideX[i] * 0.12, -0.02, 0.02)), at = deskL.clone().add(V(sideX[i] * 0.1, 0.02, 0)), w0 = curPose.w[i].clone();
+        let w;
+        if (kk < 0.35) w = w0.lerp(ear, smooth(kk / 0.35));
+        else if (kk < 0.8) w = ear.lerp(at, smooth((kk - 0.35) / 0.45));
+        else w = at.lerp(w0, smooth((kk - 0.8) / 0.2));
+        curPose.w[i].copy(w);
+        curPose.e[i].copy(curPose.s[i]).lerp(w, 0.5).add(V(sideX[i] * 0.1, -0.1, 0.06));
+      });
+      rig.hs = kk < 0.35 ? 1 : kk < 0.8 ? 1 - smooth((kk - 0.35) / 0.45) : 0;
+    } else if (s.type === 'guitar') { rig.guitar = s.on ? e : 1 - e; seatPose(rig.spot === 'bag' && s.on ? 'bag' : (rig.leaving || 'bag'), curPose); }
     else if (s.type === 'up') {
       rig.x = THREE.MathUtils.lerp(s.x0, s.to[0], e); rig.z = THREE.MathUtils.lerp(s.z0, s.to[1], e);
       rig.yaw = angLerp(s.yaw0, heading(s.next[0] - s.to[0], s.next[1] - s.to[1]), smooth(Math.max(0, k * 1.6 - 0.6)));
@@ -1196,6 +1219,12 @@ function updateRig(t, dt) {
   if (rig.spot === 'bag' && !rig.step && beat >= 0) { const f = beat % 1; curPose.w[1].y += 0.06 * (Math.floor(beat) % 2 ? f : 1 - f) - 0.03; curPose.e[1].y += 0.015 * Math.sin(beat * Math.PI); }
   body.position.set(rig.x, 0, rig.z); body.rotation.y = rig.yaw;
   applyPose(curPose);
+  // the headset: on his head, on the desk, or on its way between them
+  if (rig.hs > 0) { body.updateMatrixWorld(true); head.matrixWorld.decompose(..._hp); }
+  if (rig.hs >= 1) headset.matrix.copy(head.matrixWorld);
+  else if (rig.hs <= 0) headset.matrix.copy(HS_DESK);
+  else { _hp[0].lerp(_hd[0], 1 - rig.hs); _hp[1].slerp(_hd[1], 1 - rig.hs); headset.matrix.compose(_hp[0], _hp[1], _hd[2]); }
+  headset.matrixWorldNeedsUpdate = true;
   // the guitar travels between its stand and his lap
   const g = roomRefs.gtr;
   if (rig.guitar > 0) {
@@ -1775,7 +1804,7 @@ function tick(now) {
 requestAnimationFrame(tick);
 { // most of the room never moves: skip recomputing those matrices every frame
   const rigObjs = []; body.traverse(o => rigObjs.push(o));
-  const moving = new Set([...monitors.map(m => m.group), ...fans.map(f => f.ring), ...rigObjs, seat, roomRefs.gtr, ...pegTags.map(p => p.pivot), ...figs.map(f => f.g), ...figSpin]);
+  const moving = new Set([...monitors.map(m => m.group), ...fans.map(f => f.ring), ...rigObjs, seat, roomRefs.gtr, headset, ...pegTags.map(p => p.pivot), ...figs.map(f => f.g), ...figSpin]);
   scene.updateMatrixWorld(true);
   scene.traverse(o => { if (!moving.has(o) && !o.isLight && !o.isCamera && o !== scene) { o.updateMatrix(); o.matrixAutoUpdate = false; } });
 }
