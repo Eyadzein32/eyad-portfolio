@@ -398,7 +398,7 @@ add(new THREE.CircleGeometry(0.36, 8, Math.PI / 8), fabric, 0, 0, 0.116, softHea
 // ---------- chair and Eyad, seen from behind ----------
 const seat = new THREE.Group(); seat.position.set(0.16, 0, 0.85); seat.rotation.y = -0.16; scene.add(seat);
 const leather = M(0x0f1322, 0.42, 0.1), trim = M(0x2f5bea, 0.45, 0.1), metal = M(0x161a28, 0.35, 0.75);
-const hoodie = M(0x1a2238, 0.85), skin = M(0xb98466, 0.65), hair = M(0x120e0c, 0.9);
+const hoodie = M(0xa85b3e, 1), skin = M(0x85573f, 0.6), hair = M(0x14100e, 0.95);   // his peach hoodie, warm skin, dark curly hair
 for (let i = 0; i < 5; i++) {
   const a = i / 5 * Math.PI * 2, leg = add(RB(0.05, 0.035, 0.32, 0.012), metal, Math.sin(a) * 0.16, 0.075, Math.cos(a) * 0.16, seat);
   leg.rotation.y = a;
@@ -426,7 +426,7 @@ add(RB(0.5, 0.08, 0.5, 0.035), leather, 0, 0.47, 0, seat);
   add(new THREE.RingGeometry(0.05, 0.056, 32), M(0x9cc0ff, 0.4), 0, 0.6, 0.119, backG);
 }
 const person = new THREE.Group(); seat.add(person);
-const jeans = M(0x1c2436, 0.85), shoe = M(0xe9ecf3, 0.6);
+const jeans = M(0x6b6862, 0.95), shoe = M(0xe9ecf3, 0.6);   // grey sweatpants
 const limb = (a, b, r, mat) => { const d = b.clone().sub(a), m = add(new THREE.CapsuleGeometry(r, Math.max(0.01, d.length()), 6, 12), mat, 0, 0, 0, person); m.position.copy(a).addScaledVector(d, 0.5); m.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), d.normalize()); return m; };
 const V = (x, y, z) => new THREE.Vector3(x, y, z);
 // hips sit on the cushion, legs go under the desk, feet on the floor
@@ -439,14 +439,15 @@ add(RB(0.36, 0.14, 0.3, 0.06), jeans, 0, 0.585, 0.02, person);
 // torso leaning towards the screens
 const torso = add(RB(0.4, 0.46, 0.24, 0.11), hoodie, 0, 0.86, -0.03, person); torso.rotation.x = -0.16;
 const shoulders = add(new THREE.CapsuleGeometry(0.1, 0.28, 8, 16), hoodie, 0, 1.08, -0.08, person); shoulders.rotation.z = Math.PI / 2;
-add(new THREE.TorusGeometry(0.105, 0.048, 10, 24), M(0x151b2e, 0.9), 0, 1.15, 0.0, person).rotation.x = -1.2;   // hood
+add(new THREE.TorusGeometry(0.105, 0.048, 10, 24), M(0xa25d46, 0.95), 0, 1.15, 0.0, person).rotation.x = -1.2;   // hood
+[-1, 1].forEach(s => add(new THREE.CylinderGeometry(0.004, 0.004, 0.13, 6), M(0xf1e4da, 0.8), s * 0.04, 1.06, -0.2, person).rotation.x = 0.2);   // drawstrings
 // arms: left hand on the keyboard, right hand on the mouse
 const HANDS = [{ s: -1, at: V(-0.29, 0.805, -0.62) }, { s: 1, at: V(0.15, 0.81, -0.66), mouse: true }];
 HANDS.forEach(({ s, at, mouse }) => {
   const sh = V(s * 0.2, 1.08, -0.08), wrist = at.clone().add(V(0, 0.015, 0.07));
   const mid = sh.clone().lerp(wrist, 0.5), elbow = mid.add(V(s * 0.09, -0.12, 0.06));
   limb(sh, elbow, 0.05, hoodie); limb(elbow, wrist, 0.042, hoodie);
-  add(new THREE.CylinderGeometry(0.043, 0.04, 0.03, 12), M(0x10162a, 0.9), 0, 0, 0, person).position.copy(wrist);   // cuff
+  add(new THREE.CylinderGeometry(0.043, 0.04, 0.03, 12), M(0xa25d46, 0.95), 0, 0, 0, person).position.copy(wrist);   // cuff
   const hand = new THREE.Group(); hand.position.copy(at); hand.rotation.y = -s * 0.12; person.add(hand);
   if (mouse) {   // palm cupped over the mouse
     add(new THREE.SphereGeometry(0.045, 16, 12), skin, 0, 0.025, 0.005, hand).scale.set(1, 0.55, 1.35);
@@ -460,7 +461,26 @@ HANDS.forEach(({ s, at, mouse }) => {
 add(new THREE.CylinderGeometry(0.045, 0.05, 0.09, 12), skin, 0, 1.2, -0.08, person);
 const head = new THREE.Group(); head.position.set(0, 1.33, -0.1); person.add(head);
 add(new THREE.SphereGeometry(0.105, 32, 24), skin, 0, 0, 0, head);
-add(new THREE.SphereGeometry(0.113, 32, 24, 0, Math.PI * 2, 0, Math.PI * 0.62), hair, 0, 0.01, 0.008, head).rotation.x = 0.35;
+add(new THREE.SphereGeometry(0.11, 32, 24, 0, Math.PI * 2, 0, Math.PI * 0.6), hair, 0, 0.008, 0.008, head).rotation.x = 0.35;   // faded sides
+{ // short tight curls with more volume on top, like his
+  const n = 190, curls = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(1, 1), hair, n), o = new THREE.Object3D();
+  let k = 0, seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  while (k < n) {
+    const th = Math.acos(1 - rnd() * 0.95), ph = rnd() * Math.PI * 2;             // top cap only
+    const front = Math.cos(ph) < 0 ? 1 : 0.85, r = 0.108 + (1 - th / 1.6) * 0.012 * front;
+    o.position.set(Math.sin(th) * Math.sin(ph) * r, 0.012 + Math.cos(th) * r, Math.sin(th) * Math.cos(ph) * r);
+    o.position.applyAxisAngle(new THREE.Vector3(1, 0, 0), 0.22);
+    o.scale.setScalar(0.014 + rnd() * 0.007); o.rotation.set(rnd() * 3, rnd() * 3, 0); o.updateMatrix();
+    curls.setMatrixAt(k++, o.matrix);
+  }
+  head.add(curls);
+}
+// face details (seen when he turns to a screen): nose, moustache and a little chin beard
+add(new THREE.ConeGeometry(0.018, 0.04, 10), skin, 0, -0.012, -0.11, head).rotation.x = -Math.PI / 2 - 0.25;
+const beard = M(0x16110e, 0.95);
+add(new THREE.CapsuleGeometry(0.007, 0.05, 4, 8), beard, 0, -0.045, -0.097, head).rotation.z = Math.PI / 2;
+add(new THREE.SphereGeometry(0.016, 10, 8), beard, 0, -0.098, -0.075, head).scale.set(1.3, 0.8, 0.8);
+[-1, 1].forEach(s => add(new THREE.CapsuleGeometry(0.005, 0.03, 4, 8), beard, s * 0.032, 0.035, -0.096, head).rotation.set(0, 0, Math.PI / 2 + s * 0.15));   // eyebrows
 [-1, 1].forEach(s => add(new THREE.SphereGeometry(0.022, 12, 10), skin, s * 0.104, -0.01, 0, head));
 add(new THREE.TorusGeometry(0.125, 0.013, 8, 40, Math.PI), M(0x0f1220, 0.35, 0.5), 0, 0.005, -0.005, head);
 [-1, 1].forEach(s => {
