@@ -1270,6 +1270,7 @@ Object.entries(HOT).forEach(([id, h]) => {
   tagsEl.appendChild(b); h.el = b;
 });
 syncHotspots();
+HOT.music.el.classList.add('pin');
 if (window.roomMusic) window.roomMusic.on(on => { HOT.music.el.querySelector('span').textContent = on ? 'Pause music' : 'Play music'; HOT.music.el.classList.toggle('on', on); drawPlayer(); });
 const bubble = document.createElement('div');
 bubble.className = 'cam-bubble';
