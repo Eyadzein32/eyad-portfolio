@@ -259,7 +259,158 @@
     }
   };
 
-  const CASES = [SHOBEIR, BEFIT];
+  /* ============ CASE 3: Evergold Performance ============ */
+  const EPAL = ["#0D0D0D", "#D8B677", "#4AA3DF", "#F2F2F2"];
+  const CAGE = (extra) => ({ kind: "cage", rows: [["Set", "The octagon cage at UFC Gym One Kattameya. Every talking head uses the same backdrop, so the series reads as one brand."], ["Framing", "Seated, front-on at eye level, framed from the waist up with the hands in shot."], ["Wardrobe", "The black Evergold sweatshirt with the logo on the chest, and the clinic lanyard."]].concat(extra) });
+  const EVERGOLD = {
+    tab: "Evergold Performance",
+    lead: "Evergold is a sports physiotherapy and performance clinic, built by athletes for athletes. The brief was to make people trust the people behind it. So the brand is introduced first, then its founder, then each partner one by one. After that, the work and the expertise speak for themselves.",
+    calNote: "Nine posts over eight weeks: the launch film and the founder, one partner a week, then the athlete film and the expert talks. Tap a piece to jump to it.",
+    client: "Evergold Performance Optimization", img: "projects/evergold/", ext: ".jpg",
+    period: "Brand launch · Feb–Mar 2026",
+    ig: ["evergoldperformance1", "Agouza · UFC Gym One Kattameya"],
+    files: { intro: "p-intro", hayat: "p-hayat", salma: "p-salma", farid: "p-farid", menna: "p-menna", jana: "p-jana", pain: "p-pain", sidelined: "p-sidelined" },
+    brief: {
+      ask: [
+        "Build a strong bond with clients: Evergold should feel like it belongs to every client, not only its founders.",
+        "Introduce the team, documentary style: the founder and the doctors, each with their speciality and their passion.",
+        "Show real athletes in real sessions, with creative angles on the exercises, the equipment and the therapist working with them.",
+        "Talking heads on the services and the doctors' experience: educational, never boring."
+      ],
+      notes: [
+        ["The story", "From a student's idea to Evergold: founded in 2020, now partnered with doctors in a new branch inside UFC Gym One Kattameya."],
+        ["Locations", "Agouza, and UFC Gym One Kattameya."],
+        ["Pieces planned", "The founder's story, meet the doctors, real results, one exercise explained, and a bank of clinic B-roll to reuse for months."],
+        ["Tone", "Honest, no hype. Everyday clients are as welcome as athletes, and people relate to them more."],
+        ["References", "A documentary reel for the founder's story, three athlete films and two talking-head reels."]
+      ]
+    },
+    strategy: {
+      line: ["By athletes,", "built for athletes."],
+      why: "People don't trust a clinic, they trust the people in it. So before selling anything, the account introduces the brand, the founder and every partner, each one an athlete or someone who lives the athlete's comeback. Once people know who is treating them, the athlete film and the expert talks show what those people actually do.",
+      pillars: [["The Launch", "Who Evergold is, and the woman who started it."], ["The Pillars", "The partners, one at a time, each with their own story."], ["Proof & Expertise", "An athlete in the work, and the doctors on how they think."]],
+      channels: ["Instagram Reels", "@evergoldperformance1", "Posts"]
+    },
+    campaigns: [
+      { id: "launch", name: "Introducing Evergold", tag: "Brand launch", color: "#D8B677", when: "Feb 6 – Feb 13",
+        goal: "Introduce the brand, then the founder's story behind it.", job: "Reach, likes and follows for a new account",
+        serves: "Opens the strategy: a place by athletes starts with its people and its why." },
+      { id: "pillars", name: "The Pillars of Evergold", tag: "Meet the team", color: "#7FB6EE", when: "Feb 22 – Mar 9",
+        goal: "Introduce each partner on their own, with what drives them.", job: "Comments and profile visits per partner",
+        serves: "Carries the strategy: trust comes from the people, so each one gets their own post." },
+      { id: "proof", name: "Proof & Expertise", tag: "Athletes + education", color: "#E58A6B", when: "Mar 23 – Mar 31",
+        goal: "Show the work with a real athlete, then the thinking behind it.", job: "Saves, shares and DMs to book",
+        serves: "Closes the loop: after meeting the people, you see what they do and why they do it." }
+    ],
+    timeline: { label: "Feb 6 – Mar 31, 2026", items: [["Feb 6", ["intro"]], ["Feb 13", ["hayat"]], ["Feb 22", ["salma"]], ["Feb 28", ["farid"]], ["Mar 8", ["menna"]], ["Mar 9", ["women"]], ["Mar 23", ["jana"]], ["Mar 27", ["pain"]], ["Mar 31", ["sidelined"]]] },
+    order: ["intro", "hayat", "salma", "farid", "menna", "women", "jana", "pain", "sidelined"],
+    pieces: {
+      intro: { c: "launch", title: "Introducing Evergold", format: "Reel · brand film", date: "Feb 6",
+        hook: "“Every athlete deserves to move closer to gold.”",
+        concept: "The partners each say one line to camera, cut with footage of the work: an athlete training at the UFC branch, wheelchair tennis, screening days with young players, and sessions on the gym floor. It ends on what Evergold offers and where to find it.",
+        why: "A brand-new account needs one film that says who, what and where before anything else.",
+        target: "Reach and follows for a brand-new account.",
+        shoot: CAGE([["B-roll", "An athlete at the UFC branch, wheelchair tennis on clay, screening days with kids, and the doctors coaching on the gym floor."], ["Sound", "Each partner's voice, one line after another, with music underneath."]]),
+        frames: [["intro-jana", "An athlete at the UFC branch"], ["intro-wheel", "Wheelchair tennis"], ["intro-court", "Screening on court"], ["intro-band", "On the gym floor"]],
+        palette: EPAL, mood: ["athletic", "proud", "many voices", "gold"],
+        cols: ["Time", "On screen", "Job"],
+        script: [["0:00", "Dr. Hayat, the founder, to camera", "Who started it"], ["0:03", "An athlete training at the UFC branch", "What it looks like"], ["0:09", "Dr. Salma to camera", "The partners"], ["0:13", "Wheelchair tennis and kids on court", "Who it's for: every athlete"], ["0:21", "Dr. Menna to camera", "The partners"], ["0:26", "Dr. Farid, then another partner, to camera", "The partners"], ["0:40", "Sessions on the gym floor", "The work"], ["End", "Physiotherapy · Sports rehab · Screening · Performance programs", "What's offered, and where"]],
+        video: "intro", poster: "intro", link: IG("DUbMXUUDyvm"), stats: [["Likes", "238"], ["Comments", "14"], ["Posted", "Feb 6"]] },
+      hayat: { c: "launch", title: "From a student dream to Evergold", who: "Dr. Hayat Mostafa · owner & founder", format: "Reel · founder story", date: "Feb 13",
+        hook: "“Evergold didn't start as a clinic… it started as a student dream.”",
+        concept: "The founder speaks once, calmly and honestly. Her voice carries the film while archive photos and clips do the storytelling: the athletes she started with, early sessions, team photos and today's clinic.",
+        why: "It builds the bond the brief asked for. Evergold becomes a story people can be part of, not just a company.",
+        target: "The most-liked post of the launch.",
+        shoot: CAGE([["Eye line", "She talks to someone just beside the lens, not into it, so it feels like a conversation."], ["Archive", "Old photos and phone clips: an archer, young players, team photos, the first sessions and the Agouza clinic."], ["Overlays", "The archive drops in as a card over her, then takes over the full screen."], ["Sound", "Her voice carries the whole film."]]),
+        frames: [["hayat-archer", "Archive: where it started"], ["hayat-band", "Early sessions"], ["hayat-clinic", "The Agouza clinic"], ["hayat-run", "Today"]],
+        palette: ["#0D0D0D", "#EDE6D6", "#D8B677", "#4AA3DF"], mood: ["honest", "archive", "warm", "ownership"],
+        refs: [L("https://www.instagram.com/reel/DQeIGB5CLpg/", "Documentary reference")],
+        cols: ["Part", "Planned in the script", "On screen"],
+        script: [["Hook", "“Evergold didn't start as a clinic… it started as a student dream.”", "The founder, to camera"], ["Story", "Her voice continues: early ideas, limited resources, doubts, starting from zero.", "Archive photos and clips"], ["Milestone", "From a student idea to partnering with expert doctors in a new branch.", "The clinic, the doctors at work, clients in sessions"], ["Ending", "“Evergold doesn't belong to me. It belongs to everyone who trusted us with their recovery.”", "Back to her"], ["Last line", "“This is your space.”", "End card"]],
+        video: "hayat", poster: "hayat", link: IG("DUtf9B2jS0J"), stats: [["Likes", "292"], ["Comments", "23"], ["Posted", "Feb 13"]] },
+      salma: { c: "pillars", title: "She didn't just study movement. She lived it.", who: "Dr. Salma Sameh · co-founder, ex-tennis player, coach", format: "Reel · meet the partners", date: "Feb 22",
+        hook: "Co-founder. Physiotherapist. Ex-tennis player. Coach.",
+        concept: "Dr. Salma on going from the court to the clinic: the grind, the injuries and the love of the game, and why that made her a different kind of physio. It opens through a camera viewfinder that pulls into focus.",
+        why: "A former player who now treats players is the clearest proof of “by athletes, for athletes”.",
+        target: "Opens the partner series with the strongest athlete story.",
+        shoot: CAGE([["Opening", "A camera viewfinder overlay that pulls into focus, so the series feels documented, not posed."], ["Cutaways", "Her trophy, and a young player training at the Agouza clinic."], ["Sound", "Her voice, with light music."]]),
+        frames: [["salma-cam", "Opens through the viewfinder"], ["salma", "To camera"], ["salma-trophy", "Her trophy"], ["hayat-run", "A young player training"]],
+        palette: EPAL, mood: ["athlete", "earned", "focused", "documented"],
+        cols: ["Beat", "On screen", "Thread"],
+        script: [["1", "The viewfinder pulls into focus on her", "Co-founder. Physiotherapist. Ex-tennis player. Coach."], ["2", "Her, to camera", "On the court: the grind, the injuries, the love of the game"], ["3", "Her trophy and a player training", "What playing gave her that no textbook could"], ["4", "Back to her", "A vision built from the inside out"], ["End", "Evergold card", "By athletes, built for athletes"]],
+        video: "salma", poster: "salma", link: IG("DVEo5a8FK5f"), stats: [["Likes", "51"], ["Comments", "10"], ["Posted", "Feb 22"]] },
+      farid: { c: "pillars", title: "Part of the journey back to gold", who: "Dr. Farid Ahmed · co-founding partner, UFC Gym One Kattameya", format: "Reel · meet the partners", date: "Feb 28",
+        hook: "“He finds joy not only in treating injuries, but in being part of the journey.”",
+        concept: "Dr. Farid on why he does this: the challenges, the setbacks and everything that shapes a comeback. Cut with cinematic training footage from the UFC branch: a grip drill on a plyo box, sled work, and a kettlebell session he coaches.",
+        why: "He is the face of the new UFC branch, so his post introduces the place as much as the person.",
+        target: "Puts a face to the new branch.",
+        shoot: CAGE([["B-roll", "Low, wide angles and slow motion on the dark gym floor, with the gym's red accents."], ["Sound", "His voice, music building under the training shots."]]),
+        frames: [["farid", "To camera"], ["farid-box", "Grip drill"], ["farid-run", "Sled work"], ["farid-kb", "Coaching the session"]],
+        palette: ["#0B0B0C", "#C8302E", "#D8B677", "#F2F2F2"], mood: ["cinematic", "grit", "comeback", "partner"],
+        cols: ["Beat", "On screen", "Thread"],
+        script: [["1", "Dr. Farid, to camera", "Co-founding partner of the UFC Gym One Kattameya branch"], ["2", "Training B-roll, slow motion", "Treating injuries is only part of it"], ["3", "He coaches a kettlebell session", "Being part of the athlete's journey back to gold"], ["4", "Back to him", "In the challenges, the setbacks, the comeback"], ["End", "Evergold card", "Your partner on the journey"]],
+        video: "farid", poster: "farid", link: IG("DVT78MCjMpI"), stats: [["Likes", "149"], ["Comments", "21"], ["Posted", "Feb 28"]] },
+      menna: { c: "pillars", title: "The challenge turned into purpose", who: "Dr. Menna Ayman · co-founding partner, One Kattameya branch", format: "Reel · meet the partners", date: "Mar 8",
+        hook: "“Spine therapy was one of the biggest challenges early on.”",
+        concept: "Dr. Menna tells it in one take: curiosity about movement, the spine cases that challenged her early on, and how that became her focus. Understanding the spine, solving complex cases, helping athletes move with confidence again.",
+        why: "Giving one partner a speciality and an honest struggle makes the team feel real, not like a brochure.",
+        target: "A strong partner post, and a speciality people can remember.",
+        shoot: CAGE([["Cut", "One take, no cutaways: her story is told by her alone."], ["Sound", "Her voice, with light music."]]),
+        frames: [["menna", "One take"], ["intro", "The same set for every partner"], ["salma", "Dr. Salma"], ["farid", "Dr. Farid"]],
+        palette: ["#0D0D0D", "#9CC4E4", "#D8B677", "#F2F2F2"], mood: ["calm", "personal", "speciality", "purpose"],
+        cols: ["Beat", "Thread", "Job"],
+        script: [["1", "Her way into physiotherapy: curiosity for movement and recovery", "Who she is"], ["2", "Spine therapy, one of the biggest challenges early on", "The honest part"], ["3", "It became her focus and her passion", "The turn"], ["4", "Understanding the spine, solving complex cases", "Her speciality"], ["End", "Helping athletes move with confidence again", "The promise"]],
+        video: "menna", poster: "menna", link: IG("DVoml6wEoSf"), stats: [["Likes", "169"], ["Comments", "20"], ["Posted", "Mar 8"]] },
+      women: { c: "pillars", title: "Evergold's women", format: "Post · Women's Day", date: "Mar 9",
+        hook: "“Celebrating the women who show up, grind, and push each other forward.”",
+        concept: "A designed post for Women's Day: a polaroid of the women on the team, taped over a blurred, full-frame version of the same photo, with “Beyond limits. Into gold.” across the top. The caption teases women-only sessions.",
+        why: "It celebrates the team and opens the next offer at the same time: women-only sessions focused on women's health.",
+        target: "DMs with the word “women”.",
+        shoot: { kind: "poster", rows: [["Photo", "One group photo in front of the cage, in the Evergold sweatshirts."], ["Layout", "The same photo twice: blurred as the background, sharp inside a taped polaroid."], ["Type", "A widely spaced serif line on top, a condensed serif headline below, and a typewriter caption on the polaroid."], ["Call to action", "The caption asks people to send “women” to hear about women-only sessions."]] },
+        frames: [["women", "The post"], ["hayat", "Dr. Hayat"], ["salma", "Dr. Salma"], ["menna", "Dr. Menna"]],
+        palette: ["#2A2A2C", "#EDEBE6", "#BFC7CF", "#0D0D0D"], mood: ["polaroid", "together", "soft", "proud"],
+        cols: ["Layer", "Text", "Role"],
+        script: [["Top", "BEYOND LIMITS. INTO GOLD.", "Brand line"], ["Polaroid", "Evergold's female team coming together", "Caption on the photo"], ["Headline", "Celebrating the women who show up, grind, and push each other forward.", "The message"], ["Caption", "Send us “women” to know more.", "Call to action"]],
+        gallery: [["women", false]], poster: "women", link: "https://www.instagram.com/p/DVrKvlRCpQO/", stats: [["Likes", "57"], ["Comments", "2"], ["Posted", "Mar 9"]] },
+      jana: { c: "proof", title: "Back on your feet. Back at your peak.", who: "Jana Waleed · karate athlete", format: "Reel · athlete film", date: "Mar 23",
+        hook: "BACK ON YOUR FEET.",
+        concept: "A ten-second athlete film. Jana trains at the UFC branch with Dr. Farid and Dr. Salma: split squats, a plate hold on the box, band walks. Then she pushes past the bag to her name card: “Forged for Karate Gold.”",
+        why: "The brief asked for athletes as short cinematic films. This one shows the work instead of talking about it.",
+        target: "A short, replayable cut that shows the work.",
+        shoot: { kind: "athlete", rows: [["Camera", "Handheld, low and wide, moving with her through each exercise."], ["Location", "The UFC Gym floor: red walls, black floor, strip lights overhead."], ["Look", "Graded dark and cool, with “Beyond limits. Into gold.” small across the top."], ["Type", "A bold sans for the two lines, a serif italic for her name card."], ["Sound", "Music-led, cut on the beat."]] },
+        frames: [["jana-lunge", "Back on your feet"], ["jana", "Plate hold"], ["jana-band", "Back at your peak"], ["jana-end", "Forged for Karate Gold"]],
+        palette: ["#0B0B0C", "#C8302E", "#1F6FA8", "#F2F2F2"], mood: ["cinematic", "fast", "athlete", "forged"],
+        refs: [L("https://www.instagram.com/p/C43efmMtw9f/", "Athlete film ref 1"), L("https://www.instagram.com/p/DQR5zVsjCCS/", "Athlete film ref 2"), L("https://www.instagram.com/p/DMnWZWoN0qs/", "Athlete film ref 3")],
+        cols: ["Beat", "Picture", "Text"],
+        script: [["1", "Split squats with dumbbells", "BACK ON YOUR FEET."], ["2", "Plate hold on the box", "—"], ["3", "Band walks", "BACK AT YOUR PEAK."], ["4", "Past the UFC Gym bag", "—"], ["5", "Jana at the bag", "Jana Waleed // Forged for Karate Gold."]],
+        video: "jana", poster: "jana", link: IG("DWPaoOfEqHI"), stats: [["Likes", "35"], ["Comments", "4"], ["Posted", "Mar 23"]] },
+      pain: { c: "proof", title: "Don't wait for pain to speak", who: "Dr. Farid Ahmed", format: "Reel · expert talk", date: "Mar 27",
+        hook: "“Don't wait for pain to speak.”",
+        concept: "Dr. Farid on screening: spot the problem early and build the athlete stronger, so they're back to performance before the setback.",
+        why: "It turns one of the services, screening, into a simple idea anyone can act on.",
+        target: "Bookings for screening.",
+        shoot: CAGE([["Continuity", "The same set and framing as his partner post, so viewers already know who is talking."], ["Sound", "His voice only, music low."]]),
+        frames: [["pain", "To camera"], ["farid", "Same set as his intro"], ["intro-court", "Screening on court"], ["intro-band", "Building stronger"]],
+        palette: EPAL, mood: ["direct", "clear", "prevention", "expert"],
+        refs: [L("https://www.instagram.com/p/DQRx2sRijjo/", "Talking-head ref 1"), L("https://www.instagram.com/p/DGd6HEQNb1Q/", "Talking-head ref 2")],
+        cols: ["Beat", "Idea", "Service"],
+        script: [["1", "Don't wait for pain to speak", "Hook"], ["2", "We spot it early", "Screening"], ["3", "And build you stronger", "Performance programs"], ["End", "Back to performance before the setback", "Book via DM or the link in bio"]],
+        video: "pain", poster: "pain", link: IG("DWZsFpeDO1V"), stats: [["Likes", "123"], ["Comments", "9"], ["Posted", "Mar 27"]] },
+      sidelined: { c: "proof", title: "We keep you playing", who: "Dr. Salma Sameh", format: "Reel · expert talk", date: "Mar 31",
+        hook: "“How does our athlete's mindset shape our rehab approach?”",
+        concept: "Dr. Salma answers one question on screen: why Evergold's approach isn't about stopping you. Return to sport is always the goal, and you sit out only when it's truly needed.",
+        why: "It's what sets Evergold apart from rehab that just says “rest”, told by someone who has been sidelined herself.",
+        target: "Explains the approach in one idea.",
+        shoot: CAGE([["Title", "The question sits on screen in a serif for the opening seconds."], ["Sound", "Her voice only, music low."]]),
+        frames: [["sidelined", "The question on screen"], ["salma", "Same set as her intro"], ["jana-band", "Kept in the game"], ["intro-wheel", "Every athlete"]],
+        palette: EPAL, mood: ["empathy", "athlete mindset", "clear", "expert"],
+        cols: ["Beat", "Idea", "Job"],
+        script: [["Title", "How does our athlete's mindset shape our rehab approach?", "Question on screen"], ["1", "We've been there. We know what being sidelined means.", "Empathy"], ["2", "Our approach isn't about stopping you", "The difference"], ["3", "Return to sport is the goal; sit out only when it's truly needed", "The method"], ["End", "We keep you moving. We keep you playing.", "The promise"]],
+        video: "sidelined", poster: "sidelined", link: IG("DWj5h6sEoDj"), stats: [["Likes", "18"], ["Comments", "1"], ["Posted", "Mar 31"]] }
+    }
+  };
+
+  const CASES = [SHOBEIR, BEFIT, EVERGOLD];
   let DATA = CASES[0];
 
   const $ = (s, r = document) => r.querySelector(s);
@@ -285,6 +436,9 @@
     else if (kind === "reveal") g = `${cone(130, 162, 76)}${person(130, 60)}${lbl(130, 34, "subject")}${cam(130, 170, -90)}${lbl(130, 198, "locked-off · eye level")}<path d="M148 72 Q 168 120 140 156" stroke="${color}" stroke-width="2" fill="none" stroke-dasharray="4 4"/>${lbl(204, 120, "glove to lens")}${light(46, 70)}${lbl(46, 94, "venue light")}`;
     else if (kind === "handheld") g = `${person(110, 64)}${person(170, 76)}${lbl(140, 34, "people in the room")}<path d="M40 170 Q 90 120 150 150 T 230 120" stroke="${color}" stroke-width="2" fill="none" stroke-dasharray="5 5"/>${cam(150, 150, -110)}${lbl(140, 198, "handheld · moves with it")}${light(225, 40)}${lbl(225, 64, "practicals")}`;
     else if (kind === "teaser") g = [0, 1, 2, 3, 4].map((i) => `<rect x="${26 + i * 44}" y="40" width="36" height="64" rx="4" fill="#2A2A2A"/><circle cx="${44 + i * 44}" cy="62" r="9" fill="#8E8C88"/>`).join("") + lbl(130, 130, "five shoots → one grid") + lbl(130, 152, "black & white");
+    else if (kind === "cage") g = `<path d="M40 44 L70 14 L190 14 L220 44" stroke="#3A4258" stroke-width="2" fill="none" stroke-dasharray="3 3"/>${lbl(130, 34, "octagon cage · backdrop")}<path d="M60 8 H200" stroke="#F4EEE3" stroke-opacity=".5" stroke-width="2"/>${cone(130, 160, 84)}${person(130, 70)}${lbl(130, 100, "seated · to camera")}${cam(130, 168, -90)}${lbl(130, 198, "eye level · front-on")}`;
+    else if (kind === "athlete") g = `${person(100, 70)}${lbl(100, 44, "athlete")}<circle cx="168" cy="62" r="10" fill="#93A0C0"/>${lbl(168, 40, "coach")}<path d="M30 178 Q 70 120 120 140 T 230 150" stroke="${color}" stroke-width="2" fill="none" stroke-dasharray="5 5"/>${cam(120, 140, -100)}${lbl(130, 198, "handheld · low & wide · moving")}<rect x="216" y="20" width="20" height="70" rx="4" fill="#C8302E" opacity=".6"/>${lbl(226, 104, "red wall")}`;
+    else if (kind === "poster") g = `<rect x="30" y="14" width="200" height="170" rx="6" fill="#2A2A2C"/><g transform="rotate(-5 130 96)"><rect x="80" y="40" width="100" height="120" rx="3" fill="#EDEBE6"/><rect x="88" y="48" width="84" height="80" fill="#1A2030"/>${person(110, 88)}${person(130, 84)}${person(150, 88)}</g><rect x="140" y="28" width="40" height="10" fill="#F4EEE3" opacity=".35" transform="rotate(20 160 33)"/>${lbl(130, 200, "blurred photo + taped polaroid")}`;
     else g = `<rect x="26" y="40" width="58" height="96" rx="6" fill="#1A2030"/><rect x="100" y="40" width="58" height="96" rx="6" fill="${color}" opacity=".35"/><rect x="174" y="40" width="58" height="96" rx="6" fill="#1A2030"/>${lbl(55, 92, "voice")}${lbl(129, 92, "b-roll")}${lbl(203, 92, "voice")}${lbl(130, 162, "interviews + b-roll, cut as one")}`;
     return `<svg viewBox="0 0 260 210" role="img" aria-label="Set-up plan"><defs><linearGradient id="rgb" x1="0" x2="1"><stop offset="0" stop-color="#7A62E0"/><stop offset=".5" stop-color="#3FB5B0"/><stop offset="1" stop-color="#E59AA8"/></linearGradient></defs>${g}</svg>`;
   }
@@ -292,7 +446,7 @@
   function pieceBlock(id, n, total) {
     const p = DATA.pieces[id], c = camp(p.c);
     const video = p.gallery
-      ? `<div class="cp-ig" data-ig><div class="cp-ig-h"><i></i><b>paragon.adeer</b><span>Sumou Boulevard</span></div>
+      ? `<div class="cp-ig" data-ig><div class="cp-ig-h"><i></i><b>${esc((DATA.ig || ["paragon.adeer"])[0])}</b><span>${esc((DATA.ig || [0, "Sumou Boulevard"])[1])}</span></div>
           <div class="cp-ig-m"><div class="cp-ig-t">${p.gallery.map(([f, v]) => v ? `<video src="${DATA.img}${f}.mp4" poster="${img(f)}" muted loop playsinline preload="metadata"></video>` : `<img src="${img(f)}" alt="" draggable="false">`).join("")}</div>
           <button class="cp-ig-a cp-ig-p" aria-label="Previous slide">‹</button><button class="cp-ig-a cp-ig-n" aria-label="Next slide">›</button><span class="cp-ig-c">1/${p.gallery.length}</span></div>
           <div class="cp-ig-d">${p.gallery.map((_, k) => `<i class="${k ? "" : "on"}"></i>`).join("")}</div></div>`

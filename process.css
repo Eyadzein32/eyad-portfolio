@@ -289,6 +289,7 @@
 @media (max-width:900px){
   .cp-pp-g{grid-template-columns:minmax(0,1fr)}
   .cp-pp-l{position:static;justify-items:center}
+  .cp-pp-l .cp-phone{width:min(100%,280px)}
   .cp-pp-res{width:100%;max-width:290px}
   .cp-shoot-g{grid-template-columns:minmax(0,1fr)}
   .cp-plan{max-width:260px}
