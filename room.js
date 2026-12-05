@@ -1116,11 +1116,19 @@ const gRest = { p: new THREE.Vector3(), q: new THREE.Quaternion() };
 roomRefs.gtr.updateMatrixWorld(true); gRest.p.copy(roomRefs.gtr.position); gRest.q.copy(roomRefs.gtr.quaternion);
 const gLap = new THREE.Matrix4();
 { const n = V(-1, 0.42, -0.12).normalize(), f = V(0.08, 0.18, -1); f.addScaledVector(n, -f.dot(n)).normalize(); const x = new THREE.Vector3().crossVectors(n, f);
-  gLap.makeBasis(x, n, f); const c = V(0, 0.42, 0).applyMatrix4(gLap); gLap.setPosition(V(0.04, 0.62, -0.28).sub(c)); }
+  gLap.makeBasis(x, n, f); const c = V(0, 0.42, 0).applyMatrix4(gLap); gLap.setPosition(V(0.04, 0.77, -0.3).sub(c)); }
+const GX = new THREE.Vector3().setFromMatrixColumn(gLap, 0);   // across the strings (strumming direction)
+const onGuitar = (a, b, c) => V(a, b, c).applyMatrix4(gLap);
 const _gp = new THREE.Vector3(), _gq = new THREE.Quaternion(), _gs = new THREE.Vector3();
 function seatPose(spot, out) {
   if (spot === 'lounge') return mixPose(out, POSE.lounge, POSE.lounge, 0);
-  if (spot === 'bag') return mixPose(out, POSE.bag, POSE.bag, 0);
+  if (spot === 'bag') {
+    // hands placed from the guitar itself: strumming hand in front of the soundhole with the forearm over the body, the other hand under the neck
+    mixPose(out, POSE.bag, POSE.bag, 0);
+    out.w[1].copy(onGuitar(0.02, 0.45, 0.1)); out.e[1].copy(onGuitar(-0.26, 0.26, -0.02));
+    out.w[0].copy(onGuitar(0.045, 0.98, -0.035)); out.e[0].copy(out.s[0]).lerp(out.w[0], 0.5).add(V(-0.07, -0.15, 0.05));
+    return out;
+  }
   mixPose(out, POSE.desk, POSE.desk, 0);
   const k = THREE.MathUtils.clamp((Math.abs(chairSpin) - 0.25) / 0.4, 0, 1);   // turned away from the keyboard: hands go to the armrests
   if (k > 0) ['s', 'e', 'w'].forEach(j => out[j].forEach((v, i) => v.lerp(POSE.deskRelax[j][i], smooth(k))));
@@ -1216,7 +1224,7 @@ function updateRig(t, dt) {
   }
   // playing: the strumming hand follows the beat
   const beat = rig.guitar > 0.5 && window.roomMusic ? window.roomMusic.guitarBeat() : -1;
-  if (rig.spot === 'bag' && !rig.step && beat >= 0) { const f = beat % 1; curPose.w[1].y += 0.06 * (Math.floor(beat) % 2 ? f : 1 - f) - 0.03; curPose.e[1].y += 0.015 * Math.sin(beat * Math.PI); }
+  if (rig.spot === 'bag' && !rig.step && beat >= 0) { const f = beat % 1, d = 0.055 * (Math.floor(beat) % 2 ? 1 - f : f) - 0.027; curPose.w[1].addScaledVector(GX, d); curPose.e[1].addScaledVector(GX, d * 0.25); }
   body.position.set(rig.x, 0, rig.z); body.rotation.y = rig.yaw;
   applyPose(curPose);
   // the headset: on his head, on the desk, or on its way between them
