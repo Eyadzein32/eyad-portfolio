@@ -113,7 +113,8 @@
 
   /* ============ CASE 2: Befit Living × Sumou Boulevard ============ */
   const BPAL = ["#121214", "#6F6BD8", "#8E8C88", "#E8A33D"];
-  const SOFA = (who, light) => ({ kind: "interview", rows: [["Camera", "One camera, front-on, at eye level."], ["Framing", "Wide enough to hold the whole seated figure on the grey sofa, with room above for the series title."], ["Light", light], ["Set", "Concrete wall, a plant on one side, the Befit Living logo top centre. The same set for all five, so only the person changes."], ["Sound", "Lav mic, " + who + " answering in their own words."]] });
+  const CAMS = "Three cameras: A-cam front-on at eye level for the main answer, B-cam from the left side for a second angle, and a free-moving C-cam for close-ups of hands and details (the black-and-white shots).";
+  const SOFA = (who, tube) => ({ kind: "interview3", tube, rows: [["Cameras", CAMS], ["Framing", "A-cam holds the whole seated figure on the grey sofa, with room above for the series title; B-cam is tighter from the side."], ["Lighting", "Key light from the right, white. Fill light from the left, warm yellow. Back light: an RGB tube on the wall behind, " + tube + "."], ["Set", "Concrete wall, a plant on one side, the Befit Living logo top centre. The same set for all five, so only the person and the tube colour change."], ["Sound", "Lav mic, " + who + " answering in their own words."]] });
   const BEFIT = {
     tab: "Befit Living × Sumou Boulevard",
     lead: "The Anatomy of Wellbeing: a testimonial series for Befit Living at Sumou Boulevard. Five speakers, five sides of one place, released one episode a day, then joined into one film.",
@@ -161,7 +162,7 @@
         concept: "A short teaser that introduces the five speakers together, ending on Befit Living and Sumou Boulevard. It promises five parts and five voices, coming soon.",
         why: "A teaser turns five separate interviews into an event people wait for.",
         target: "Reach and saves before episode one.",
-        shoot: { kind: "teaser", rows: [["Source", "Cut from the five interview shoots, no extra filming."], ["Look", "Black and white, so nobody is introduced yet; colour comes with the episodes."], ["Framing", "A grid of all five, then single portraits in quick cuts."], ["Type", "Befit Living and Sumou Boulevard marks, then the promise."], ["Sound", "Music only."]] },
+        shoot: { kind: "teaser", rows: [["Source", "Cut from the five interview shoots: the C-cam's close-ups of hands and details, plus the A-cam portraits."], ["Look", "Black and white, so nobody is introduced yet; colour comes with the episodes."], ["Framing", "A grid of all five, then single portraits in quick cuts."], ["Type", "Befit Living and Sumou Boulevard marks, then the promise."], ["Sound", "Music only."]] },
         frames: [["teaser", "The five, in black and white"], ["e1", "Episode 1 look"], ["e3", "Episode 3 look"], ["e5", "Episode 5 look"]],
         palette: ["#0E0E0E", "#F2F2F2", "#8E8C88", "#6F6BD8"], mood: ["monochrome", "mystery", "five", "coming soon"],
         cols: ["Beat", "Picture", "Text"],
@@ -172,7 +173,7 @@
         concept: "Bedier sets up the big picture: what Befit Living brings to Sumou Boulevard, why each collaborator was chosen, and how it takes the Befit philosophy beyond four walls.",
         why: "The CEO opens the series, so the why comes from the person who decided it.",
         target: "Sets the tone for the next four days.",
-        shoot: SOFA("Bedier", "Cool blue-violet light washing the back wall, soft key on the face."),
+        shoot: SOFA("Bedier", "set to violet for this episode"),
         frames: [["e1", "Bedier on set"], ["teaser", "Series look"], ["fullfilm", "On location"], ["bdeep", "The master plan"]],
         palette: BPAL, mood: ["calm", "vision", "sculpted light", "confident"],
         cols: ["#", "What he covers", "Kept out"],
@@ -183,7 +184,7 @@
         concept: "Ali on building more than a neighbourhood: a community designed to move, connect and live together, for every age and fitness level.",
         why: "Energy and belonging come best from the person who builds the community every day.",
         target: "The most-liked episode: community is what people relate to.",
-        shoot: SOFA("Ali", "Teal back wall for energy, warm key on the face."),
+        shoot: SOFA("Ali", "set to teal for this episode"),
         frames: [["e2", "Ali on set"], ["teaser", "Series look"], ["fullfilm", "On location"], ["e3", "Same set, different light"]],
         palette: ["#121214", "#3F8F8C", "#8E8C88", "#E8A33D"], mood: ["energy", "belonging", "warm", "open"],
         cols: ["#", "What he covers", "Kept out"],
@@ -194,7 +195,7 @@
         concept: "Katharina on the Wellness Loop: how wellbeing, hospitality (including Hilton) and the small details come together across Sumou Boulevard.",
         why: "Wellness is the strategy behind Befit Living, so it needs its own expert voice.",
         target: "Shows wellness is more than exercise.",
-        shoot: SOFA("Katharina", "Violet back wall, the warmest key of the five to match her tone."),
+        shoot: SOFA("Katharina", "set to a deep violet for this episode"),
         frames: [["e3", "Katharina on set"], ["teaser", "Series look"], ["fullfilm", "On location"], ["e2", "Same set, different light"]],
         palette: ["#121214", "#7A62E0", "#EDE6DA", "#E8A33D"], mood: ["soft", "considered", "hospitality", "detail"],
         cols: ["#", "What she covers", "Kept out"],
@@ -205,7 +206,7 @@
         concept: "Omar on the units and offering around Befit Living, and the idea of bringing the places you need closer to the life you want.",
         why: "Buyers need the practical side: what's offered, where, and why being next to Befit Living adds value.",
         target: "The sales voice of the series, informative, not pushy.",
-        shoot: SOFA("Omar", "Neutral concrete with a cool edge light, the most businesslike set-up."),
+        shoot: SOFA("Omar", "turned down so the concrete reads neutral, the most businesslike look of the five"),
         frames: [["e4", "Omar on set"], ["teaser", "Series look"], ["bdeep", "The master plan"], ["fullfilm", "On location"]],
         palette: ["#121214", "#9AA7B8", "#8E8C88", "#E8A33D"], mood: ["clear", "practical", "steady", "value"],
         cols: ["#", "What he covers", "Kept out"],
@@ -216,7 +217,7 @@
         concept: "Raef on the thinking behind Befit Living, where architecture, landscape and community come together with intention.",
         why: "Omar says what is offered; Raef explains why it was designed and placed that way.",
         target: "Closes the series on the details.",
-        shoot: SOFA("Raef", "Darker, more graphic light on the back wall to suit the architect."),
+        shoot: SOFA("Raef", "turned down for a darker, more graphic look that suits the architect"),
         frames: [["e5", "Raef on set"], ["rdeep", "Long-form set-up"], ["fullfilm", "Plans on the table"], ["bdeep", "The master plan"]],
         palette: ["#101012", "#5E6BD0", "#8E8C88", "#C9A96E"], mood: ["precise", "graphic", "intent", "detail"],
         cols: ["#", "Question (asked in Arabic)", "Thread"], rtl: true,
@@ -227,7 +228,7 @@
         concept: "The five episodes joined into one film, in the order the brief set: experience, offering, design, wellness, community, with B-roll of the plans and the site between voices.",
         why: "The episodes worked on their own. Together they tell the full story of Befit Living.",
         target: "One film the brand can use long after the launch.",
-        shoot: { kind: "edit", rows: [["Source", "The five interviews plus B-roll."], ["B-roll", "Hands over architectural plans, models and the site, shot handheld and close."], ["Structure", "Experience → Offering → Design → Wellness → Community, one voice per part."], ["Rhythm", "Each speaker gets one strong line, then the next voice picks up the thought."], ["Sound", "Interview audio carries it, music underneath."]] },
+        shoot: { kind: "edit", rows: [["Source", "The five interviews (A-cam and B-cam angles) plus B-roll."], ["B-roll", "Hands over architectural plans and models, shot close by the moving C-cam."], ["Structure", "Experience → Offering → Design → Wellness → Community, one voice per part."], ["Rhythm", "Each speaker gets one strong line, then the next voice picks up the thought."], ["Sound", "Interview audio carries it, music underneath."]] },
         frames: [["fullfilm", "Plans on the table"], ["e1", "Experience"], ["e4", "Offering"], ["e2", "Community"]],
         palette: BPAL, mood: ["connected", "complete", "documentary", "calm"],
         cols: ["Part", "Speaker", "Core question"],
@@ -249,7 +250,7 @@
         concept: "A longer cut with Raef on design that goes beyond looks: how people use a space, move through it, and meet in it.",
         why: "For the people who care about the design, the full answer from the architect himself.",
         target: "Watch time on a niche, high-intent audience.",
-        shoot: { kind: "interview", rows: [["Camera", "Same set as the series, tighter on Raef."], ["Framing", "Medium close-up, hands in frame as he explains."], ["Eye line", "To the interviewer beside the lens."], ["Light", "Bright, clean wall behind him, soft key."], ["Sound", "Lav mic, questions in the mixed Arabic-English version."]] },
+        shoot: { kind: "interview3", tube: "off", rows: [["Cameras", "Same three-camera set-up; this cut leans on the B-cam angle from the left, with C-cam close-ups of his hands as he explains."], ["Framing", "Medium shot from the side, hands in frame."], ["Eye line", "To the interviewer beside the A-cam."], ["Lighting", "Key from the right (white), warm fill from the left. Seen from the side, the wall behind him reads bright and clean."], ["Sound", "Lav mic, questions in the mixed Arabic-English version."]] },
         frames: [["rdeep", "Raef, long-form"], ["e5", "Episode 5 set"], ["fullfilm", "Plans"], ["bdeep", "The master plan"]],
         palette: ["#F1EFEA", "#5E6BD0", "#8E8C88", "#121214"], mood: ["clear", "thoughtful", "light", "precise"],
         cols: ["#", "Question (asked in Arabic)", "Thread"], rtl: true,
@@ -280,11 +281,12 @@
     const lbl = (x, y, t) => `<text x="${x}" y="${y}" fill="#93A0C0" font-size="10" font-family="JetBrains Mono, monospace" text-anchor="middle">${t}</text>`;
     let g = "";
     if (kind === "interview") g = `<rect x="40" y="14" width="180" height="24" rx="6" fill="#1A2030"/>${lbl(130, 30, "back wall / set")}${cone(130, 160, 86)}${person(130, 70)}${lbl(130, 100, "subject")}${light(46, 86)}${lbl(46, 110, "key")}${light(214, 54)}${lbl(214, 78, "back light")}${cam(130, 168, -90)}${lbl(130, 198, "camera · eye level")}<circle cx="182" cy="150" r="6" fill="#93A0C0"/>${lbl(196, 136, "interviewer")}`;
+    else if (kind === "interview3") g = `<rect x="34" y="10" width="192" height="22" rx="6" fill="#1A2030"/><rect x="60" y="34" width="140" height="5" rx="2.5" fill="url(#rgb)"/>${lbl(130, 25, "wall · RGB tube")}${cone(130, 164, 82)}${person(130, 70)}${lbl(130, 99, "subject")}<circle cx="222" cy="78" r="8" fill="#FFFFFF"/>${lbl(222, 100, "key · white")}<circle cx="38" cy="80" r="8" fill="#F2B33D"/>${lbl(38, 102, "fill · warm")}${cam(130, 172, -90)}${lbl(130, 200, "A · eye level")}${cam(46, 140, -45)}${lbl(46, 166, "B · left side")}<path d="M164 120 Q 196 132 186 156" stroke="${color}" stroke-width="2" fill="none" stroke-dasharray="4 4"/>${cam(186, 160, -120)}${lbl(214, 182, "C · moving")}`;
     else if (kind === "reveal") g = `${cone(130, 162, 76)}${person(130, 60)}${lbl(130, 34, "subject")}${cam(130, 170, -90)}${lbl(130, 198, "locked-off · eye level")}<path d="M148 72 Q 168 120 140 156" stroke="${color}" stroke-width="2" fill="none" stroke-dasharray="4 4"/>${lbl(204, 120, "glove to lens")}${light(46, 70)}${lbl(46, 94, "venue light")}`;
     else if (kind === "handheld") g = `${person(110, 64)}${person(170, 76)}${lbl(140, 34, "people in the room")}<path d="M40 170 Q 90 120 150 150 T 230 120" stroke="${color}" stroke-width="2" fill="none" stroke-dasharray="5 5"/>${cam(150, 150, -110)}${lbl(140, 198, "handheld · moves with it")}${light(225, 40)}${lbl(225, 64, "practicals")}`;
     else if (kind === "teaser") g = [0, 1, 2, 3, 4].map((i) => `<rect x="${26 + i * 44}" y="40" width="36" height="64" rx="4" fill="#2A2A2A"/><circle cx="${44 + i * 44}" cy="62" r="9" fill="#8E8C88"/>`).join("") + lbl(130, 130, "five shoots → one grid") + lbl(130, 152, "black & white");
     else g = `<rect x="26" y="40" width="58" height="96" rx="6" fill="#1A2030"/><rect x="100" y="40" width="58" height="96" rx="6" fill="${color}" opacity=".35"/><rect x="174" y="40" width="58" height="96" rx="6" fill="#1A2030"/>${lbl(55, 92, "voice")}${lbl(129, 92, "b-roll")}${lbl(203, 92, "voice")}${lbl(130, 162, "interviews + b-roll, cut as one")}`;
-    return `<svg viewBox="0 0 260 210" role="img" aria-label="Set-up plan">${g}</svg>`;
+    return `<svg viewBox="0 0 260 210" role="img" aria-label="Set-up plan"><defs><linearGradient id="rgb" x1="0" x2="1"><stop offset="0" stop-color="#7A62E0"/><stop offset=".5" stop-color="#3FB5B0"/><stop offset="1" stop-color="#E59AA8"/></linearGradient></defs>${g}</svg>`;
   }
 
   function pieceBlock(id, n, total) {
