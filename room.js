@@ -25,7 +25,7 @@ try {
   hint.textContent = 'Pick a portfolio below';
   throw e;
 }
-renderer.setPixelRatio(Math.min(devicePixelRatio, coarse ? 1.25 : 1.6));
+renderer.setPixelRatio(Math.min(devicePixelRatio, coarse ? 1.25 : 1.5));
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
 renderer.toneMappingExposure = 1.55;
 
@@ -510,13 +510,13 @@ const BRANDS = [
   { k: 'haier', n: 'Haier', f: 'brands/haier.svg', what: 'One of the world’s largest home appliance and electronics makers.', us: 'Content made with Haier for my channels.' },
   { k: 'hollyland', n: 'Hollyland', f: 'brands/hollyland.png', what: 'Wireless video and audio gear for creators, like the Lark wireless mics.', us: 'Creator gear content with Hollyland.' },
   { k: 'maono', n: 'Maono', f: 'brands/maono.svg', what: 'Microphones and audio gear for streamers, podcasters and creators.', us: 'Unboxed and street-tested the Maono WM820 A2 wireless mic, on TikTok and YouTube.' },
-  { k: 'xtrike', n: 'Xtrike Me', f: '', what: 'Budget gaming peripherals: headsets, mice, keyboards and pads.', us: 'Reviews of the GH-605 and GH-904 headsets and the GMP-290 mouse and pad bundle.' },
-  { k: 'hyperx', n: 'HyperX', f: 'brands/hyperx.png', what: 'Gaming headsets, keyboards and mice, part of HP.', us: 'Gaming gear content with HyperX.' },
+  { k: 'xtrike', n: 'Xtrike Me', f: 'brands/xtrike.webp', what: 'Budget gaming peripherals: headsets, mice, keyboards and pads.', us: 'Reviews of the GH-605 and GH-904 headsets and the GMP-290 mouse and pad bundle.' },
+  { k: 'hyperx', n: 'HyperX', f: 'brands/hyperx.webp', what: 'Gaming headsets, keyboards and mice, part of HP.', us: 'Gaming gear content with HyperX.' },
   { k: 'gamesir', n: 'GameSir', f: 'brands/gamesir.png', what: 'Game controllers for phones, consoles and PC.', us: 'Controller content with GameSir.' },
   { k: 'keychron', n: 'Keychron', f: 'brands/keychron.svg', what: 'Mechanical keyboards loved by developers and creators.', us: 'Keyboard and setup content with Keychron.' },
   { k: 'cammus', n: 'Cammus', f: 'brands/cammus.png', what: 'Direct-drive sim racing wheels, pedals and cockpits.', us: 'Sim racing content with Cammus.' },
   { k: 'terabox', n: 'TeraBox', f: 'brands/terabox.png', what: 'Cloud storage that gives everyone 1 TB free.', us: 'My two biggest TikToks ever: free phone storage (737.9K views) and a free 1 TB (607.1K views).' },
-  { k: 'buildtech', n: 'Build Tech', f: '', what: 'Egyptian PC hardware store.', us: 'A PC build series (the 125K and 40K EGP builds hit 55.5K and 38.3K views) and an RTX 5060 Ti review.' },
+  { k: 'buildtech', n: 'Build', f: 'brands/build.webp', what: 'Build Hardware Store, an Egyptian store for PC parts and tech. I also edit their product reels.', us: 'A PC build series (the 125K and 40K EGP builds hit 55.5K and 38.3K views) and an RTX 5060 Ti review.' },
   { k: 'technozone', n: 'Technozone', f: 'brands/technozone.png', what: 'Egyptian gaming peripherals brand.', us: 'Reviews of the V5, V6 and V62 mice, the K38, K75 and K78 headsets and the E32 keyboard.' },
   { k: 'playvital', n: 'PlayVital', f: 'brands/playvital.png', what: 'Skins, grips and accessories for PlayStation, Xbox and Switch.', us: 'Console accessory videos: 246K views on TikTok, 20K and 17K on YouTube Shorts.' },
   { k: 'fifine', n: 'Fifine', f: 'brands/fifine.png', dark: 1, what: 'Microphones for gamers, streamers and podcasters.', us: 'Unboxed the Ampligame A8 gaming mic, 12K views on YouTube Shorts.' },
@@ -524,7 +524,7 @@ const BRANDS = [
   { k: 'pxn', n: 'PXN', f: 'brands/pxn.svg', what: 'Racing wheels and controllers for PC and consoles.', us: 'The PXN V3 wheel review: 80K views on YouTube and 152K on Shorts.' },
   { k: 'onikuma', n: 'Onikuma', f: 'brands/onikuma.png', what: 'Budget gaming headsets.', us: 'Reviews of the K19 and K1B headsets.' },
   { k: 'adcb', n: 'ADCB', f: 'brands/adcb.svg', what: 'Abu Dhabi Commercial Bank, with a branch network in Egypt.', us: 'With ADCB Egypt: a credit card that keeps giving you discounts.' },
-  { k: 'ido', n: 'ido lighting', f: '', what: 'Smart fairy lights and room lighting.', us: 'The smartest fairy lights you can buy.' }
+  { k: 'ido', n: 'iDO lighting', f: 'brands/ido.webp', what: 'Smart fairy lights and room lighting.', us: 'The smartest fairy lights you can buy.' }
 ];
 const shelfFace = add(new THREE.PlaneGeometry(1.0, 1.9), new THREE.MeshBasicMaterial({ visible: false }));
 shelfFace.userData = { kind: 'shelf' };
@@ -732,8 +732,7 @@ shelfFace.userData = { kind: 'shelf' };
   });
   bc.updateMatrixWorld(true);
   shelfFace.position.set(3.4 - 0.16, 0.95, 1.15); shelfFace.rotation.y = -Math.PI / 2;
-  L(new THREE.PointLight(0xffe4c4, 1.2, 2.6, 2)).position.set(2.55, 1.45, 1.15);   // soft light on the shelves
-  L(new THREE.PointLight(0xffe4c4, 1.2, 2.6, 2)).position.set(2.6, 0.7, 1.15);
+  L(new THREE.PointLight(0xffe4c4, 1.9, 3, 2)).position.set(2.5, 1.1, 1.15);   // soft light on the shelves
   // reading chair facing the desk
   const ch = new THREE.Group(); ch.position.set(2.75, 0, 1.95); ch.rotation.y = -2.4; scene.add(ch);
   const fabricC = M(0x7a4a2e, 0.85);
@@ -774,13 +773,13 @@ L(new THREE.HemisphereLight(0xa4abcf, 0x2a2018, 1.6));
 L(new THREE.AmbientLight(0x3a4670, 0.55));
 L(new THREE.PointLight(0xffe2bf, 5, 9, 1.6)).position.set(0.2, 3.2, 2.2);   // soft room fill from above
 RectAreaLightUniformsLib.init();
-monitors.forEach(m => {
-  const ral = new THREE.RectAreaLight(0x8fb0ff, 2.4, SW, SH);
+{ // one wide light for the glow of all three screens (cheaper than one per screen)
+  const m = monitors[1], ral = new THREE.RectAreaLight(0x8fb0ff, 2.4, SW * 3, SH);
   const wp = new THREE.Vector3(), n = new THREE.Vector3(0, 0, 1);
   m.screen.getWorldPosition(wp); n.applyQuaternion(m.group.quaternion);
-  ral.position.copy(wp).addScaledVector(n, 0.02); ral.lookAt(wp.clone().add(n));
-  m.ral = L(ral);
-});
+  ral.position.copy(wp).addScaledVector(n, 0.05); ral.lookAt(wp.clone().add(n));
+  L(ral);
+}
 { // softbox key: big, soft, slightly warm
   const key = new THREE.RectAreaLight(0xffe6c4, 10, 0.62, 0.62);
   diff.getWorldPosition(key.position); key.lookAt(0.15, 1.05, 0.6); L(key);
@@ -789,7 +788,6 @@ const warm = L(new THREE.DirectionalLight(0xffc27a, 1.5)); warm.position.set(3.2
 L(new THREE.PointLight(0xffb85c, 4, 5, 2)).position.set(0.5, 2.5, 2.1);
 L(new THREE.PointLight(0x3b6bff, 1.5, 3.6, 2)).position.set(0, 1.2, -0.7);
 L(new THREE.PointLight(0x6b4bff, 2.5, 3, 2)).position.set(-0.1, 2.3, -0.55);
-L(new THREE.PointLight(0x5b3bff, 0.6, 1.4, 2)).position.set(1.35, 0.4, 0.1);
 const rim = L(new THREE.SpotLight(0xa9c5ff, 20, 9, 0.5, 0.7, 2));
 rim.position.set(-0.8, 3.4, 3.4); rim.target.position.set(0.3, 1.15, 1.0); scene.add(rim.target);
 
@@ -1353,9 +1351,10 @@ resetBtn.addEventListener('click', () => Object.assign(orbT, ORB0));
 section.appendChild(resetBtn);
 
 // ---------- render loop ----------
-let composer = null, bloom = null, baseFov = 38;
+let composer = null, bloom = null, baseFov = 38, noBloom = false, quality = 2, perfT = 0, perfN = 0, roomOnScreen = true;
+new IntersectionObserver(es => { roomOnScreen = es[0].isIntersecting; }).observe(section);
 function setupComposer(w, h) {
-  if (small()) { composer = null; return; }
+  if (small() || noBloom) { composer = null; return; }
   if (!composer) {
     composer = new EffectComposer(renderer);
     composer.addPass(new RenderPass(scene, camera));
@@ -1390,10 +1389,14 @@ monitors.forEach(m => { const a = new THREE.Object3D(); a.position.set(0, SH / 2
 
 function tick(now) {
   requestAnimationFrame(tick);
-  const active = root.dataset.mode === 'home' && !document.hidden;
+  const active = root.dataset.mode === 'home' && !document.hidden && roomOnScreen;
   if (!active) return;
   const t = now / 1000, dt = Math.min(0.05, (now - last) / 1000 || 0.016); last = now;
   frame++;
+  if (frame > 120 && quality > 0 && !fly) {   // slow machine? step down once, then again
+    perfT += dt; perfN++;
+    if (perfN === 90) { if (perfT / perfN > 1 / 45) { quality--; if (quality === 1) renderer.setPixelRatio(1); else { noBloom = true; composer = null; } resize(); } perfT = 0; perfN = 0; }
+  }
   const still = view && !fly;
   if (!started) { started = true; hint.textContent = coarse ? 'Drag to look around · tap a screen' : 'Drag to look around · scroll to zoom · click a screen'; if (!reduce) { const p = homePose(); pose.pos.copy(p.pos).add(new THREE.Vector3(0.6, 0.5, 1.6)); pose.tgt.copy(p.tgt); flyTo(p, 2400); } }
   // power-on fade and light flicker
@@ -1410,7 +1413,7 @@ function tick(now) {
     const target = m.hot ? 0.86 : 0.74; m.screenMat.color.setScalar(THREE.MathUtils.lerp(m.screenMat.color.r, target, 0.15));
     const s = THREE.MathUtils.lerp(m.group.scale.x, m.hot ? 1.035 : 1, 0.15); m.group.scale.setScalar(s);
   });
-  if (frame % 2 === 0) monitors.forEach(m => { if (still && view.type === 'screen' && view.m === m) return; m.draw(m.tex.ctx, t); m.tex.t.needsUpdate = true; });
+  if (frame % 3 === 0 && !(view && view.type === 'shelf')) { const m = monitors[(frame / 3) % monitors.length]; if (!(still && view.type === 'screen' && view.m === m)) { m.draw(m.tex.ctx, t); m.tex.t.needsUpdate = true; } }
   pegTags.forEach(p => {
     if (p.held) {
       p.pivot.position.lerp(p.target, 0.25); p.pivot.scale.setScalar(THREE.MathUtils.lerp(p.pivot.scale.x, 2.8, 0.15));
@@ -1463,6 +1466,11 @@ function tick(now) {
   if (composer) composer.render(); else renderer.render(scene, camera);
 }
 requestAnimationFrame(tick);
+{ // most of the room never moves: skip recomputing those matrices every frame
+  const moving = new Set([...monitors.map(m => m.group), ...fans.map(f => f.ring), head, ...pegTags.map(p => p.pivot), ...figs.map(f => f.g), ...figSpin]);
+  scene.updateMatrixWorld(true);
+  scene.traverse(o => { if (!moving.has(o) && !o.isLight && !o.isCamera && o !== scene) { o.updateMatrix(); o.matrixAutoUpdate = false; } });
+}
 
 // coming back to the room: pull the camera out of the screen we entered
 new MutationObserver(() => {
