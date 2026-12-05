@@ -152,7 +152,7 @@ const STICK = ['#EEF2FA', '#C9DAFF', '#FFE3A3', '#D9CCFF', '#BFF0DA'];
   pegC.t.needsUpdate = true;
 }
 add(RB(PBW + 0.05, PBH + 0.05, 0.025, 0.012), M(0x0a0c16, 0.6, 0.2), 0, 0, -0.012, peg);
-const pegFace = add(new THREE.PlaneGeometry(PBW, PBH), new THREE.MeshStandardMaterial({ map: pegC.t, roughness: 1, emissiveMap: pegC.t, emissive: 0xffffff, emissiveIntensity: 0.32 }), 0, 0, 0.002, peg);
+const pegFace = add(new THREE.PlaneGeometry(PBW, PBH), new THREE.MeshStandardMaterial({ map: pegC.t, roughness: 1, emissiveMap: pegC.t, emissive: 0xffffff, emissiveIntensity: 0.2 }), 0, 0, 0.002, peg);
 pegFace.userData = { kind: 'kit' };
 const pegTags = [];
 function keychainTexture(name, accent) {
@@ -425,7 +425,7 @@ monitors.forEach(m => {
   diff.getWorldPosition(key.position); key.lookAt(0.15, 1.05, 0.6); L(key);
 }
 const warm = L(new THREE.DirectionalLight(0xffc27a, 1.5)); warm.position.set(3.2, 2.6, 2.4); warm.target.position.set(0, 0.9, 0); scene.add(warm.target);
-L(new THREE.PointLight(0xffb85c, 6, 5, 2)).position.set(1.4, 2.3, 1.7);
+L(new THREE.PointLight(0xffb85c, 4, 5, 2)).position.set(0.5, 2.5, 2.1);
 L(new THREE.PointLight(0x3b6bff, 3.2, 3.6, 2)).position.set(0, 0.95, -0.7);
 L(new THREE.PointLight(0x6b4bff, 2.5, 3, 2)).position.set(-0.1, 2.3, -0.55);
 L(new THREE.PointLight(0x5b3bff, 1.1, 1.4, 2)).position.set(1.35, 0.4, 0.1);
