@@ -13,7 +13,7 @@
     period: "Ambassador launch · Sept 2026",
     brief: {
       ask: [
-        "Announce Mostafa Shobeir, goalkeeper for Egypt and Al Ahly, as the new Paragon | Adeer ambassador.",
+        "Announce Mostafa Shobeir, Egypt's national-team goalkeeper, as the new Paragon | Adeer ambassador.",
         "Make it feel like a signing, not an ad.",
         "Tie him to Sumou Boulevard: sport, community, a healthy way of living.",
         "Everything comes from one evening: the signing event."
