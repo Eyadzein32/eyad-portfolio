@@ -218,7 +218,7 @@ add(RB(0.06, 0.02, 0.012, 0.004), M(0x9aa6c2, 0.3, 0.8), 0, CVH / 2 + 0.012, 0.0
 // ---------- desk ----------
 add(RB(2.5, 0.05, 0.86, 0.02), M(0x141828, 0.42, 0.25), 0, 0.74, 0);
 [[-1.17, -0.36], [1.17, -0.36], [-1.17, 0.36], [1.17, 0.36]].forEach(([x, z]) => add(new THREE.BoxGeometry(0.05, 0.72, 0.05), M(0x0d1020, 0.4, 0.6), x, 0.36, z));
-add(new THREE.BoxGeometry(2.4, 0.012, 0.012), E(0x3b6bff, 2.4), 0, 0.775, -0.42);   // LED strip behind monitors
+const ledStrip = add(new THREE.BoxGeometry(2.4, 0.012, 0.012), E(0x3b6bff, 2.4), 0, 0.775, -0.42);   // LED strip behind monitors
 add(new THREE.BoxGeometry(2.44, 0.008, 0.008), E(0x6b7dff, 2), 0, 0.71, 0.43);       // under-desk edge glow
 add(RB(1.16, 0.004, 0.44, 0.002), E(0x3b6bff, 0.9), 0, 0.766, 0.16);                 // desk mat glow edge
 add(RB(1.12, 0.008, 0.42, 0.003), M(0x0b0f1d, 0.95), 0, 0.768, 0.16);               // desk mat
@@ -236,6 +236,33 @@ const keyTop = add(new THREE.PlaneGeometry(0.42, 0.135), new THREE.MeshStandardM
 keyTop.rotation.x = -Math.PI / 2;
 const mouse = add(new THREE.CapsuleGeometry(0.022, 0.04, 6, 12), M(0x1a1f33, 0.45, 0.2), 0.42, 0.785, 0.2);
 mouse.rotation.x = Math.PI / 2; mouse.scale.set(1.2, 1, 0.55);
+// ---------- the desk music player: click it to play an original synthwave loop (music.js) ----------
+const player = new THREE.Group(); player.position.set(0.8, 0.766, 0.26); player.rotation.y = -0.35; player.scale.setScalar(1.5); scene.add(player);
+add(RB(0.2, 0.03, 0.11, 0.012), M(0x10142a, 0.4, 0.3), 0, 0.015, 0, player);                       // body
+const pScreenBody = new THREE.Group(); pScreenBody.position.set(-0.02, 0.03, -0.01); pScreenBody.rotation.x = -0.9; player.add(pScreenBody);
+add(RB(0.15, 0.09, 0.012, 0.008), M(0x0b0e1c, 0.35, 0.3), 0, 0.045, 0, pScreenBody);
+const pTex = canvasTex(384, 224);
+const pScreen = add(new THREE.PlaneGeometry(0.136, 0.078), new THREE.MeshBasicMaterial({ map: pTex.t, toneMapped: false }), 0, 0.045, 0.0065, pScreenBody);
+add(new THREE.CylinderGeometry(0.022, 0.024, 0.016, 28), M(0xc3c9d6, 0.25, 0.9), 0.072, 0.038, 0.01, player);  // dial
+add(new THREE.CylinderGeometry(0.016, 0.016, 0.002, 28), M(0x1a2040, 0.5, 0.3), 0.072, 0.0465, 0.01, player);
+const pLedMat = new THREE.MeshBasicMaterial({ color: 0x3b6bff, toneMapped: false });
+add(new THREE.BoxGeometry(0.18, 0.004, 0.003), pLedMat, 0, 0.004, 0.056, player);                   // front light bar
+const pHit = add(new THREE.BoxGeometry(0.22, 0.12, 0.14), new THREE.MeshBasicMaterial({ visible: false }), 0, 0.05, 0, player);
+pHit.userData = { kind: 'hot', id: 'music' };
+const drawPlayer = (bands) => {
+  const x = pTex.ctx, W = 384, H = 224, on = window.roomMusic && window.roomMusic.playing;
+  const g = x.createLinearGradient(0, 0, W, H); g.addColorStop(0, '#0d1633'); g.addColorStop(1, '#05070d'); x.fillStyle = g; x.fillRect(0, 0, W, H);
+  x.fillStyle = '#3b6bff'; x.fillRect(20, 20, 64, 64); x.fillStyle = '#9cc0ff';
+  x.beginPath(); x.arc(52, 52, 18, 0, Math.PI * 2); x.fill(); x.fillStyle = '#05070d'; x.beginPath(); x.arc(52, 52, 5, 0, Math.PI * 2); x.fill();
+  x.fillStyle = '#eef2fa'; x.font = '700 26px Archivo, system-ui, sans-serif'; x.fillText('Night Shift', 100, 46);
+  x.fillStyle = '#8c97b2'; x.font = '500 17px ui-monospace, monospace'; x.fillText(on ? 'NOW PLAYING' : 'CLICK TO PLAY', 100, 74);
+  const n = 16, bw = (W - 40) / n;
+  for (let i = 0; i < n; i++) { const v = on ? Math.max(0.06, (bands && bands[i]) || 0) : 0.06 + 0.04 * Math.sin(i * 0.8); const h = v * 100; x.fillStyle = i % 5 === 0 ? '#9cc0ff' : '#3b6bff'; x.fillRect(20 + i * bw + 2, 196 - h, bw - 5, h); }
+  x.fillStyle = on ? '#eef2fa' : '#3b6bff';
+  if (on) { x.fillRect(W - 50, 26, 8, 30); x.fillRect(W - 36, 26, 8, 30); } else { x.beginPath(); x.moveTo(W - 50, 24); x.lineTo(W - 24, 41); x.lineTo(W - 50, 58); x.fill(); }
+  pTex.t.needsUpdate = true;
+};
+drawPlayer();
 add(new THREE.CylinderGeometry(0.04, 0.036, 0.1, 24), M(0x8a93a8, 0.6), -0.42, 0.82, 0.3);       // mug
 add(new THREE.TorusGeometry(0.025, 0.007, 8, 16), M(0xdfe6f5, 0.4), -0.38, 0.82, 0.3).rotation.y = Math.PI / 2;
 
@@ -964,6 +991,7 @@ const HOT = {
 };
 HOT.kit = { label: 'My toolkit', obj: null };
 HOT.cv = { label: 'My CV', obj: cvPaper };
+HOT.music = { label: 'Play music', obj: pHit, open: () => window.roomMusic && window.roomMusic.toggle() };
 HOT.journal = { label: 'My journal', obj: deskNoteHit, open: () => window.openJournal && window.openJournal() };
 // ---------- the shelf: things Eyad loves, each figure tells a story ----------
 const FIG = {
@@ -988,6 +1016,7 @@ Object.entries(HOT).forEach(([id, h]) => {
   b.addEventListener('click', () => id === 'kit' ? enterKit() : id === 'cv' ? enterCv() : id === 'shelf' ? enterShelf() : openPop(id));
   tagsEl.appendChild(b); h.el = b;
 });
+if (window.roomMusic) window.roomMusic.on(on => { HOT.music.el.querySelector('span').textContent = on ? 'Pause music' : 'Play music'; HOT.music.el.classList.toggle('on', on); drawPlayer(); });
 const bubble = document.createElement('div');
 bubble.className = 'cam-bubble';
 bubble.innerHTML = '<header><span><b>●</b> CAM <em></em></span><span class="cb-n"></span></header><div class="cam-view"><i></i><span class="cam-cap"></span></div>';
@@ -1267,7 +1296,7 @@ section.querySelectorAll('[data-door]').forEach(a => a.addEventListener('click',
 
 // ---------- picking ----------
 const ray = new THREE.Raycaster(), ndc = new THREE.Vector2(-2, -2);
-const pickables = [...monitors.map(m => m.screen), macScreen, deskNoteHit, camBody, pegFace, cvPaper, shelfFace];
+const pickables = [...monitors.map(m => m.screen), macScreen, deskNoteHit, pHit, camBody, pegFace, cvPaper, shelfFace];
 const figPick = figs.map(f => f.hit);
 let hover = null;
 function setHover(h) {
@@ -1423,6 +1452,12 @@ function tick(now) {
   if (power < 1) power = Math.min(1, power + dt * 0.7);
   const flick = power < 1 ? (Math.random() > 0.15 ? 1 : 0.35) : 1;
   glow.forEach(m => m.color.copy(m.userData.base).multiplyScalar(power * flick));
+  if (window.roomMusic && window.roomMusic.playing) {   // the room breathes with the music
+    const lv = window.roomMusic.level();
+    ledStrip.material.color.multiplyScalar(0.7 + lv * 1.6);
+    pLedMat.color.setRGB(0.23 + lv * 0.9, 0.42 + lv * 0.9, 1);
+    if (frame % 2 === 0) drawPlayer(window.roomMusic.bands(16));
+  } else pLedMat.color.setRGB(0.12, 0.2, 0.5);
   lights.forEach(l => { l.intensity = l.userData.base * power; });
   // animated bits
   hexes.forEach(h => { const k = 0.5 + 0.5 * Math.sin(t * 0.6 + h.ph); h.mat.color.setRGB(0.12 + 0.22 * k, 0.3 - 0.08 * k, 1).multiplyScalar(0.36 * power); });
