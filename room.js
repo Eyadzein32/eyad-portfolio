@@ -236,7 +236,7 @@ const keyTop = add(new THREE.PlaneGeometry(0.42, 0.135), new THREE.MeshStandardM
 keyTop.rotation.x = -Math.PI / 2;
 const mouse = add(new THREE.CapsuleGeometry(0.022, 0.04, 6, 12), M(0x1a1f33, 0.45, 0.2), 0.42, 0.785, 0.2);
 mouse.rotation.x = Math.PI / 2; mouse.scale.set(1.2, 1, 0.55);
-add(new THREE.CylinderGeometry(0.04, 0.036, 0.1, 24), M(0xdfe6f5, 0.4), -0.42, 0.82, 0.3);       // mug
+add(new THREE.CylinderGeometry(0.04, 0.036, 0.1, 24), M(0x8a93a8, 0.6), -0.42, 0.82, 0.3);       // mug
 add(new THREE.TorusGeometry(0.025, 0.007, 8, 16), M(0xdfe6f5, 0.4), -0.38, 0.82, 0.3).rotation.y = Math.PI / 2;
 
 // ---------- monitors ----------
@@ -246,7 +246,7 @@ function makeMonitor(mode, label, num, x, z, rotY, draw) {
   const g = new THREE.Group(); g.position.set(x, 1.2, z); g.rotation.y = rotY; scene.add(g);
   add(RB(SW + 0.035, SH + 0.035, 0.03, 0.012), M(0x0a0c14, 0.4, 0.35), 0, 0, 0, g);
   const tex = canvasTex(1024, 576);
-  const screenMat = new THREE.MeshBasicMaterial({ map: tex.t, toneMapped: false, color: new THREE.Color(0.82, 0.82, 0.82) });
+  const screenMat = new THREE.MeshBasicMaterial({ map: tex.t, toneMapped: false, color: new THREE.Color(0.74, 0.74, 0.74) });
   const screen = add(new THREE.PlaneGeometry(SW, SH), screenMat, 0, 0, 0.0155, g);
   add(new THREE.BoxGeometry(0.05, 0.25, 0.03), M(0x0d1020, 0.75, 0.2), 0, -0.33, -0.035, g);
   add(RB(0.26, 0.012, 0.18, 0.005), M(0x0d1020, 0.8, 0.15), 0, -0.428, -0.03, g);
@@ -265,17 +265,17 @@ const monContent = makeMonitor('content', 'Content creation', '03', 0.84, -0.2, 
 
 // ---------- MacBook ----------
 const mac = new THREE.Group(); mac.position.set(-0.8, 0.771, 0.2); mac.rotation.y = 0.5; scene.add(mac);
-add(RB(0.32, 0.012, 0.22, 0.006), M(0xb9c2d6, 0.3, 0.85), 0, 0, 0, mac);
+add(RB(0.32, 0.012, 0.22, 0.006), M(0x8d96aa, 0.4, 0.7), 0, 0, 0, mac);
 const lid = new THREE.Group(); lid.position.set(0, 0.006, -0.11); lid.rotation.x = -0.28; mac.add(lid);
 add(RB(0.32, 0.21, 0.006, 0.006), M(0xb9c2d6, 0.3, 0.85), 0, 0.105, 0, lid);
 const macTex = canvasTex(640, 420);
-const macScreen = add(new THREE.PlaneGeometry(0.3, 0.19), new THREE.MeshBasicMaterial({ map: macTex.t, toneMapped: false, color: new THREE.Color(0.85, 0.85, 0.85) }), 0, 0.107, 0.0035, lid);
+const macScreen = add(new THREE.PlaneGeometry(0.3, 0.19), new THREE.MeshBasicMaterial({ map: macTex.t, toneMapped: false, color: new THREE.Color(0.7, 0.7, 0.7) }), 0, 0.107, 0.0035, lid);
 macScreen.userData = { kind: 'hot', id: 'about' };
 
 // ---------- PC tower ----------
 const pc = new THREE.Group(); pc.position.set(1.55, 0.29, -0.05); scene.add(pc);
 const pcBody = add(RB(0.26, 0.58, 0.5, 0.015), M(0x0b0e18, 0.35, 0.45), 0, 0, 0, pc);
-add(new THREE.PlaneGeometry(0.44, 0.5), E(0x3a2fb6, 0.4), -0.12, 0, 0, pc).rotation.y = -Math.PI / 2;   // inner glow behind glass
+add(new THREE.PlaneGeometry(0.44, 0.5), E(0x3a2fb6, 0.25), -0.12, 0, 0, pc).rotation.y = -Math.PI / 2;   // inner glow behind glass
 add(new THREE.PlaneGeometry(0.46, 0.53), new THREE.MeshStandardMaterial({ color: 0x0a1020, roughness: 0.3, metalness: 0.2, transparent: true, opacity: 0.45 }), -0.132, 0, 0, pc).rotation.y = -Math.PI / 2;
 const fans = [];
 [0.16, 0, -0.16].forEach((y, i) => {
@@ -502,33 +502,164 @@ head.children.forEach(m => { if (m.isMesh) m.userData = {}; });
   [-1, 1].forEach(s => add(new THREE.CylinderGeometry(0.006, 0.006, 0.35, 6), standMat, s * 0.1, 0.17, 0.08, gtr).rotation.z = s * 0.5);
 }
 
+const figs = [], figSpin = [];
+const shelfFace = add(new THREE.PlaneGeometry(1.0, 1.9), new THREE.MeshBasicMaterial({ visible: false }));
+shelfFace.userData = { kind: 'shelf' };
 // ---------- the right side: a wall, a bookcase, a reading chair and a floor lamp ----------
 {
   const rwall = add(new THREE.PlaneGeometry(12, 6), M(0x232a3e, 0.9), 3.6, 3, 2); rwall.rotation.y = -Math.PI / 2;
   const oak = M(0x3a2a1e, 0.65, 0.05), shelfDark = M(0x15171f, 0.6, 0.2);
   // bookcase against the right wall
   const bc = new THREE.Group(); bc.position.set(3.4, 0, 1.15); bc.rotation.y = -Math.PI / 2; scene.add(bc);
-  add(RB(1.0, 1.9, 0.34, 0.02), shelfDark, 0, 0.95, -0.02, bc);
+  add(RB(1.0, 1.9, 0.03, 0.01), shelfDark, 0, 0.95, -0.175, bc);                         // back panel
+  [-1, 1].forEach(sx => add(RB(0.035, 1.9, 0.36, 0.01), shelfDark, sx * 0.4875, 0.95, -0.01, bc));   // sides
+  add(RB(1.0, 0.035, 0.36, 0.01), shelfDark, 0, 1.8825, -0.01, bc);                       // top
+  add(RB(0.94, 0.1, 0.34, 0.01), shelfDark, 0, 0.05, -0.01, bc);                          // plinth
   const BOOK = [0x5b8cff, 0xf5b95b, 0xe8ecf3, 0x2f6a43, 0x9c3b3b, 0x3a2f55, 0xc9a66b, 0x1d3a8a];
   let seed = 7; const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
-  [0.12, 0.5, 0.88, 1.26, 1.64].forEach((y, r) => {
-    add(RB(0.94, 0.025, 0.3, 0.005), oak, 0, y, 0.0, bc);
-    if (r === 4) return;
-    let x = -0.44;
-    while (x < 0.4) {
-      if (r === 1 && x > 0.05) { // a camera, a lens and a small figure on this shelf
-        add(RB(0.13, 0.085, 0.07, 0.014), M(0x1a1d25, 0.45, 0.3), 0.18, y + 0.055, 0.03, bc);
-        add(new THREE.CylinderGeometry(0.032, 0.034, 0.07, 20), M(0x0d0f14, 0.4, 0.4), 0.18, y + 0.055, 0.09, bc).rotation.x = Math.PI / 2;
-        add(new THREE.CylinderGeometry(0.035, 0.035, 0.11, 20), M(0x0d0f14, 0.4, 0.4), 0.34, y + 0.068, 0.02, bc);
-        break;
-      }
-      const w = 0.03 + rnd() * 0.035, h = 0.2 + rnd() * 0.12, lean = x > 0.3 ? -0.25 : 0;
-      const b = add(RB(w, h, 0.2, 0.004), M(BOOK[Math.floor(rnd() * BOOK.length)], 0.7), x + w / 2, y + 0.0125 + h / 2, 0.02, bc); b.rotation.z = lean;
+  const SY = [0.12, 0.5, 0.88, 1.26, 1.64];
+  SY.forEach(y => add(RB(0.94, 0.025, 0.3, 0.005), oak, 0, y, 0.0, bc));
+  const books = (r, x0, x1, lean = 0) => {   // a run of books on shelf r between x0 and x1
+    let x = x0; const y = SY[r];
+    while (x < x1 - 0.03) {
+      const w = 0.03 + rnd() * 0.035, h = Math.min(0.2 + rnd() * 0.12, r === 4 ? 0.2 : 0.32);
+      const b = add(RB(w, h, 0.2, 0.004), M(BOOK[Math.floor(rnd() * BOOK.length)], 0.7), x + w / 2, y + 0.0125 + h / 2, -0.03, bc);
       x += w + 0.004;
-      if (r === 2 && x > -0.05 && x < 0) x += 0.28;   // a gap with a plant
+      if (lean && x >= x1 - 0.03) { b.rotation.z = lean; b.position.x += 0.02; }
     }
-    if (r === 2) { add(new THREE.CylinderGeometry(0.06, 0.05, 0.1, 16), M(0xd9d4ca, 0.6), 0.1, y + 0.06, 0.02, bc); add(new THREE.SphereGeometry(0.08, 12, 10), M(0x3f8a55, 0.7), 0.1, y + 0.16, 0.02, bc).scale.set(1, 0.8, 1); }
+  };
+  books(0, -0.44, 0.44, -0.22); books(4, 0.06, 0.44);
+  // a soft warm strip under every shelf so the figures read in the dark corner
+  [0.5, 0.88, 1.26, 1.64].forEach(y => add(new THREE.PlaneGeometry(0.88, 0.008), E(0xffd9a8, 0.35), 0, y - 0.016, 0.145, bc).rotation.x = Math.PI / 2);
+  // ----- the figures: each one tells a bit about Eyad -----
+  const fig = (id, r, x, w, h, build) => {
+    const g = new THREE.Group(); g.position.set(x, SY[r] + 0.0125, 0.03); bc.add(g);
+    build(g);
+    const hit = add(new THREE.BoxGeometry(w, h, 0.2), new THREE.MeshBasicMaterial({ visible: false }), 0, h / 2, 0, g);
+    hit.userData = { kind: 'fig', id };
+    figs.push({ id, g, hit, base: g.position.clone(), s: 1 });
+  };
+  const blue = M(0x2655a3, 0.5), orange = M(0xf26229, 0.5);
+  // AuraCode: the studio's mark in lime on a black acrylic block
+  fig('aura', 3, -0.21, 0.26, 0.3, g => {
+    add(RB(0.24, 0.03, 0.1, 0.008), M(0x0b0d0e, 0.35, 0.3), 0, 0.015, 0, g);
+    add(RB(0.22, 0.22, 0.035, 0.03), M(0x0b0d0e, 0.25, 0.2), 0, 0.14, -0.01, g);
+    const u = 0.0016, R = 38, sw = 7.5, a0 = 78 / 180 * Math.PI, a1 = (360 + 12) / 180 * Math.PI;
+    const sh = new THREE.Shape(); sh.absarc(0, 0, R + sw, a0, a1, false); sh.absarc(0, 0, R - sw, a1, a0, true);
+    const lime = M(0xc6f25b, 0.4, 0, { emissive: 0xc6f25b, emissiveIntensity: 0.05 });
+    const mk = new THREE.Group(); mk.position.set(-0.012, 0.13, 0.008); mk.scale.setScalar(u); g.add(mk);
+    add(new THREE.ExtrudeGeometry(sh, { depth: 6, bevelEnabled: false, curveSegments: 40 }), lime, 0, 0, 0, mk);
+    add(new THREE.BoxGeometry(22.5, 22.5, 6), lime, 26.9, 26.9, 3, mk);
+    const lc = canvasTex(256, 32), x = lc.ctx; x.fillStyle = '#0b0d0e'; x.fillRect(0, 0, 256, 32);
+    x.fillStyle = '#eef2e6'; x.font = '800 22px Archivo, system-ui, sans-serif'; x.textAlign = 'center'; x.fillText('auracode', 120, 24); x.fillStyle = '#c6f25b'; x.fillRect(176, 9, 7, 15); lc.t.needsUpdate = true;
+    add(new THREE.PlaneGeometry(0.2, 0.025), new THREE.MeshBasicMaterial({ map: lc.t, color: 0xb8b8b8 }), 0, 0.016, 0.0505, g);
   });
+  // Darsify: Dars, the blue mascot, standing up as a little figure
+  fig('dars', 3, 0.19, 0.3, 0.3, g => {
+    const u = 0.00095, P = (sx, sy, z = 0) => new THREE.Vector3((sx - 104) * u, (272 - sy) * u, z);
+    add(new THREE.CylinderGeometry(0.1, 0.105, 0.012, 32), M(0xe8ecf3, 0.3, 0, { transparent: true, opacity: 0.55 }), 0, 0.006, 0, g);
+    const d = new THREE.Group(); d.position.y = 0.012; g.add(d);
+    [82, 126].forEach(sx => {
+      const leg = add(new THREE.CylinderGeometry(9 * u, 9 * u, 54 * u, 12), blue, 0, 0, 0, d); leg.position.copy(P(sx, 227));
+      const foot = add(new THREE.SphereGeometry(1, 16, 10), orange, 0, 0, 0, d); foot.position.copy(P(sx === 82 ? 78 : 130, 264, 0.008)); foot.scale.set(22 * u, 10 * u, 26 * u);
+    });
+    [[[36, 156], [8, 152], [2, 114], [0, 110]], [[172, 160], [202, 152], [208, 120], [210, 116]]].forEach(([a, c, b, hand]) => {
+      const curve = new THREE.QuadraticBezierCurve3(P(...a), P(...c), P(...b));
+      add(new THREE.TubeGeometry(curve, 16, 8 * u, 10), blue, 0, 0, 0, d);
+      add(new THREE.SphereGeometry(14 * u, 16, 12), blue, 0, 0, 0, d).position.copy(P(...hand));
+    });
+    const asc = add(new THREE.CapsuleGeometry(18 * u, 152 * u, 8, 16), blue, 0, 0, 0, d); asc.position.copy(P(168, 118, -0.01));
+    const tip = add(new THREE.SphereGeometry(18.4 * u, 16, 10, 0, Math.PI * 2, 0, Math.PI / 2), orange, 0, 0, 0, d); tip.position.copy(P(168, 42, -0.01)); tip.scale.y = 1.25;
+    const body = add(new THREE.CylinderGeometry(74 * u, 74 * u, 0.05, 40), blue, 0, 0, 0, d); body.rotation.x = Math.PI / 2; body.position.copy(P(96, 139));
+    const fc = canvasTex(256, 256), x = fc.ctx, k = 256 / 148;   // the face, drawn from the brand file
+    x.fillStyle = '#2655a3'; x.fillRect(0, 0, 256, 256);
+    x.save(); x.scale(k, k); x.translate(-22, -65);
+    x.fillStyle = 'rgba(94,139,200,.3)'; x.beginPath(); x.ellipse(104, 142, 66, 56, 0, 0, 7); x.fill();
+    x.strokeStyle = '#0b1e30'; x.lineWidth = 6.5; x.lineCap = 'round';
+    [[64, 142, 80, 120, 96, 142], [116, 142, 132, 120, 148, 142], [84, 177, 104, 195, 124, 177]].forEach(([a, b, c, e, f, h]) => { x.beginPath(); x.moveTo(a, b); x.quadraticCurveTo(c, e, f, h); x.stroke(); });
+    x.restore(); fc.t.needsUpdate = true;
+    add(new THREE.CircleGeometry(74 * u, 40), new THREE.MeshStandardMaterial({ map: fc.t, roughness: 0.5 }), 0, 0, 0, d).position.copy(P(96, 139, 0.0252));
+  });
+  // a little 3D printer with a print on the bed (the $120 printer from Ebhar Misr)
+  fig('printer', 2, -0.27, 0.24, 0.27, g => {
+    const fr = M(0x1a1d25, 0.45, 0.5), al = M(0x9aa6c2, 0.35, 0.8);
+    add(RB(0.2, 0.03, 0.16, 0.006), fr, 0, 0.015, 0, g);
+    [-0.085, 0.085].forEach(x => add(RB(0.016, 0.22, 0.016, 0.003), fr, x, 0.13, -0.05, g));
+    add(RB(0.186, 0.016, 0.016, 0.003), fr, 0, 0.235, -0.05, g);
+    add(RB(0.15, 0.006, 0.12, 0.002), al, 0, 0.045, 0.01, g);
+    add(new THREE.CylinderGeometry(0.004, 0.004, 0.17, 8), al, 0, 0.17, -0.05, g).rotation.z = Math.PI / 2;
+    add(RB(0.04, 0.035, 0.035, 0.004), M(0xf26229, 0.5), 0.02, 0.17, -0.03, g);
+    add(new THREE.ConeGeometry(0.006, 0.012, 10), al, 0.02, 0.146, -0.022, g).rotation.x = Math.PI;
+    add(new THREE.CylinderGeometry(0.018, 0.026, 0.05, 6), M(0x5b8cff, 0.45), 0.0, 0.073, 0.02, g);   // the print
+    add(new THREE.TorusGeometry(0.03, 0.004, 8, 24, Math.PI * 1.4), M(0x9aa6c2, 0.4), 0.06, 0.24, -0.05, g).rotation.z = -0.4;   // filament
+  });
+  fig('plant', 2, 0.0, 0.01, 0.01, g => {
+    add(new THREE.CylinderGeometry(0.05, 0.04, 0.08, 16), M(0xd9d4ca, 0.6), 0, 0.04, -0.02, g);
+    add(new THREE.SphereGeometry(0.065, 12, 10), M(0x3f8a55, 0.7), 0, 0.12, -0.02, g).scale.set(1, 0.8, 1);
+  });
+  // a game controller and an EGYcon badge
+  fig('games', 2, 0.26, 0.26, 0.24, g => {
+    const pad = new THREE.Group(); pad.position.set(0, 0.05, 0.03); pad.rotation.x = -1.05; g.add(pad);
+    const shell = M(0x1d2233, 0.45, 0.1);
+    add(RB(0.13, 0.065, 0.028, 0.02), shell, 0, 0, 0, pad);
+    [-1, 1].forEach(s => { const gr = add(new THREE.CapsuleGeometry(0.022, 0.04, 6, 12), shell, s * 0.058, -0.028, -0.002, pad); gr.rotation.z = s * 0.45; });
+    [-1, 1].forEach(s => add(new THREE.CylinderGeometry(0.011, 0.011, 0.012, 16), M(0x0d0f14, 0.6), s * 0.025, -0.012, 0.016, pad).rotation.x = Math.PI / 2);
+    [[0x5b8cff, 0, 0.012], [0xf26229, 0.012, 0], [0x3fb57a, 0, -0.012], [0xf5b95b, -0.012, 0]].forEach(([c, dx, dy]) => add(new THREE.CylinderGeometry(0.0055, 0.0055, 0.008, 12), E(c, 0.55), 0.046 + dx, 0.012 + dy, 0.015, pad).rotation.x = Math.PI / 2);
+    add(RB(0.026, 0.008, 0.006, 0.002), M(0x0d0f14, 0.5), -0.046, 0.012, 0.015, pad); add(RB(0.008, 0.026, 0.006, 0.002), M(0x0d0f14, 0.5), -0.046, 0.012, 0.015, pad);
+    add(new THREE.PlaneGeometry(0.05, 0.006), E(0x7a5bff, 0.6), 0, 0.03, 0.0145, pad);
+    const bc2 = canvasTex(128, 176), x = bc2.ctx;
+    x.fillStyle = '#f2efe8'; x.fillRect(0, 0, 128, 176); x.fillStyle = '#c8102e'; x.fillRect(0, 0, 128, 46);
+    x.fillStyle = '#fff'; x.font = '800 26px Archivo, system-ui, sans-serif'; x.textAlign = 'center'; x.fillText('EGYcon', 64, 33);
+    x.fillStyle = '#14161c'; x.font = '700 20px Archivo, system-ui, sans-serif'; x.fillText('CREATOR', 64, 96); x.font = '600 16px ui-monospace, monospace'; x.fillText('2023', 64, 124);
+    x.fillStyle = '#5b8cff'; x.fillRect(24, 146, 80, 10); bc2.t.needsUpdate = true;
+    const badge = add(new THREE.PlaneGeometry(0.06, 0.0825), new THREE.MeshStandardMaterial({ map: bc2.t, roughness: 0.8 }), 0.05, 0.09, -0.06, g); badge.rotation.set(-0.08, -0.15, 0.06);
+    add(new THREE.TorusGeometry(0.05, 0.002, 6, 30, Math.PI), M(0x5b8cff, 0.6), 0.05, 0.13, -0.065, g).rotation.z = 0.06;
+  });
+  // a scale model of his EV
+  fig('car', 1, -0.27, 0.32, 0.16, g => {
+    add(RB(0.28, 0.012, 0.13, 0.004), M(0x14161c, 0.4, 0.3), 0, 0.006, 0, g);
+    const car = new THREE.Group(); car.position.y = 0.012; car.rotation.y = 0.3; car.scale.setScalar(0.95); g.add(car);
+    const paint = M(0xc9cfdb, 0.45, 0.15), glass = M(0x0d1220, 0.15, 0.6);
+    add(RB(0.22, 0.045, 0.095, 0.018), paint, 0, 0.038, 0, car);
+    add(RB(0.13, 0.04, 0.085, 0.016), glass, -0.012, 0.072, 0, car);
+    add(RB(0.125, 0.006, 0.08, 0.003), paint, -0.012, 0.093, 0, car);
+    [[-0.07, 1], [0.07, 1], [-0.07, -1], [0.07, -1]].forEach(([x, s]) => add(new THREE.CylinderGeometry(0.019, 0.019, 0.014, 18), M(0x0d0f14, 0.7), x, 0.02, s * 0.046, car).rotation.x = Math.PI / 2);
+    add(new THREE.PlaneGeometry(0.075, 0.006), E(0x9cc0ff, 0.9), 0.111, 0.045, 0, car).rotation.y = Math.PI / 2;
+    add(new THREE.PlaneGeometry(0.08, 0.005), E(0xff3b3b, 0.7), -0.111, 0.047, 0, car).rotation.y = -Math.PI / 2;
+  });
+  // a rangefinder film camera
+  fig('camera', 1, 0.09, 0.2, 0.15, g => {
+    const cam = new THREE.Group(); cam.position.y = 0.045; cam.rotation.y = -0.25; g.add(cam);
+    add(RB(0.15, 0.08, 0.05, 0.01), M(0x1a1d25, 0.55, 0.1), 0, 0, 0, cam);
+    add(RB(0.15, 0.025, 0.052, 0.006), M(0xc3c9d6, 0.3, 0.85), 0, 0.03, 0, cam);
+    add(new THREE.CylinderGeometry(0.03, 0.032, 0.045, 24), M(0x0d0f14, 0.4, 0.4), 0.0, -0.005, 0.045, cam).rotation.x = Math.PI / 2;
+    add(new THREE.CircleGeometry(0.022, 24), M(0x1d3a8a, 0.1, 0.9), 0.0, -0.005, 0.068, cam);
+    add(RB(0.022, 0.014, 0.006, 0.002), M(0x0d1220, 0.2, 0.6), -0.05, 0.031, 0.027, cam);
+    add(new THREE.CylinderGeometry(0.01, 0.01, 0.01, 14), M(0xc3c9d6, 0.3, 0.85), 0.05, 0.047, 0, cam);
+  });
+  // a podcast mic on a desk stand
+  fig('mic', 1, 0.34, 0.14, 0.27, g => {
+    add(new THREE.CylinderGeometry(0.045, 0.05, 0.012, 24), M(0x14161c, 0.4, 0.5), 0, 0.006, 0, g);
+    add(new THREE.CylinderGeometry(0.006, 0.006, 0.1, 10), M(0x9aa6c2, 0.3, 0.8), 0, 0.06, 0, g);
+    add(new THREE.TorusGeometry(0.03, 0.004, 8, 24, Math.PI), M(0x9aa6c2, 0.3, 0.8), 0, 0.14, 0, g).rotation.z = Math.PI;
+    add(new THREE.CapsuleGeometry(0.024, 0.075, 8, 20), M(0x23283a, 0.6, 0.3), 0, 0.17, 0, g);
+    add(new THREE.CylinderGeometry(0.0245, 0.0245, 0.012, 20), M(0x5b8cff, 0.4, 0.4), 0, 0.15, 0, g);
+  });
+  // a desk globe for the languages he speaks
+  fig('globe', 4, -0.25, 0.2, 0.22, g => {
+    add(new THREE.CylinderGeometry(0.04, 0.05, 0.015, 24), oak, 0, 0.008, 0, g);
+    add(new THREE.CylinderGeometry(0.006, 0.006, 0.04, 8), oak, 0, 0.03, 0, g);
+    const gc = canvasTex(256, 128), x = gc.ctx; x.fillStyle = '#1d3a8a'; x.fillRect(0, 0, 256, 128);
+    x.fillStyle = '#c9a66b'; [[40, 40, 26, 18], [70, 80, 14, 22], [128, 40, 24, 14], [140, 70, 16, 24], [190, 44, 34, 18], [210, 96, 16, 10]].forEach(([cx, cy, rx, ry]) => { x.beginPath(); x.ellipse(cx, cy, rx, ry, 0.3, 0, 7); x.fill(); });
+    gc.t.needsUpdate = true;
+    const ball = add(new THREE.SphereGeometry(0.065, 32, 20), new THREE.MeshStandardMaterial({ map: gc.t, roughness: 0.4 }), 0, 0.12, 0, g); ball.rotation.z = 0.4; figSpin.push(ball);
+    add(new THREE.TorusGeometry(0.072, 0.003, 6, 40, Math.PI * 1.2), M(0x9aa6c2, 0.3, 0.8), 0, 0.12, 0, g).rotation.set(0, Math.PI / 2, 0.4 - Math.PI * 0.1);
+  });
+  figs.splice(figs.findIndex(f => f.id === 'plant'), 1);   // the plant is only decoration
+  bc.updateMatrixWorld(true);
+  shelfFace.position.set(3.4 - 0.16, 0.95, 1.15); shelfFace.rotation.y = -Math.PI / 2;
+  L(new THREE.PointLight(0xffe4c4, 1.2, 2.6, 2)).position.set(2.55, 1.45, 1.15);   // soft light on the shelves
+  L(new THREE.PointLight(0xffe4c4, 1.2, 2.6, 2)).position.set(2.6, 0.7, 1.15);
   // reading chair facing the desk
   const ch = new THREE.Group(); ch.position.set(2.75, 0, 1.95); ch.rotation.y = -2.4; scene.add(ch);
   const fabricC = M(0x7a4a2e, 0.85);
@@ -547,8 +678,9 @@ head.children.forEach(m => { if (m.isMesh) m.userData = {}; });
   const fl = new THREE.Group(); fl.position.set(3.25, 0, 0.35); scene.add(fl);
   add(new THREE.CylinderGeometry(0.15, 0.17, 0.03, 24), shelfDark, 0, 0.015, 0, fl);
   add(new THREE.CylinderGeometry(0.012, 0.012, 1.5, 10), M(0x9aa6c2, 0.3, 0.8), 0, 0.77, 0, fl);
-  add(new THREE.CylinderGeometry(0.16, 0.22, 0.28, 28, 1, true), M(0xf3e6cf, 0.9, 0, { side: THREE.DoubleSide, emissive: 0xffb860, emissiveIntensity: 0.22 }), 0, 1.58, 0, fl);
-  L(new THREE.PointLight(0xffb45a, 3.2, 4.5, 1.8)).position.set(3.25, 1.5, 0.35);
+  add(new THREE.CylinderGeometry(0.16, 0.22, 0.28, 28, 1, true), M(0x9a8a72, 0.95, 0, { emissive: 0xffb860, emissiveIntensity: 0.05 }), 0, 1.58, 0, fl);
+  add(new THREE.CylinderGeometry(0.158, 0.218, 0.278, 28, 1, true), M(0x4a3f33, 1, 0, { side: THREE.BackSide }), 0, 1.58, 0, fl);
+  L(new THREE.PointLight(0xffb45a, 0.9, 3.2, 2)).position.set(3.25, 1.2, 0.35);
   // framed prints on the right wall
   [[0.35, 2.0, 0.5, 0.65, '#1d3a8a', '#f5b95b'], [0.95, 2.1, 0.38, 0.5, '#9c3b3b', '#e8ecf3'], [0.95, 1.55, 0.38, 0.38, '#2f6a43', '#c9a66b']].forEach(([z, y, w, h, a, b], i) => {
     const c = canvasTex(256, 320), x = c.ctx;
@@ -576,14 +708,14 @@ monitors.forEach(m => {
   m.ral = L(ral);
 });
 { // softbox key: big, soft, slightly warm
-  const key = new THREE.RectAreaLight(0xffe6c4, 14, 0.62, 0.62);
+  const key = new THREE.RectAreaLight(0xffe6c4, 10, 0.62, 0.62);
   diff.getWorldPosition(key.position); key.lookAt(0.15, 1.05, 0.6); L(key);
 }
 const warm = L(new THREE.DirectionalLight(0xffc27a, 1.5)); warm.position.set(3.2, 2.6, 2.4); warm.target.position.set(0, 0.9, 0); scene.add(warm.target);
 L(new THREE.PointLight(0xffb85c, 4, 5, 2)).position.set(0.5, 2.5, 2.1);
-L(new THREE.PointLight(0x3b6bff, 3.2, 3.6, 2)).position.set(0, 0.95, -0.7);
+L(new THREE.PointLight(0x3b6bff, 1.5, 3.6, 2)).position.set(0, 1.2, -0.7);
 L(new THREE.PointLight(0x6b4bff, 2.5, 3, 2)).position.set(-0.1, 2.3, -0.55);
-L(new THREE.PointLight(0x5b3bff, 1.1, 1.4, 2)).position.set(1.35, 0.4, 0.1);
+L(new THREE.PointLight(0x5b3bff, 0.6, 1.4, 2)).position.set(1.35, 0.4, 0.1);
 const rim = L(new THREE.SpotLight(0xa9c5ff, 20, 9, 0.5, 0.7, 2));
 rim.position.set(-0.8, 3.4, 3.4); rim.target.position.set(0.3, 1.15, 1.0); scene.add(rim.target);
 
@@ -668,7 +800,7 @@ function drawEdit(x, t) {
 function drawContent(x, t) {
   x.fillStyle = '#0f131d'; x.fillRect(0, 0, 1024, 576);
   // left: the shoot plan doc
-  x.fillStyle = '#eef2fa'; x.fillRect(16, 16, 480, 544);
+  x.fillStyle = '#aeb7cb'; x.fillRect(16, 16, 480, 544);
   x.fillStyle = '#0e1f52'; x.font = `800 26px ${SANS}`; x.fillText('Shoot plan · Reel 14', 44, 66);
   x.fillStyle = '#5a6684'; x.font = `500 14px ${MONO}`; x.fillText('Thu · Studio B · 9:16', 44, 92);
   const items = ['Hook: a question in the first second', 'B-roll: product close-ups x6', 'Captions in brand colors', 'Talking head, 2 angles', 'Post Thursday 7 pm'];
@@ -742,11 +874,24 @@ const HOT = {
 };
 HOT.kit = { label: 'My toolkit', obj: null };
 HOT.cv = { label: 'My CV', obj: cvPaper };
+// ---------- the shelf: things Eyad loves, each figure tells a story ----------
+const FIG = {
+  aura: { label: 'AuraCode', title: 'AuraCode', body: '<p><b>My software studio</b></p><p>AuraCode is the AI software company I co-founded and run as CEO. We build whole systems for businesses, from the first idea to the day it goes live.</p><p>Custom apps for iOS, Android and the web, AI features like assistants and forecasts, automation that runs reminders and reports by itself, live dashboards, payments and loyalty, and multi-brand systems with one account across every brand.</p><p>Our first client was Bagha Store, and Bagha OS (in my Code portfolio) is what we built for them.</p><div class="rp-links"><a href="https://www.instagram.com/auracodeeg/" target="_blank" rel="noopener">@auracodeeg ↗</a></div>' },
+  dars: { label: 'Darsify', title: 'Darsify · meet Dars', body: '<p><b>Teach more. Chase less.</b></p><p>Darsify is an education platform I co-founded and lead as CEO, with Seif Tolba as CTO. It takes the admin off teachers’ plates: classes, payments, attendance, assessments and student progress, all in one place.</p><p>It is built for three kinds of customers: private tutors, academies and schools.</p><p>This little guy is Dars, one of our mascots. He is the Darsify “d”, standing up.</p><div class="rp-links"><a href="https://darsify.net" target="_blank" rel="noopener">darsify.net ↗</a></div>' },
+  printer: { label: 'The $120 3D printer', title: 'A 3D printer for $120', body: '<p><b>Ebhar Misr · 2022</b></p><p>In school I won a grant for gifted students from Ebhar Misr and competed with a low-cost 3D printer I priced at $120.</p><p>It is where I fell for building things: hardware first, then software. That same itch is why I study software engineering at GUC today.</p>' },
+  games: { label: 'Gaming & anime', title: 'Gaming and Japanese culture', body: '<p><b>EGYcon · 2023</b></p><p>Games and anime are a big part of what I watch, play and make content about.</p><p>In 2023 I covered EGYcon Summer Cosplay as a content creator and went to EGYcon X, Egypt’s yearly event for Japanese culture and gaming, with names like Samsung, Intel and MSI on the floor.</p>' },
+  car: { label: 'My EV', title: 'An EV I keep tinkering with', body: '<p>I drive an electric car, and I can’t leave it alone.</p><p>Right now I’m teaching myself to unlock its connected features, which are locked to another region, instead of paying someone to do it. Cars are just computers on wheels.</p>' },
+  camera: { label: 'Filmmaking', title: 'Behind the camera since 2019', body: '<p>I taught myself video editing in the summer of 2019 and started freelancing in 2020: editing, shooting and design for clients in all kinds of industries.</p><p>Today that means reels and campaigns for Paragon Developments, UGC for brands with OG-Bees, and anything else worth filming.</p>' },
+  mic: { label: 'Podcasts & tech content', title: 'Tech content and podcasts', body: '<p>I make tech content for my own pages, and I edit podcasts for Glassroom: long episodes and the short clips cut from them.</p><p>Good pacing, clean audio and captions that land are most of the job.</p><div class="rp-links"><a href="https://www.instagram.com/eyadzein32/" target="_blank" rel="noopener">@eyadzein32 ↗</a></div>' },
+  globe: { label: 'Languages', title: 'Three languages, one more coming', body: '<p>Arabic is my native language and I work in English every day. German is the one I’m learning now.</p><p>I study software engineering at the German University in Cairo.</p>' }
+};
+HOT.shelf = { label: 'Things I love', obj: shelfFace };
+
 Object.entries(HOT).forEach(([id, h]) => {
   const b = document.createElement('button');
   b.className = 'rhot'; b.type = 'button'; b.innerHTML = '<span>' + h.label + '</span>';
   b.setAttribute('aria-label', h.label);
-  b.addEventListener('click', () => id === 'kit' ? enterKit() : id === 'cv' ? enterCv() : openPop(id));
+  b.addEventListener('click', () => id === 'kit' ? enterKit() : id === 'cv' ? enterCv() : id === 'shelf' ? enterShelf() : openPop(id));
   tagsEl.appendChild(b); h.el = b;
 });
 const bubble = document.createElement('div');
@@ -774,12 +919,12 @@ function showBubble(mode) {
   bubble.classList.add('on');
 }
 function openPop(id) {
-  const h = HOT[id];
+  const h = HOT[id] || FIG[id];
   popT.textContent = h.title; popB.innerHTML = h.body; pop.hidden = false;
   document.getElementById('roomPopX').focus({ preventScroll: true });
 }
 document.getElementById('roomPopX').addEventListener('click', () => { pop.hidden = true; });
-addEventListener('keydown', e => { if (e.key === 'Escape' && !pop.hidden) pop.hidden = true; });
+addEventListener('keydown', e => { if (e.key === 'Escape' && !pop.hidden) { pop.hidden = true; e.stopImmediatePropagation(); } });
 
 // ---------- camera poses ----------
 const tmpV = new THREE.Vector3();
@@ -813,6 +958,12 @@ function facePose(obj, w, h, fillW, fillH, dropFrac = 0) {
 }
 const kitPose = () => facePose(pegFace, PBW, PBH, 0.94, 0.84, 0.06);
 const cvPose = () => facePose(cvPaper, CVW, CVH, 0.9, 0.82, 0.05);
+const SHELF_FOV = 55;
+function shelfPose() {   // a wider lens so the camera can stand past the tripod
+  const tanH = Math.tan(THREE.MathUtils.degToRad(SHELF_FOV) / 2);
+  const d = Math.min(1.9, Math.max(0.84 / (tanH * 0.95), 0.42 / (tanH * camera.aspect * 0.95)));
+  return { pos: new THREE.Vector3(3.24 - d, 1.18, 1.15), tgt: new THREE.Vector3(3.24, 1.13, 1.15) };
+}
 let fly = null, inside = null, view = null;
 const ease = t => t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
 function flyTo(to, ms, done) {
@@ -890,6 +1041,7 @@ function placeView() {
   if (view.type === 'screen') placeOver(screenRect(view.m.screen, SW, SH), svFrame, svBar);
   else if (view.type === 'cv') placeOver(screenRect(cvPaper, CVW, CVH), cvBox, cvBar);
   else if (view.type === 'kit') { const r = screenRect(pegFace, PBW, PBH); kitBar.style.top = Math.min(r.H - 52, r.y1 + 10) + 'px'; }
+  else if (view.type === 'shelf' && hoverFig) place(figTag, hoverFig.g, hoverFig.hit.geometry.parameters.height * 1.05);
 }
 function enter(mode) {
   if (fly || view || root.dataset.mode !== 'home') return;
@@ -925,9 +1077,27 @@ function enterCv() {
   view = { type: 'cv' };
   flyTo(cvPose(), 1100, () => { placeView(); cvView.classList.add('on'); section.classList.add('viewing'); cvBox.focus({ preventScroll: true }); });
 }
+// the shelf close-up: point at a figure, click it to read its story
+const shelfBar = document.createElement('div');
+shelfBar.className = 'kit-bar';
+shelfBar.innerHTML = '<button type="button" class="sv-back">← Back to the room</button><span class="sv-hint">Things I love · click a figure to hear its story</span>';
+section.appendChild(shelfBar);
+const figTag = document.createElement('div'); figTag.className = 'fig-tag'; section.appendChild(figTag);
+let hoverFig = null;
+function setFig(f) {
+  if (f === hoverFig) return;
+  hoverFig = f; figTag.classList.toggle('on', !!f); canvas.classList.toggle('pointer', !!f);
+  if (f) figTag.textContent = FIG[f.id].label;
+}
+function enterShelf() {
+  if (fly || view || root.dataset.mode !== 'home') return;
+  pop.hidden = true; showBubble(null); setHover(null);
+  view = { type: 'shelf' };
+  flyTo(shelfPose(), 1100, () => { placeView(); shelfBar.classList.add('on'); section.classList.add('viewing'); });
+}
 function leaveView() {
   if (!view) return;
-  hoverKey = null;
+  hoverKey = null; setFig(null); pop.hidden = true; shelfBar.classList.remove('on');
   sv.classList.remove('on'); kitBar.classList.remove('on'); cvView.classList.remove('on'); section.classList.remove('viewing');
   Object.assign(orbT, ORB0);   // always come back to the full room
   flyTo(homePose(orbT), 1000, () => { view = null; Object.assign(orb, ORB0); });
@@ -938,7 +1108,8 @@ section.querySelectorAll('[data-door]').forEach(a => a.addEventListener('click',
 
 // ---------- picking ----------
 const ray = new THREE.Raycaster(), ndc = new THREE.Vector2(-2, -2);
-const pickables = [...monitors.map(m => m.screen), macScreen, camBody, pegFace, cvPaper];
+const pickables = [...monitors.map(m => m.screen), macScreen, camBody, pegFace, cvPaper, shelfFace];
+const figPick = figs.map(f => f.hit);
 let hover = null;
 function setHover(h) {
   const key = h ? (h.mode || h.id || h.kind) : null, prev = hover ? (hover.mode || hover.id || hover.kind) : null;
@@ -964,10 +1135,15 @@ canvas.addEventListener('click', e => {
   const r = canvas.getBoundingClientRect();
   ndc.set((e.clientX - r.left) / r.width * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
   ray.setFromCamera(ndc, camera);
+  if (view && view.type === 'shelf' && !fly) {
+    const fh = ray.intersectObjects(figPick, false)[0];
+    if (fh) { const f = figs.find(k => k.hit === fh.object); setFig(f); openPop(f.id); }
+    return;
+  }
   const hit = ray.intersectObjects(pickables, false)[0];
   if (!hit || view || fly) return;
   const u = hit.object.userData;
-  if (u.kind === 'screen') enter(u.mode); else if (u.kind === 'hot') openPop(u.id); else if (u.kind === 'kit') enterKit(); else if (u.kind === 'cv') enterCv();
+  if (u.kind === 'screen') enter(u.mode); else if (u.kind === 'hot') openPop(u.id); else if (u.kind === 'kit') enterKit(); else if (u.kind === 'cv') enterCv(); else if (u.kind === 'shelf') enterShelf();
 });
 // toolkit view: grab a keychain, pull it off the board and turn it around
 let heldKey = null, hoverKey = null, lastKX = 0;
@@ -992,6 +1168,13 @@ canvas.addEventListener('pointerdown', e => {
 });
 canvas.addEventListener('pointermove', e => {
   if (heldKey) { const t = keyTarget(e); if (t) heldKey.target = t; heldKey.spinT += (e.clientX - lastKX) * 0.02; heldKey.tilt = THREE.MathUtils.clamp((e.clientX - lastKX) * 0.05, -0.6, 0.6); lastKX = e.clientX; return; }
+  if (view && view.type === 'shelf' && !fly) {
+    const r = canvas.getBoundingClientRect();
+    ndc.set((e.clientX - r.left) / r.width * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
+    ray.setFromCamera(ndc, camera);
+    const fh = ray.intersectObjects(figPick, false)[0]; setFig(fh ? figs.find(k => k.hit === fh.object) : null);
+    return;
+  }
   if (view && view.type === 'kit' && !fly) {
     const r = canvas.getBoundingClientRect();
     ndc.set((e.clientX - r.left) / r.width * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
@@ -1029,13 +1212,13 @@ resetBtn.addEventListener('click', () => Object.assign(orbT, ORB0));
 section.appendChild(resetBtn);
 
 // ---------- render loop ----------
-let composer = null, bloom = null;
+let composer = null, bloom = null, baseFov = 38;
 function setupComposer(w, h) {
   if (small()) { composer = null; return; }
   if (!composer) {
     composer = new EffectComposer(renderer);
     composer.addPass(new RenderPass(scene, camera));
-    bloom = new UnrealBloomPass(new THREE.Vector2(w / 2, h / 2), 0.75, 0.55, 0.85);
+    bloom = new UnrealBloomPass(new THREE.Vector2(w / 2, h / 2), 0.6, 0.5, 0.9);
     composer.addPass(bloom);
     composer.addPass(new OutputPass());
   }
@@ -1046,10 +1229,10 @@ function resize() {
   if (!w || !h) return;
   renderer.setSize(w, h, false);
   camera.aspect = w / h;
-  camera.fov = camera.aspect < 0.8 ? 52 : 38;
+  baseFov = camera.aspect < 0.8 ? 52 : 38; camera.fov = view && view.type === 'shelf' ? SHELF_FOV : baseFov;
   camera.updateProjectionMatrix();
   setupComposer(w, h);
-  if (!fly && !inside) { const p = view ? (view.type === 'kit' ? kitPose() : view.type === 'cv' ? cvPose() : screenPose(view.m, 0.76)) : homePose(); pose.pos.copy(p.pos); pose.tgt.copy(p.tgt); }
+  if (!fly && !inside) { const p = view ? (view.type === 'kit' ? kitPose() : view.type === 'cv' ? cvPose() : view.type === 'shelf' ? shelfPose() : screenPose(view.m, 0.76)) : homePose(); pose.pos.copy(p.pos); pose.tgt.copy(p.tgt); }
   scene.fog.near = homePose().pos.distanceTo(homePose().tgt) + 2.5; scene.fog.far = scene.fog.near + 7;
 }
 new ResizeObserver(resize).observe(section);
@@ -1083,7 +1266,7 @@ function tick(now) {
   recLed.material.color.setRGB(Math.floor(t * 1.5) % 2 ? 3 : 0.3, 0.2, 0.2);
   monitors.forEach(m => {
     m.camLed.material.color.setRGB(m.hot ? 3 : 0.25, 0.2, 0.2);
-    const target = m.hot ? 1.0 : 0.82; m.screenMat.color.setScalar(THREE.MathUtils.lerp(m.screenMat.color.r, target, 0.15));
+    const target = m.hot ? 0.86 : 0.74; m.screenMat.color.setScalar(THREE.MathUtils.lerp(m.screenMat.color.r, target, 0.15));
     const s = THREE.MathUtils.lerp(m.group.scale.x, m.hot ? 1.035 : 1, 0.15); m.group.scale.setScalar(s);
   });
   if (frame % 2 === 0) monitors.forEach(m => { if (still && view.type === 'screen' && view.m === m) return; m.draw(m.tex.ctx, t); m.tex.t.needsUpdate = true; });
@@ -1099,6 +1282,14 @@ function tick(now) {
     p.pivot.position.lerp(p.rest, 0.18); p.pivot.scale.setScalar(THREE.MathUtils.lerp(p.pivot.scale.x, 1, 0.18));
     p.pivot.rotation.x *= 0.85; p.pivot.rotation.y *= 0.85; p.pivot.rotation.z = Math.sin(t * 2.1 + p.ph) * p.amp;
   });
+  figs.forEach(f => {
+    const on = f === hoverFig && view && view.type === 'shelf';
+    f.s = THREE.MathUtils.lerp(f.s, on ? 1.18 : 1, 0.18); f.g.scale.setScalar(f.s);
+    f.g.position.set(f.base.x, f.base.y + (f.s - 1) * 0.08, f.base.z + (f.s - 1) * 0.35);
+    f.g.rotation.y = on ? Math.sin(t * 1.6) * 0.25 : f.g.rotation.y * 0.9;
+  });
+  figSpin.forEach(b => { b.rotation.y += dt * 0.3; });
+  { const want = view && view.type === 'shelf' ? SHELF_FOV : baseFov; if (Math.abs(camera.fov - want) > 0.01) { camera.fov += (want - camera.fov) * 0.08; camera.updateProjectionMatrix(); } }
   // Eyad looks at the screen you hover
   const look = hover && hover.kind === 'screen' ? { dev: 0.45, video: 0, content: -0.45 }[hover.mode] : Math.sin(t * 0.3) * 0.08;
   head.rotation.y = THREE.MathUtils.lerp(head.rotation.y, look, 0.06);
@@ -1123,11 +1314,11 @@ function tick(now) {
   section.classList.toggle('flying', !showUi);
   if (showUi) {
     monitors.forEach(m => place(m.tag, m.anchor, 0.06));
-    Object.values(HOT).forEach(h => place(h.el, h.obj || pegFace, h.obj === cvPaper ? CVH / 2 + 0.05 : h.obj ? 0 : PBH / 2 + 0.06));
+    Object.values(HOT).forEach(h => place(h.el, h.obj || pegFace, h.obj === cvPaper ? CVH / 2 + 0.05 : h.obj === shelfFace ? 0.35 : h.obj ? 0 : PBH / 2 + 0.06));
     if (bubbleMode) { const m = monitors.find(k => k.mode === bubbleMode); place(bubble, m.anchor, 0.02); }
   }
   if (still) placeView();
-  if (still && frame % 3) return;   // the room is a backdrop while a page or the toolkit is open
+  if (still && frame % 3 && view.type !== 'shelf') return;   // the room is a backdrop while a page or the toolkit is open
   if (composer) composer.render(); else renderer.render(scene, camera);
 }
 requestAnimationFrame(tick);

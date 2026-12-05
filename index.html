@@ -772,7 +772,7 @@ html.embed body::before{display:none}
 .bf-load b::before{content:"▶";display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#F5B95B;color:#111;font-size:15px}
 .bf-load span{color:#d8cfbf;max-width:42ch}
 .bf-load:hover b::before{transform:scale(1.08)}
-.shots{display:grid;gap:0}
+.shots{display:grid;gap:0;grid-template-columns:minmax(0,1fr)}
 .shots-tabs{display:flex;gap:2px;padding:6px 8px 0;background:#0B1122;border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none}
 .shots-tabs button{appearance:none;border:0;background:none;color:var(--muted);font:600 12px/1 var(--body);padding:9px 12px;border-radius:7px 7px 0 0;cursor:pointer;white-space:nowrap}
 .shots-tabs button.on{background:#0A0F1C;color:var(--fg)}
@@ -780,8 +780,12 @@ html.embed body::before{display:none}
 .shots-view>img{display:block;width:100%;height:auto;animation:pjIn .35s ease}
 .shots-dev{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#0A0F1C}
 .shots-dev .shots-view>img{padding:14px}
-.phones{display:flex;gap:14px;overflow-x:auto;padding:16px;scroll-snap-type:x mandatory;scrollbar-width:thin}
-.phones figure{margin:0;flex:0 0 170px;scroll-snap-align:start;display:grid;gap:8px}
+.phone-rail{position:relative}
+.phones{--n:4;display:flex;gap:14px;overflow-x:auto;padding:16px 16px 14px;scroll-padding-inline:16px;scroll-snap-type:x mandatory;scrollbar-width:thin;scroll-behavior:smooth}
+.phones figure{margin:0;flex:0 0 calc((100% - (var(--n) - 1) * 14px) / var(--n));scroll-snap-align:start;display:grid;gap:8px;align-content:start}
+@media (max-width:900px){.phones{--n:3}}@media (max-width:560px){.phones{--n:2}}
+.ph-nav{position:absolute;top:calc(50% - 30px);width:38px;height:38px;border-radius:50%;border:1px solid #2A3658;background:rgba(5,7,13,.85);color:#EEF2FA;font:600 16px/1 var(--body);cursor:pointer;display:grid;place-items:center;z-index:2;transition:opacity .2s}
+.ph-nav:hover{background:#EEF2FA;color:#05070D}.ph-prev{left:6px}.ph-next{right:6px}.ph-nav[disabled]{opacity:0;pointer-events:none}
 .phones img{width:100%;border-radius:18px;border:5px solid #1b2236;background:#fff;aspect-ratio:390/844;object-fit:cover;object-position:top}
 .phones figcaption{font:500 11.5px/1.35 var(--body);color:var(--muted);text-align:center}
 .gm-card{aspect-ratio:16/9;border-radius:12px;border:1px solid var(--line);overflow:hidden;background:radial-gradient(70% 60% at 50% 45%,rgba(255,170,80,.22),transparent 70%),linear-gradient(180deg,#120c07,#05070d);display:grid;place-items:center;position:relative}
@@ -793,6 +797,7 @@ html.embed body::before{display:none}
 @media (max-width:900px){.case{grid-template-columns:1fr;grid-template-areas:"h" "media" "body"}.case-media{position:static}}
 
 .cv-sub{margin:8px 0 6px!important;font:700 10px/1 var(--mono)!important;letter-spacing:.14em;text-transform:uppercase;color:#5b6478!important}
+.fig-tag{position:absolute;left:0;top:0;translate:-50% -100%;z-index:6;pointer-events:none;padding:7px 12px;border-radius:999px;background:rgba(5,7,13,.82);border:1px solid rgba(156,192,255,.4);font:600 12px/1 var(--body);color:#fff;white-space:nowrap;opacity:0;transition:opacity .2s}.fig-tag.on{opacity:1}
 .room.grabbable .room-gl{cursor:grab}.room.holding .room-gl{cursor:grabbing}
 
 @media (prefers-reduced-motion:reduce){
@@ -1107,6 +1112,7 @@ html.embed body::before{display:none}
           <div class="shots shots-dev" data-shots>
             <div class="shots-tabs" role="tablist"><button class="on">Phones</button><button>Laptop</button><button>Live dashboard</button><button>Terminal client</button></div>
             <div class="shots-view">
+              <div class="phone-rail"><button class="ph-nav ph-prev" type="button" aria-label="Previous screenshots">←</button><button class="ph-nav ph-next" type="button" aria-label="More screenshots">→</button>
               <div class="phones">
                 <figure><img src="projects/chat/phone-login.webp" alt="Log in and pick JSON or CTP" loading="lazy"><figcaption>Log in and pick the protocol</figcaption></figure>
                 <figure><img src="projects/chat/phone-chats.webp" alt="Chats, presence and search" loading="lazy"><figcaption>Chats, who's online, search</figcaption></figure>
@@ -1115,7 +1121,7 @@ html.embed body::before{display:none}
                 <figure><img src="projects/chat/phone-offline.webp" alt="Offline queue" loading="lazy"><figcaption>Offline: messages wait, then sync</figcaption></figure>
                 <figure><img src="projects/chat/phone-network-test.webp" alt="Network test" loading="lazy"><figcaption>Network test: round-trip time</figcaption></figure>
                 <figure><img src="projects/chat/phone-dark-group.webp" alt="Dark mode" loading="lazy"><figcaption>Dark mode</figcaption></figure>
-              </div>
+              </div></div>
               <img src="projects/chat/laptop-light.webp" alt="Two-panel laptop layout" loading="lazy" hidden>
               <img src="projects/chat/dashboard.webp" alt="Server metrics dashboard" loading="lazy" hidden>
               <img src="projects/chat/terminal.webp" alt="Server and raw-TCP terminal client" loading="lazy" hidden>
@@ -1810,6 +1816,13 @@ if(renderer){
       f.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
       box.innerHTML = ''; box.appendChild(f);
     });
+  });
+  document.querySelectorAll('.phone-rail').forEach(r => {
+    const row = r.querySelector('.phones'), prev = r.querySelector('.ph-prev'), next = r.querySelector('.ph-next');
+    const sync = () => { prev.disabled = row.scrollLeft < 4; next.disabled = row.scrollLeft + row.clientWidth > row.scrollWidth - 4; };
+    const step = d => { const f = row.querySelector('figure'); row.scrollBy({ left: d * (f ? f.offsetWidth + 14 : row.clientWidth), behavior: 'smooth' }); };
+    prev.addEventListener('click', () => step(-1)); next.addEventListener('click', () => step(1));
+    row.addEventListener('scroll', sync, { passive: true }); new ResizeObserver(sync).observe(row); sync();
   });
   document.querySelectorAll('[data-shots]').forEach(s => {
     const tabs = [...s.querySelectorAll('.shots-tabs button')];
