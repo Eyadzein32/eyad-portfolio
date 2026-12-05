@@ -7,7 +7,7 @@
   /* ============ CASE 1: Mostafa Shobeir × Paragon | Adeer ============ */
   const SHOBEIR = {
     tab: "Mostafa Shobeir × Paragon | Adeer",
-    lead: "Launching goalkeeper Mostafa Shobeir as the face of Paragon | Adeer. One evening, six pieces: a reveal, a signing carousel, two event films, a sit-down interview and a quick-fire This or That.",
+    lead: "Launching goalkeeper Mostafa Shobeir as the face of Paragon | Adeer. One evening, five pieces: a reveal, a signing carousel, a film and stories made for media hubs, and a sit-down interview.",
     calNote: "Everything was shot in one evening, then released across launch week. Tap a piece to jump to it.",
     client: "Paragon | Adeer", img: "projects/shobeir/", ext: ".webp",
     period: "Ambassador launch · Sept 2026",
@@ -22,8 +22,8 @@
         ["Goal", "A launch week people talk about, and a face for Sumou Boulevard's sport and lifestyle story."],
         ["Audience", "Football fans who follow Shobeir, and buyers who follow the brand."],
         ["Tone", "Calm, confident, premium. Like the man himself between the posts."],
-        ["Deliverables", "An announcement reel, signing coverage, a sit-down interview and a quick-fire This or That."],
-        ["On the day", "One shoot, four formats. Every set-up planned before he walked in."]
+        ["Deliverables", "An announcement reel, a signing carousel, a film and stories for media hubs, and a sit-down interview."],
+        ["On the day", "One shoot, every format. Every set-up planned before he walked in."]
       ]
     },
     strategy: {
@@ -39,13 +39,13 @@
       { id: "signing", name: "The Signing", tag: "Coverage", color: "#7FA6FF", when: "Launch day + 1",
         goal: "Show the partnership is real: the pen, the ball, the people in the room.", job: "Saves and comments from the brand's audience",
         serves: "Carries the strategy: after the reveal, the coverage makes it ours." },
-      { id: "gloves", name: "Beyond the Gloves", tag: "Interview + fun", color: "#E59AA8", when: "Launch week",
+      { id: "gloves", name: "Beyond the Gloves", tag: "Interview", color: "#E59AA8", when: "Launch week",
         goal: "Let people meet the man, and connect him to Sumou Boulevard.", job: "Watch time and follows",
         serves: "Closes the strategy: his values become the brand's values." }
     ],
     week: { label: "Launch week · September 2026", days: [["Sat", 12], ["Sun", 13], ["Mon", 14], ["Tue", 15], ["Wed", 16], ["Thu", 17], ["Fri", 18]],
-      posts: { 16: ["reveal", "interview"], 17: ["signing"] }, shoot: 15, more: ["recap", "night", "tot"] },
-    order: ["reveal", "signing", "recap", "night", "interview", "tot"],
+      posts: { 16: ["reveal", "interview"], 17: ["signing"] }, shoot: 15, more: ["recap", "night"] },
+    order: ["reveal", "signing", "recap", "night", "interview"],
     pieces: {
       reveal: { c: "reveal", title: "A name that needs no introduction", format: "Reel · announcement", date: "Sept 16",
         hook: "Only his shoes. Then half a face. Who is it?",
@@ -61,7 +61,7 @@
         video: "reveal", poster: "reveal", link: IG("DdWwek3oHNL"), stats: [["Likes", "9,237"], ["Posted", "Sept 16"]] },
       signing: { c: "signing", title: "The moment it became official", format: "Post · photo carousel", date: "Sept 17",
         hook: "The two of them laughing, ball in hand.",
-        concept: "A look back at the signing as a carousel: portraits, Mostafa signing balls, the dinner table and the group photo, with short moving slides in between, closing on the key art of his glove and the ball.",
+        concept: "A look back at the signing as a seven-slide carousel: it opens on the key art of his glove and the ball, then moves through the signing, the guests, the dinner and the group photo, with short moving slides between the photos.",
         why: "A carousel lets people swipe through the evening at their own pace, and each slide is framed with the Sumou Boulevard and Paragon | Adeer marks.",
         target: "Saves and swipes: people go through every slide to find who was there.",
         shoot: { kind: "handheld", rows: [["Camera", "A stills camera alongside the video crew, flash-free so the room keeps its warm light."], ["Moments", "Portraits with guests, close-ups of the signing, the long dinner table, one group photo."], ["Moving slides", "Short clips from the video shoot, cut to loop for 2 seconds."], ["Frame", "Black frame, SumouBlvd. top left and Paragon | Adeer top right on every slide."], ["Key art", "His gloved hand holding a ball on navy, Sumou Boulevard × Mostafa Shobeir."]] },
@@ -69,14 +69,14 @@
         palette: ["#0A0A0A", "#C8892E", "#F4EEE3", "#0D2747"], mood: ["warm", "editorial", "framed", "celebration"],
         refs: [L("https://www.instagram.com/p/DReaX0vjRLI/", "Coverage ref 1"), L("https://www.instagram.com/p/DUQ218yDXrG/", "Coverage ref 2")],
         cols: ["Slide", "Picture", "Type"],
-        script: [["1", "Mostafa with a guest, signed ball in hand", "Photo"], ["2", "Signing a ball, close", "Moving slide"], ["3", "Signing the ball, portrait", "Photo"], ["4", "At the signing table", "Moving slide"], ["5", "Dinner table and the group photo", "Photo"], ["6", "The rooftop dinner", "Moving slide"], ["7", "Glove, ball, Sumou Boulevard × Mostafa Shobeir", "Key art"]],
-        gallery: [["post-1"], ["post-clip1", 1], ["post-2"], ["post-clip2", 1], ["post-3"], ["post-clip3", 1], ["post-4"]],
-        poster: "post-1", link: "https://www.instagram.com/p/DdY-OKTiKoe/", stats: [["Likes", "169"], ["Posted", "Sept 17"]] },
-      recap: { c: "signing", title: "The signing film", format: "Reel · event film", date: "Launch week",
+        script: [["1", "Glove holding the ball on navy: Sumou Boulevard × Mostafa Shobeir", "Key art"], ["2", "Signing the ball, framed portrait", "Photo"], ["3", "Pen on the ball, close", "Moving slide"], ["4", "Mostafa with a guest, signed ball in hand", "Photo"], ["5", "Hands turning the signed ball", "Moving slide"], ["6", "Dinner table and the group photo", "Photo"], ["7", "The rooftop dinner", "Moving slide"]],
+        gallery: [["post-4"], ["post-2"], ["post-clip1", 1], ["post-1"], ["post-clip2", 1], ["post-3"], ["post-clip3", 1]],
+        poster: "post-4", link: "https://www.instagram.com/p/DdY-OKTiKoe/", stats: [["Likes", "169"], ["Posted", "Sept 17"]] },
+      recap: { c: "signing", title: "The signing film", format: "Reel · for media hubs", date: "Launch week",
         hook: "Walking up the red stairs, back to camera.",
-        concept: "A cinematic film of the whole signing: the walk in, the contract, signing balls and a framed photo, the people around him, ending on his hand to the lens.",
-        why: "Coverage is the proof. Real moments in a real room make the partnership feel earned, not staged.",
-        target: "Saves and comments: the brand's followers see the people and the place they know.",
+        concept: "A cinematic film of the whole signing, cut for sports and news media hubs to post: the walk in, the contract, signing balls and a framed photo, the people around him, ending on his hand to the lens.",
+        why: "Media hubs reach football fans who don't follow the brand. A clean, story-led film is easy for them to post as news, so the partnership travels beyond our own page.",
+        target: "Reach beyond @paragon.adeer: the news is carried by the pages fans already follow.",
         shoot: { kind: "handheld", rows: [["Camera", "Handheld on a gimbal, moving with him through the venue."], ["Framing", "Low angle on the feet for the walk-in, wide for the signing table, tight inserts on the pen."], ["Coverage", "Every moment shot twice: once wide for context, once close for detail."], ["Light", "The venue's warm practicals and shelf lights, exposed for skin."], ["Sound", "Music-led, with room sound under the signing."]] },
         frames: [["s-sign-wide", "Signing the book"], ["s-sign-frame", "Signing the framed photo"], ["s-ball-pair", "Signed balls for the guests"], ["s-back", "The walk-in"]],
         palette: ["#14100C", "#C8892E", "#EDE3CF", "#2F4A2C"], mood: ["warm", "intimate", "handheld", "celebration"],
@@ -84,11 +84,11 @@
         cols: ["Beat", "Picture", "Feel"],
         script: [["1", "Feet on the red stairs, then the walk in from behind", "Build-up, no face yet"], ["2", "Wide: the signing table under the shelves", "The moment itself"], ["3", "Close-ups: pen on the ball, pen on the frame", "Detail, texture"], ["4", "Photos with guests, signed balls", "Warmth, people"], ["5", "Rooftop at night, guests laughing", "The city around it"], ["6", "He raises his hand to the lens", "The sign-off"]],
         video: "signing", poster: "signing", stats: [] },
-      night: { c: "signing", title: "The night", format: "Reel · event coverage", date: "Launch week",
+      night: { c: "signing", title: "The night", format: "Stories · for media hubs", date: "Launch week",
         hook: "A handshake at the door.",
-        concept: "The evening around the signing: guests arriving, gifts, the long dinner table on the rooftop and the framed photo hand-over.",
-        why: "It shows the community side of the brand: the people, not just the deal.",
-        target: "Comments and tags from the guests who were there.",
+        concept: "A fast vertical cut of the evening for media hubs to share in their stories: guests arriving, gifts, the long dinner table on the rooftop and the framed photo hand-over.",
+        why: "Stories are where hubs post same-day news. A short, ready-made cut lets them share the night while it's still happening.",
+        target: "Same-day reach through the hubs' stories, pointing fans back to the brand.",
         shoot: { kind: "handheld", rows: [["Camera", "Handheld, moving between guests, never posed."], ["Framing", "Mid shots of people together, one wide of the rooftop table to place us."], ["Timing", "Shot through the whole evening, from arrivals to dinner."], ["Light", "Night: rooftop string lights and city glow, lifted in the grade."], ["Sound", "Music-led."]] },
         frames: [["n-handshake", "Arrivals"], ["n-frame-pair", "The framed photo"], ["n-balls", "Signed balls"], ["n-dinner", "Rooftop dinner"]],
         palette: ["#101318", "#D9A24A", "#F1E6D0", "#33513A"], mood: ["social", "golden", "rooftop", "family"],
@@ -107,19 +107,7 @@
         refs: [L("https://www.instagram.com/p/DW6azhgI7ce/", "Interview ref 1"), L("https://www.instagram.com/p/DWio-z-jMH-/", "Interview ref 2"), L("https://youtu.be/TNOm1bojYEk", "YouTube ref 1"), L("https://youtu.be/P8B5RRXmn4I", "YouTube ref 2"), L("https://youtu.be/dL7kxDkll2I", "YouTube ref 3")],
         cols: ["#", "Question (asked in Arabic)", "Thread"], rtl: true,
         script: [["1", "كان نفسك تطلع ايه وانت صغير؟", "Where it started"], ["2", "إمتى كانت أول لحظة حسيت فيها إنك ممكن تبقى حارس مرمى كبير؟", "The spark"], ["3", "إزاي بتتعامل مع الضغط، خصوصًا إن أي خطأ من حارس المرمى بيكون واضح جدًا؟", "Pressure"], ["4", "احكيلنا عن إحساسك في اللحظة اللي وقفت فيها قدام ليونيل ميسي في ركلة الجزاء", "The big moment"], ["5", "إيه الحاجات اللي تعلمتها من تجربة والدك، وإيه الإضافات اللي بتحاول تقدمها بطريقتك؟", "Family legacy"], ["6", "من وجهة نظرك كرياضي، إيه أهمية إن المطور العقاري يهتم بالرياضة وأسلوب الحياة الصحي داخل مشروعاته؟", "Why Sumou"], ["7", "لو هتوصف رؤيتك لـSumou Boulevard من منظور رياضي، هتوصفها بإيه؟", "Why Sumou"]],
-        video: "interview", poster: "interview", link: IG("DdW93b0IYJp"), stats: [["Likes", "2,492"], ["Posted", "Sept 16"]] },
-      tot: { c: "gloves", title: "This or That", format: "Reel · quick-fire", date: "Launch week",
-        hook: "“Morning training or night training?”",
-        concept: "Thirteen quick choices, answered fast with no time to think. Football or padel, Red Bull or coffee, and one cheeky Sumou Boulevard question to end on.",
-        why: "Fun, fast and easy to share. It shows his personality in under a minute, and the last question puts the brand in the joke.",
-        target: "Shares and comments: fans answer the same questions themselves.",
-        shoot: { kind: "interview", rows: [["Camera", "Same seat as the interview, tighter and more playful."], ["Framing", "Close-up so every reaction reads on a phone."], ["Pace", "Questions fired off-camera, answers cut back to back."], ["On screen", "Each choice as text, his pick highlighted."], ["Sound", "Lav mic, upbeat track under it."]] },
-        frames: [["s-laugh", "Laughing between answers"], ["n-guests", "Quick reactions"], ["n-group", "The room joins in"], ["s-ball-pair", "Ball in hand"]],
-        palette: ["#121016", "#E59AA8", "#F5EEE6", "#C8892E"], mood: ["playful", "fast", "bright", "personal"],
-        refs: [L("https://www.instagram.com/p/DMdVQdStdn_/", "Quick-fire ref 1"), L("https://www.instagram.com/p/DZfQlJbokOc/", "Quick-fire ref 2"), L("https://www.instagram.com/p/DZXo-KDoOvV/", "Quick-fire ref 3"), L("https://www.instagram.com/reel/Dc-hPz0gCHB/", "Quick-fire ref 4")],
-        cols: ["#", "This or that (asked in Arabic)", ""], rtl: true,
-        script: [["1", "تمرين الصبح ولا تمرين بالليل؟", ""], ["2", "8 ساعات كورة ولا 8 ساعات بادل؟", ""], ["3", "التصدي لضربة جزاء ولا التصدي لانفراد؟", ""], ["4", "ركلات ترجيح ولا وقت إضافي؟", ""], ["5", "اللعب تحت ضغط الجمهور ولا اللعب في استاد هادي؟", ""], ["6", "Red Bull ولا قهوة؟", ""], ["7", "يوم كامل في الجيم ولا يوم كامل في Sumou Boulevard؟ 😆", "The brand moment"]],
-        poster: "s-laugh", stats: [] }
+        video: "interview", poster: "interview", link: IG("DdW93b0IYJp"), stats: [["Likes", "2,492"], ["Posted", "Sept 16"]] }
     }
   };
 
@@ -302,7 +290,10 @@
   function pieceBlock(id, n, total) {
     const p = DATA.pieces[id], c = camp(p.c);
     const video = p.gallery
-      ? `<div class="cp-gal">${p.gallery.map(([f, v]) => v ? `<video src="${DATA.img}${f}.mp4" poster="${img(f)}" muted loop playsinline autoplay preload="metadata"></video>` : `<img src="${img(f)}" alt="" loading="lazy">`).join("")}</div><span class="cp-gal-n">Swipe · ${p.gallery.length} slides</span>`
+      ? `<div class="cp-ig" data-ig><div class="cp-ig-h"><i></i><b>paragon.adeer</b><span>Sumou Boulevard</span></div>
+          <div class="cp-ig-m"><div class="cp-ig-t">${p.gallery.map(([f, v]) => v ? `<video src="${DATA.img}${f}.mp4" poster="${img(f)}" muted loop playsinline preload="metadata"></video>` : `<img src="${img(f)}" alt="" draggable="false">`).join("")}</div>
+          <button class="cp-ig-a cp-ig-p" aria-label="Previous slide">‹</button><button class="cp-ig-a cp-ig-n" aria-label="Next slide">›</button><span class="cp-ig-c">1/${p.gallery.length}</span></div>
+          <div class="cp-ig-d">${p.gallery.map((_, k) => `<i class="${k ? "" : "on"}"></i>`).join("")}</div></div>`
       : p.video
       ? `<video src="${DATA.img}${p.video}.mp4" poster="${img(p.poster)}" controls playsinline preload="none"></video>`
       : `<img src="${img(p.poster)}" alt="${esc(p.title)}" loading="lazy">${p.link ? `<a class="cp-watch" href="${p.link}" target="_blank" rel="noopener">▶ Play on Instagram</a>` : ""}`;
@@ -314,7 +305,7 @@
       </header>
       <div class="cp-pp-g">
         <div class="cp-pp-l">
-          <div class="cp-phone"><div class="cp-screen">${video}</div></div>
+          ${p.gallery ? video : `<div class="cp-phone"><div class="cp-screen">${video}</div></div>`}
           <div class="cp-pp-res">
             ${p.stats.length ? p.stats.map(([k, v]) => `<div><span>${k}</span><b>${v}</b></div>`).join("") : `<div class="cp-wide"><span>Result</span><b class="cp-sm">Final cut</b></div>`}
             ${p.link ? `<a class="cp-live" href="${p.link}" target="_blank" rel="noopener">Watch on Instagram ↗</a>` : ""}
@@ -423,7 +414,25 @@
   const io = new IntersectionObserver((es) => es.forEach((en) => {
     if (en.isIntersecting) links.forEach((a) => a.classList.toggle("on", a.dataset.ch === en.target.dataset.ch));
   }), { rootMargin: "-40% 0px -55% 0px" });
+  function igSetup(el) {
+    const t = el.querySelector(".cp-ig-t"), n = t.children.length, dots = [...el.querySelectorAll(".cp-ig-d i")], c = el.querySelector(".cp-ig-c");
+    let i = 0, x0 = null, dx = 0;
+    const go = (k) => { i = Math.max(0, Math.min(n - 1, k)); t.style.transition = ""; t.style.transform = `translateX(${-i * 100}%)`;
+      dots.forEach((d, j) => d.classList.toggle("on", j === i)); c.textContent = `${i + 1}/${n}`;
+      [...t.children].forEach((m, j) => { if (m.tagName === "VIDEO") { if (j === i) m.play().catch(() => {}); else m.pause(); } });
+      el.querySelector(".cp-ig-p").hidden = i === 0; el.querySelector(".cp-ig-n").hidden = i === n - 1; };
+    el.querySelector(".cp-ig-p").onclick = () => go(i - 1);
+    el.querySelector(".cp-ig-n").onclick = () => go(i + 1);
+    dots.forEach((d, j) => (d.onclick = () => go(j)));
+    const m = el.querySelector(".cp-ig-m");
+    m.addEventListener("pointerdown", (e) => { if (e.target.closest("button")) return; x0 = e.clientX; dx = 0; t.style.transition = "none"; m.setPointerCapture(e.pointerId); });
+    m.addEventListener("pointermove", (e) => { if (x0 === null) return; dx = e.clientX - x0; t.style.transform = `translateX(calc(${-i * 100}% + ${dx}px))`; });
+    const end = () => { if (x0 === null) return; x0 = null; const w = m.clientWidth; go(dx < -w * 0.18 ? i + 1 : dx > w * 0.18 ? i - 1 : i); };
+    m.addEventListener("pointerup", end); m.addEventListener("pointercancel", end);
+    go(0);
+  }
   function wire() {
+    root.querySelectorAll("[data-ig]").forEach(igSetup);
     io.disconnect(); links = [...root.querySelectorAll(".cp-rail a")];
     root.querySelectorAll(".cp-ch").forEach((s) => io.observe(s));
     links.forEach((a) => a.addEventListener("click", (e) => { e.preventDefault(); $("#cp-" + a.dataset.ch).scrollIntoView({ behavior: "smooth", block: "start" }); }));
