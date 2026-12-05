@@ -410,7 +410,147 @@
     }
   };
 
-  const CASES = [SHOBEIR, BEFIT, EVERGOLD];
+  /* ============ CASE 4: MSI × Spatium SSDs ============ */
+  const MSI = {
+    tab: "MSI × Spatium SSDs",
+    lead: "A sponsored reel for MSI's Spatium SSD range, posted on my channel as a collab with MSI Gaming Middle East. The challenge: five SSDs in one video without it turning into a spec sheet.",
+    calNote: "One reel, posted as a collab so it lands on my account and MSI Gaming Middle East's at the same time.",
+    client: "MSI Gaming Middle East", img: "projects/msi/", ext: ".jpg",
+    period: "Sponsored reel · Sept 2026",
+    ig: ["eyadzein32", "with msigaming_middleeast"],
+    files: { msi: "p-msi" },
+    brief: {
+      ask: [
+        "Present the Spatium range: S270, M450, M470 Pro, M480 Pro and M560.",
+        "Help people choose the right SSD for them, not just the fastest one.",
+        "Make it feel like my content, not an ad read."
+      ],
+      notes: [
+        ["The range", "From a SATA drive for a first upgrade up to a PCIe Gen 5 workhorse."],
+        ["Who watches", "Gamers, students and people who edit, each needing something different."],
+        ["The risk", "Five products in a row can blur into a list of numbers."],
+        ["Format", "One reel in Arabic, a collab post with MSI Gaming Middle East."]
+      ]
+    },
+    strategy: {
+      line: ["Choose", "your speed."],
+      why: "Most SSD videos shout the biggest number. This one says the opposite: not every SSD is fast, and not everyone needs the fastest. That turns five products into a guide. Every viewer finds their drive, and MSI gets credit for the whole range, not only the flagship.",
+      pillars: [["The Hook", "A frozen loading screen everyone has lived through."], ["The Lineup", "Five models, one pattern you can follow."], ["The Pick", "Match the drive to the person."]],
+      channels: ["Instagram Reels · @eyadzein32", "Collab with @msigaming_middleeast"]
+    },
+    campaigns: [
+      { id: "speed", name: "Choose Your Speed", tag: "Sponsored reel", color: "#E2403A", when: "Sept 16",
+        goal: "Walk through five SSDs and help every viewer find theirs.", job: "Watch-through and saves",
+        serves: "The whole strategy in one video: a guide to the range, not an ad for one drive." }
+    ],
+    timeline: { label: "September 2026", items: [["Sept 16", ["msi"]]] },
+    order: ["msi"],
+    pieces: {
+      msi: { c: "speed", title: "Choose Your Speed", who: "Spatium S270 · M450 · M470 Pro · M480 Pro · M560", format: "Reel · sponsored", date: "Sept 16",
+        hook: "مش كل SSD سريع… ومش كل واحد محتاج أسرع SSD.",
+        concept: "It opens on a game stuck on the loading screen. I freeze, turn to camera and say not every SSD is fast, and not everyone needs the fastest one. A clap cuts to a dark set. Then every model follows the same pattern: who it's for, the drive in my hand, its speeds on screen, then on to the next.",
+        why: "Repeating one pattern makes five products easy to follow, and the range climbs step by step, from the essential upgrade to the workhorse, so every viewer can stop at their own step.",
+        target: "Saves from people who will buy one later.",
+        shoot: { kind: "studio", rows: [["The frustration", "At my desk in normal room light, the game stuck loading, clicking again and again."], ["The switch", "A clap cuts hard to a completely dark background."], ["Lighting", "Planned in the script: a strong white key light on me and a thin backlight to separate me from the dark."], ["Wardrobe", "A white T-shirt, so I stand out against the dark set."], ["Product shots", "Each SSD in hand and in its box, plus B-roll of the drives, with the speeds as big type on screen."], ["Sound", "A hard sound hit on the clap, then voice-led."]] },
+        frames: [["msi-stuck", "The frustration"], ["msi", "Choose your speed"], ["msi-s270", "One model at a time"], ["msi-gen5", "Speeds on screen"]],
+        palette: ["#0B0B10", "#E2403A", "#F2F2F2", "#6E5BD6"], mood: ["confident", "guide", "dark set", "punchy"],
+        cols: ["Model", "Line (Arabic)", "Who it's for · on screen"], rtl: true,
+        script: [["Hook", "مش كل SSD سريع… ومش كل واحد محتاج أسرع SSD. أنت محتاج الـSSD المناسب ليك.", "Everyone · frozen loading screen"], ["Switch", "فخلينا نختار.", "Clap · cut to the dark set"], ["S270", "ده نقطة البداية لو انت جيمر و عايز تسرع الجهاز.", "The essential upgrade · SATA 500 / 400"], ["M450", "شغل، جامعة، gaming، مونتاج خفيف؟", "The everyday performer · PCIe Gen 4 3400 / 2400"], ["M470 Pro", "عايز أداء أقوى من غير ما تروح لأعلى فئة؟ هنا التوازن.", "The balanced choice · PCIe Gen 4 6000 / 4500"], ["M480 Pro", "لكن لو ملفاتك أكبر وشغلك أتقل… هنا ندخل فئة الأداء.", "The performance model · PCIe Gen 4 7400 / 6000"], ["M560", "ولو الجهاز ده هو شغلك… فأنت محتاج أداء يكمّل معاك، مش مجرد رقم سريع.", "The workhorse · PCIe Gen 5 10200 / 8400 · 5-year warranty"]],
+        video: "msi", poster: "msi", link: IG("DdW5QyDhD2y"), stats: [["Likes", "29"], ["Comments", "2"], ["Posted", "Sept 16"]] }
+    }
+  };
+
+  /* ============ CASE 5: HD Harmonic Designs (strategy & launch plan) ============ */
+  const HD = {
+    tab: "HD Harmonic Designs",
+    planned: true,
+    lead: "The launch strategy and first campaign for HD Harmonic Designs, an architecture, interiors, fit-out and project-management firm. This one is the plan: positioning, a 30-day campaign, the calendar and the content engine behind it.",
+    calNote: "July, week by week: foundation, then education, then proof, then the ask. Tap a piece to jump to it.",
+    client: "HD Harmonic Designs", period: "Strategy & launch campaign · July 2026",
+    brief: {
+      ask: [
+        "Branding: logo variants, brand colours, and one look for every carousel and reel.",
+        "Position the brand and reach the right audience.",
+        "Build a company portfolio that shows clients the work.",
+        "Content: ideas, scripts, shooting, 15–20 videos and 8 carousels a month, plus posting and tracking."
+      ],
+      notes: [
+        ["What they have", "Decades of delivery experience: Eng. Hesham Rahmy's retail rollouts for Lulu and Carrefour, and Eng. Ahmed Diyaee's PMO and project-controls authority."],
+        ["Market problem", "Premium clients need good design, but fear cost overruns, contractor gaps, delays, and beautiful concepts that fail on site."],
+        ["Who it's for", "Retail chains and hospitality first, then developers, corporate fit-outs and premium residential."],
+        ["Channels", "LinkedIn first for B2B, plus Instagram, TikTok and Facebook."],
+        ["Avoid", "Generic “luxury design”, vague “innovative solutions”, portfolio-only aesthetics."]
+      ]
+    },
+    strategy: {
+      line: ["Design excellence,", "delivery discipline."],
+      why: "Don't sell HD as another design studio. Sell it as a delivery-led design partner: creative enough to design, disciplined enough to execute. The brand owns the gap between a beautiful concept and a successful opening, and every post has to prove a business outcome, not just taste.",
+      pillars: [["Constructible design", "Designs that can actually be built."], ["Cost-aware execution", "BOQs, tenders and contractor control protect quality."], ["Delivery discipline", "PMO, QA and progress reporting."], ["Proof", "Retail rollouts, case studies, leadership experience."]],
+      channels: ["LinkedIn · primary", "Instagram", "TikTok", "Facebook", "Direct outreach"]
+    },
+    campaigns: [
+      { id: "found", name: "Foundation", tag: "Week 1", color: "#C9A96E", when: "Jul 1–5",
+        goal: "Launch the pages, the brand intro and the first execution-risk carousel.", job: "Profile visits and follower quality",
+        serves: "Plants the promise: from concept to opening, one disciplined partner." },
+      { id: "edu", name: "Problem education", tag: "Week 2", color: "#8FA2FF", when: "Jul 6–12",
+        goal: "Teach why constructible design, BOQs and PMO protect a premium space.", job: "Saves and comments from target roles",
+        serves: "Builds authority by naming the risks before selling the fix." },
+      { id: "proof", name: "Service proof", tag: "Week 3", color: "#7FC8A9", when: "Jul 13–19",
+        goal: "Show the integrated stack: design, fit-out, commercial control and delivery governance.", job: "Replies to outreach",
+        serves: "Backs the promise with real experience and process." },
+      { id: "conv", name: "Conversion push", tag: "Weeks 4–5", color: "#E58A6B", when: "Jul 20–31",
+        goal: "Lead with the 30-minute Design Delivery Readiness Review and follow up warm replies.", job: "Reviews booked and proposal requests",
+        serves: "Turns trust into qualified conversations." }
+    ],
+    timeline: { label: "From Concept to Opening · July 2026", items: [["Jul 1", ["intro"]], ["Jul 2", ["outreach"]], ["Jul 3", ["risks"]], ["Jul 6", ["build"]], ["Jul 9", ["reel1"]], ["Jul 13", ["proof1"]], ["Jul 15", ["stack"]], ["Jul 16", ["reel2"]], ["Jul 20", ["cta"]], ["Jul 27", ["proof2"]]] },
+    order: ["intro", "outreach", "risks", "build", "reel1", "proof1", "stack", "reel2", "cta", "proof2"],
+    targets: [["30 days", "3", "qualified conversations"], ["30 days", "1–2", "proposal opportunities"], ["6 months", "1–2", "signed contracts"], ["6–12 months", "3–5", "paid design or PM engagements"], ["Every month", "15–20", "Reels and TikToks"], ["Every week", "3 + 20", "LinkedIn posts + outreach messages"]],
+    pieces: {
+      intro: { c: "found", title: "From concept to opening", format: "Post · brand intro", channel: "LinkedIn", date: "Jul 1",
+        hook: "From concept to opening, one disciplined partner.",
+        concept: "The launch post: who HD is, what it does, and the one promise that ties it together: architecture, interiors, fit-out and PMO under one roof.",
+        why: "Everything after it is proof of this one sentence.", target: "Profile visits from the right roles." },
+      outreach: { c: "found", title: "A readiness review, not a pitch", format: "Message · direct outreach", channel: "LinkedIn DMs", date: "Jul 2",
+        hook: "Would a 30-minute readiness review be useful for your next project?",
+        concept: "Targeted messages to retail, hospitality and developer decision makers, 20 a week, offering a focused review instead of a generic sales pitch.",
+        why: "B2B clients answer an offer that solves their next problem, not a company introduction.", target: "Replies from target accounts.",
+        cols: ["#", "Message", "Job"], script: [["1", "We help premium retail and hospitality teams reduce the gap between design intent, tender documents and site delivery.", "The problem we solve"], ["2", "Would a 30-minute readiness review be useful for your next project?", "A small, easy yes"]] },
+      risks: { c: "found", title: "5 execution risks before tender", format: "Carousel · education", channel: "LinkedIn + Instagram", date: "Jul 3",
+        hook: "5 execution risks that turn premium designs into expensive site problems, and how to prevent them before tender.",
+        concept: "The first hook of the campaign: five risks, one per slide, each with how HD prevents it, paired with photos from past projects.",
+        why: "It shows expertise by naming the client's fear before HD offers anything.", target: "Saves and shares." },
+      build: { c: "edu", title: "Why constructible design saves money", format: "Post · founder insight", channel: "LinkedIn", date: "Jul 6",
+        hook: "Design is not complete until it can be delivered.",
+        concept: "A founder post on constructibility: shop drawings, MEP coordination and site supervision, and what they protect.",
+        why: "Puts the leadership's experience in front, in their own voice.", target: "Comments from target roles." },
+      reel1: { c: "edu", title: "The detail that saves the site", format: "Reel · process clip", channel: "Instagram, TikTok, Facebook", date: "Jul 9",
+        hook: "One detail on the drawing, one problem avoided on site.",
+        concept: "A short process reel: an annotated detail crop from a real project and the problem it prevented, with a talking head over project B-roll.",
+        why: "Turns technical discipline into something people can see.", target: "Reach on Reels and TikTok." },
+      proof1: { c: "proof", title: "Retail rollout credibility", format: "Case proof · carousel", channel: "LinkedIn + Instagram", date: "Jul 13",
+        hook: "70+ Carrefour Express stores. 15 hypermarkets.",
+        concept: "The first proof asset: the retail rollout experience behind HD's leadership, told as challenge, process and result.",
+        why: "Retail chains are the first target, and this is the proof they care about.", target: "Replies from retail decision makers." },
+      stack: { c: "proof", title: "Design + fit-out + PMO under one roof", format: "Post · service stack", channel: "LinkedIn", date: "Jul 15",
+        hook: "Four services, one accountable partner.",
+        concept: "A simple diagram of the integrated stack: design, fit-out, commercial control and delivery governance, and how a project moves through it.",
+        why: "Makes the offer easy to understand and easy to forward internally.", target: "Shares inside client teams." },
+      reel2: { c: "proof", title: "Design is not complete until delivered", format: "Reel · storytelling", channel: "Instagram, TikTok, Facebook", date: "Jul 16",
+        hook: "Design is not complete until it can be delivered.",
+        concept: "A talking-head reel with project B-roll: the hardest project, the lesson, and the design decision that saved it.",
+        why: "Stories make the delivery promise memorable.", target: "Watch time and follows." },
+      cta: { c: "conv", title: "Book a Design Delivery Readiness Review", format: "Post · call to action", channel: "LinkedIn + stories", date: "Jul 20",
+        hook: "30 minutes to find the execution risks before they cost you.",
+        concept: "The direct ask: book a 30-minute review that spots execution risks before design, tendering or fit-out starts, retargeted to followers through stories.",
+        why: "After three weeks of proof, the ask feels earned.", target: "Reviews booked." },
+      proof2: { c: "conv", title: "Project controls and PMO authority", format: "Case proof · carousel", channel: "LinkedIn + Instagram", date: "Jul 27",
+        hook: "3,000+ project managers trained. 6,000 training hours.",
+        concept: "The second proof asset: the PMO and project-controls experience behind HD, and what it catches before site work starts.",
+        why: "Developers buy governance; this speaks directly to them.", target: "Proposal requests from developers." }
+    }
+  };
+
+  const CASES = [SHOBEIR, BEFIT, EVERGOLD, MSI, HD];
   let DATA = CASES[0];
 
   const $ = (s, r = document) => r.querySelector(s);
@@ -437,6 +577,7 @@
     else if (kind === "handheld") g = `${person(110, 64)}${person(170, 76)}${lbl(140, 34, "people in the room")}<path d="M40 170 Q 90 120 150 150 T 230 120" stroke="${color}" stroke-width="2" fill="none" stroke-dasharray="5 5"/>${cam(150, 150, -110)}${lbl(140, 198, "handheld · moves with it")}${light(225, 40)}${lbl(225, 64, "practicals")}`;
     else if (kind === "teaser") g = [0, 1, 2, 3, 4].map((i) => `<rect x="${26 + i * 44}" y="40" width="36" height="64" rx="4" fill="#2A2A2A"/><circle cx="${44 + i * 44}" cy="62" r="9" fill="#8E8C88"/>`).join("") + lbl(130, 130, "five shoots → one grid") + lbl(130, 152, "black & white");
     else if (kind === "cage") g = `<path d="M40 44 L70 14 L190 14 L220 44" stroke="#3A4258" stroke-width="2" fill="none" stroke-dasharray="3 3"/>${lbl(130, 34, "octagon cage · backdrop")}<path d="M60 8 H200" stroke="#F4EEE3" stroke-opacity=".5" stroke-width="2"/>${cone(130, 160, 84)}${person(130, 70)}${lbl(130, 100, "seated · to camera")}<path d="M130 70 L188 128" stroke="#FFFFFF" stroke-opacity=".25" stroke-dasharray="2 4"/><circle cx="196" cy="118" r="8" fill="#FFFFFF"/>${lbl(222, 108, "key · 45°")}${cam(130, 168, -90)}${lbl(130, 198, "one camera · eye level")}`;
+    else if (kind === "studio") g = `<rect x="30" y="10" width="200" height="22" rx="6" fill="#06070A" stroke="#1A2030"/>${lbl(130, 25, "dark backdrop")}<rect x="70" y="36" width="120" height="4" rx="2" fill="${color}" opacity=".7"/>${lbl(130, 52, "thin backlight")}${cone(130, 164, 84)}${person(130, 76)}${lbl(130, 104, "me · to camera")}<path d="M130 76 L188 128" stroke="#FFFFFF" stroke-opacity=".25" stroke-dasharray="2 4"/><circle cx="196" cy="118" r="8" fill="#FFFFFF"/>${lbl(222, 108, "white key")}${cam(130, 170, -90)}${lbl(130, 198, "camera · eye level")}`;
     else if (kind === "athlete") g = `${person(100, 70)}${lbl(100, 44, "athlete")}<circle cx="168" cy="62" r="10" fill="#93A0C0"/>${lbl(168, 40, "coach")}<path d="M30 178 Q 70 120 120 140 T 230 150" stroke="${color}" stroke-width="2" fill="none" stroke-dasharray="5 5"/>${cam(120, 140, -100)}${lbl(130, 198, "handheld · low & wide · moving")}<rect x="216" y="20" width="20" height="70" rx="4" fill="#C8302E" opacity=".6"/>${lbl(226, 104, "red wall")}`;
     else if (kind === "poster") g = `<rect x="30" y="14" width="200" height="170" rx="6" fill="#2A2A2C"/><g transform="rotate(-5 130 96)"><rect x="80" y="40" width="100" height="120" rx="3" fill="#EDEBE6"/><rect x="88" y="48" width="84" height="80" fill="#1A2030"/>${person(110, 88)}${person(130, 84)}${person(150, 88)}</g><rect x="140" y="28" width="40" height="10" fill="#F4EEE3" opacity=".35" transform="rotate(20 160 33)"/>${lbl(130, 200, "blurred photo + taped polaroid")}`;
     else g = `<rect x="26" y="40" width="58" height="96" rx="6" fill="#1A2030"/><rect x="100" y="40" width="58" height="96" rx="6" fill="${color}" opacity=".35"/><rect x="174" y="40" width="58" height="96" rx="6" fill="#1A2030"/>${lbl(55, 92, "voice")}${lbl(129, 92, "b-roll")}${lbl(203, 92, "voice")}${lbl(130, 162, "interviews + b-roll, cut as one")}`;
@@ -461,34 +602,34 @@
       </header>
       <div class="cp-pp-g">
         <div class="cp-pp-l">
-          ${p.gallery ? video : `<div class="cp-phone"><div class="cp-screen">${video}</div></div>`}
-          <div class="cp-pp-res">
+          ${DATA.planned ? `<div class="cp-plancard"><span>${esc(p.format.split(" · ")[0])}</span><b>${esc(p.format.split(" · ")[1] || "")}</b><i>${esc(p.channel || "")}</i><em>${esc(p.date)}</em></div>` : p.gallery ? video : `<div class="cp-phone"><div class="cp-screen">${video}</div></div>`}
+          ${DATA.planned ? `<div class="cp-pp-res"><div class="cp-wide"><span>Status</span><b class="cp-st">Planned · ${esc(p.target)}</b></div></div>` : `<div class="cp-pp-res">
             ${p.stats.length ? p.stats.map(([k, v]) => `<div><span>${k}</span><b>${v}</b></div>`).join("") : `<div class="cp-wide"><span>Result</span><b class="cp-sm">Final cut</b></div>`}
             ${p.link ? `<a class="cp-live" href="${p.link}" target="_blank" rel="noopener">Watch on Instagram ↗</a>` : ""}
-          </div>
+          </div>`}
         </div>
         <div class="cp-pp-r">
           <section class="cp-blk"><div class="cp-label">The idea</div>
-            <p class="cp-hook"><span>Hook</span>${esc(p.hook)}</p>
+            <p class="cp-hook"><span>Hook</span><bdi>${esc(p.hook)}</bdi></p>
             <p>${esc(p.concept)}</p>
             <div class="cp-label">Why it works</div><p>${esc(p.why)}</p>
             <ol class="cp-chain"><li><span>This piece</span>${esc(p.target)}</li><li><span>Its campaign</span>${esc(c.goal)}</li><li><span>The strategy</span>${esc(c.serves)}</li></ol>
           </section>
-          <section class="cp-blk cp-shoot"><div class="cp-label">How it's shot</div>
+          ${p.shoot ? `<section class="cp-blk cp-shoot"><div class="cp-label">How it's shot</div>
             <div class="cp-shoot-g"><div class="cp-plan">${plan(p.shoot.kind, c.color)}</div>
             <dl>${p.shoot.rows.map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl></div>
-          </section>
-          <section class="cp-blk"><div class="cp-label">Script</div>
+          </section>` : ""}
+          ${p.script ? `<section class="cp-blk"><div class="cp-label">Script</div>
             <div class="cp-sheet">
               <div class="cp-row cp-row-h"><span>${p.cols[0]}</span><span>${p.cols[1]}</span><span>${p.cols[2]}</span></div>
               ${p.script.map(([t, a, b]) => `<div class="cp-row"><span>${esc(t)}</span><span${p.rtl ? ' dir="rtl" lang="ar"' : ""}>${esc(a)}</span><span>${esc(b)}</span></div>`).join("")}
             </div>
-          </section>
-          <section class="cp-blk"><div class="cp-label">Look & feel</div>
+          </section>` : ""}
+          ${p.frames ? `<section class="cp-blk"><div class="cp-label">Look & feel</div>
             <div class="cp-strip">${p.frames.map(([src, cap]) => `<figure><img src="${img(src)}" alt="${esc(cap)}" loading="lazy"><figcaption>${esc(cap)}</figcaption></figure>`).join("")}</div>
             <div class="cp-look"><div class="cp-pal">${p.palette.map((h) => `<i style="background:${h}" title="${h}"></i>`).join("")}</div><div class="cp-words">${p.mood.map((w) => `<em>${esc(w)}</em>`).join("")}</div></div>
             ${p.refs && p.refs.length ? `<div class="cp-refs"><span class="cp-label">References</span>${p.refs.map((l) => `<a href="${l.u}" target="_blank" rel="noopener">${esc(l.t)} ↗</a>`).join("")}</div>` : ""}
-          </section>
+          </section>` : ""}
         </div>
       </div>
     </article>`;
@@ -518,7 +659,7 @@
     <p class="cp-lead">${esc(DATA.lead)}</p>
   </div>
   <div class="cp-body wrap">
-    <nav class="cp-rail" aria-label="Process steps">${CH.map(([id, n], k) => `<a href="#cp-${id}" data-ch="${id}"><b>${String(k + 1).padStart(2, "0")}</b><span>${n}</span></a>`).join("")}</nav>
+    <nav class="cp-rail" aria-label="Process steps">${CH.map(([id, n], k) => (n = DATA.planned && id === "results" ? "Targets" : n, 0) || `<a href="#cp-${id}" data-ch="${id}"><b>${String(k + 1).padStart(2, "0")}</b><span>${n}</span></a>`).join("")}</nav>
     <div class="cp-flow">
       <section class="cp-ch" id="cp-brief" data-ch="brief">
         ${hd(1, "The brief", "Before anything else, I get clear on what the client actually needs.")}
@@ -532,7 +673,7 @@
         <div class="cp-strat">
           <p class="cp-big">${esc(DATA.strategy.line[0])} <em>${esc(DATA.strategy.line[1])}</em></p>
           <p class="cp-why">${esc(DATA.strategy.why)}</p>
-          <div class="cp-pillars">${DATA.strategy.pillars.map(([n, d], k) => `<div style="--c:${DATA.campaigns[k].color}"><span>Pillar ${k + 1}</span><h4>${n}</h4><p>${d}</p></div>`).join("")}</div>
+          <div class="cp-pillars">${DATA.strategy.pillars.map(([n, d], k) => `<div style="--c:${(DATA.campaigns[k] || DATA.campaigns[k % DATA.campaigns.length]).color}"><span>Pillar ${k + 1}</span><h4>${n}</h4><p>${d}</p></div>`).join("")}</div>
           <div class="cp-channels"><span class="cp-label">Where it lives</span>${DATA.strategy.channels.map((c) => `<i>${c}</i>`).join("")}</div>
         </div>
       </section>
@@ -553,13 +694,13 @@
         ${calendar()}
       </section>
       <section class="cp-ch" id="cp-pieces" data-ch="pieces">
-        ${hd(5, "The pieces", "Every piece, one by one: the video, the idea, how it was shot, the script and how it did.")}
+        ${hd(5, "The pieces", DATA.planned ? "Every planned piece, one by one: the format, the idea and the job it does." : "Every piece, one by one: the video, the idea, how it was shot, the script and how it did.")}
         <div class="cp-pps">${DATA.order.map((id, k) => (k === 0 || DATA.pieces[DATA.order[k - 1]].c !== DATA.pieces[id].c ? `<div class="cp-pp-sep" style="--c:${camp(DATA.pieces[id].c).color}">${esc(camp(DATA.pieces[id].c).name)}</div>` : "") + pieceBlock(id, k + 1, total)).join("")}</div>
       </section>
       <section class="cp-ch" id="cp-results" data-ch="results">
-        ${hd(6, "Results", "Everything that went live, side by side. Tap one to jump to it.")}
+        ${DATA.planned ? hd(6, "Targets", "What the plan is built to deliver, and the rhythm behind it.") + `<div class="cp-kpis">${DATA.targets.map(([w, n, t]) => `<div><span>${esc(w)}</span><b>${esc(n)}</b><p>${esc(t)}</p></div>`).join("")}</div>` : `${hd(6, "Results", "Everything that went live, side by side. Tap one to jump to it.")}
         <div class="cp-board2">${DATA.order.map((id) => { const p = DATA.pieces[id], c = camp(p.c); const likes = (p.stats.find((s) => s[0] === "Likes") || [])[1];
-          return `<button class="cp-tile" data-go="${id}" style="--c:${c.color}"><img src="${img(p.poster)}" alt="" loading="lazy"><span class="cp-tile-t">${esc(p.title)}</span><span class="cp-tile-m">${likes ? `<b>${likes}</b> likes` : "Final cut"} · ${esc(p.date)}</span></button>`; }).join("")}</div>
+          return `<button class="cp-tile" data-go="${id}" style="--c:${c.color}"><img src="${img(p.poster)}" alt="" loading="lazy"><span class="cp-tile-t">${esc(p.title)}</span><span class="cp-tile-m">${likes ? `<b>${likes}</b> likes` : "Final cut"} · ${esc(p.date)}</span></button>`; }).join("")}</div>`}
       </section>
     </div>
   </div>`;

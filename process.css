@@ -313,3 +313,18 @@
 .cp-ig-d{display:flex;justify-content:center;gap:5px;padding:10px 0 12px}
 .cp-ig-d i{width:6px;height:6px;border-radius:50%;background:#3A3F4C;cursor:pointer;transition:background .25s}
 .cp-ig-d i.on{background:#4A8BFF}
+
+/* Planned pieces (strategy cases) */
+.cp-plancard{position:relative;aspect-ratio:4/5;border-radius:24px;padding:22px;display:flex;flex-direction:column;justify-content:flex-end;gap:8px;overflow:hidden;border:1px solid color-mix(in srgb,var(--pc) 45%,var(--line));background:linear-gradient(0deg,transparent 0 calc(100% - 1px),rgba(255,255,255,.05) 0) 0 0/100% 28px,linear-gradient(90deg,transparent 0 calc(100% - 1px),rgba(255,255,255,.05) 0) 0 0/28px 100%,radial-gradient(90% 70% at 80% 10%,color-mix(in srgb,var(--pc) 30%,transparent),transparent 70%),#0B0D14}
+.cp-plancard span{font:500 11px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--pc)}
+.cp-plancard b{font:400 34px/1.02 var(--serif);font-style:italic;color:var(--fg);text-transform:capitalize}
+.cp-plancard i{font:500 13px/1.4 var(--body);font-style:normal;color:var(--muted)}
+.cp-plancard em{position:absolute;top:20px;right:22px;font:500 12px/1 var(--mono);font-style:normal;color:var(--muted)}
+.cp-kpis{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px}
+.cp-kpis div{padding:20px;border-radius:18px;border:1px solid var(--line);background:#0C0F1A}
+.cp-kpis span{font:500 11px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
+.cp-kpis b{display:block;margin:12px 0 6px;font:400 44px/1 var(--serif);font-style:italic;color:var(--fg)}
+.cp-kpis p{margin:0;color:var(--muted);font-size:14px;line-height:1.45}
+@media (max-width:760px){.cp-pp-l .cp-plancard{width:min(100%,280px)}}
+.cp-pp-res b.cp-st{white-space:normal;font:500 15px/1.4 var(--body);font-style:normal;color:var(--fg)}
+.cp-hook bdi{display:block}
