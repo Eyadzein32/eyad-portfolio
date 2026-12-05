@@ -199,11 +199,12 @@ section.block{padding-block:clamp(48px,7vw,88px)}
 .term .p{color:var(--accent2)}.term .o{color:var(--fg)}.term .m{color:var(--muted)}.term .a{color:var(--accent)}
 .caret{display:inline-block;width:.6em;height:1.1em;background:var(--accent);vertical-align:-.2em;animation:blink 1s steps(1) infinite}
 .skills-term pre{min-height:0}
-.sk-row{display:grid;grid-template-columns:minmax(0,15ch) minmax(0,1fr) 5ch;gap:12px;align-items:center}
-.sk-row .bar{color:var(--accent);overflow:hidden;white-space:nowrap}
-.sk-row .bar s{text-decoration:none;color:var(--line)}
+.sk-row{display:grid;grid-template-columns:18ch minmax(0,1fr) 5ch;gap:16px;align-items:center;padding:3px 0}
+.sk-row .o{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sk-row .skb{display:block;height:12px;border-radius:3px;background:repeating-linear-gradient(90deg,var(--line) 0 2px,transparent 2px 5px);overflow:hidden}
+.sk-row .skb i{display:block;height:100%;background:var(--accent);border-radius:3px;transition:width .2s linear}
 .sk-row .pct{text-align:right;color:var(--accent2);font-variant-numeric:tabular-nums}
-@media (max-width:480px){.sk-row{grid-template-columns:minmax(0,1fr) 4ch}.sk-row .bar{grid-column:1/-1;grid-row:2}}
+@media (max-width:480px){.sk-row{grid-template-columns:minmax(0,1fr) 4ch;gap:6px 12px}.sk-row .skb{grid-column:1/-1;grid-row:2}}
 .stack{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
 .stack span{font:500 13px/1 var(--mono);padding:8px 12px;border:1px solid var(--line);border-radius:6px;color:var(--muted);transition:color .2s,border-color .2s}
 .stack span:hover{color:var(--accent);border-color:var(--accent)}
@@ -578,11 +579,11 @@ h1,h2,h3{letter-spacing:-.035em}
 .room-pop[data-theme=aura]{background:#0B0D0E;border-color:#2A3035;box-shadow:0 0 0 1px rgba(198,242,91,.25),0 30px 80px rgba(0,0,0,.6),0 0 60px rgba(198,242,91,.12)}
 .room-pop[data-theme=aura] .room-pop-x{border-color:#2A3035;color:#F1F2EE;z-index:2}.room-pop[data-theme=aura] .room-pop-x:hover{background:#C6F25B;color:#0B0D0E}
 .room-pop .ac b,.room-pop .ds b,.cr-card b{text-transform:none;letter-spacing:normal}
-.ac{padding:26px;display:grid;gap:14px;color:#A2AAAE;font:400 15px/1.55 "Hanken Grotesk",system-ui,sans-serif;background:radial-gradient(circle at 1px 1px,rgba(241,242,238,.07) 1px,transparent 1.5px) 0 0/18px 18px}
+.room-pop .ac{padding:26px;display:grid;gap:14px;color:#A2AAAE;font:400 15px/1.55 "Hanken Grotesk",system-ui,sans-serif;background:radial-gradient(circle at 1px 1px,rgba(241,242,238,.07) 1px,transparent 1.5px) 0 0/18px 18px}
 .ac-lock{width:190px;height:auto}
 .ac-k{margin:0;font:500 12px/1 "JetBrains Mono",monospace;color:#C6F25B;letter-spacing:.04em}
-.ac h4{margin:0;font:800 30px/1.02 "Bricolage Grotesque",system-ui,sans-serif;letter-spacing:-.035em;color:#F1F2EE}.ac h4 em{font-style:normal;color:#C6F25B}
-.ac p{margin:0}
+.room-pop .ac h4{margin:0;font:800 30px/1.02 "Bricolage Grotesque",system-ui,sans-serif;letter-spacing:-.035em;color:#F1F2EE}.room-pop .ac h4 em{font-style:normal;color:#C6F25B}
+.room-pop .ac p{margin:0}
 .ac-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .ac-grid div{background:#121517;border:1px solid #2A3035;border-radius:12px;padding:12px 13px;display:grid;gap:3px;transition:border-color .2s,translate .2s}
 .ac-grid div:hover{border-color:#C6F25B;translate:0 -2px}
@@ -806,7 +807,8 @@ html.embed body::before{display:none}
 .cv-view{position:absolute;inset:0;z-index:6;pointer-events:none;opacity:0;transition:opacity .45s}
 .cv-view.on{opacity:1}
 .cv-view.on .cv-paper,.cv-view.on .sv-bar{pointer-events:auto}
-.cv-view .sv-bar{position:absolute;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.cv-view .sv-bar{position:absolute;display:flex;align-items:center;justify-content:flex-start;gap:10px;flex-wrap:nowrap}
+.cv-view .sv-bar .sv-full{order:1}.cv-view .sv-bar .sv-hint{order:2;margin-left:auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .cv-paper{position:absolute;overflow-y:auto;background:#F7F5F0;color:#151a26;border-radius:3px;padding:clamp(18px,4.5%,34px);box-shadow:0 30px 80px rgba(0,0,0,.55);font:400 clamp(11px,1.1vw,14px)/1.5 var(--body);scrollbar-width:thin;scrollbar-color:#c9ccd6 transparent;outline:none}
 .cv-paper a{color:#2447C9;text-decoration:none}
 .cv-paper a:hover{text-decoration:underline}
@@ -1273,22 +1275,40 @@ html.embed body::before{display:none}
         </div>
       </article>
 
-      <article class="case case-text" id="p-dash">
+      <article class="case" id="p-dash">
         <header class="case-h">
           <span class="path">~/projects/dashzone</span>
           <h3>DashZone</h3>
-          <p class="case-one">A local delivery marketplace web app, built on our SQL Server database for Databases I. Customers order from local businesses, riders deliver, partners run their shops and admins govern zones, all from one site.</p>
-          <div class="case-meta"><span>Team 117 · Databases I</span><a href="https://github.com/KiritoBloom/dashzone-milestone-3" target="_blank" rel="noopener">Code ↗</a></div>
+          <p class="case-one">A local delivery marketplace for Cairo: fill one cart from several restaurants and pharmacies and pay once. Each shop prepares its own part, a rider in your zone brings it, and admins keep every zone in check. Built on our SQL Server database for Databases I.</p>
+          <div class="case-meta"><span>Team 117 · Databases I · team of five</span><a href="https://github.com/KiritoBloom/dashzone-milestone-3" target="_blank" rel="noopener">Code ↗</a></div>
         </header>
+        <div class="case-media">
+          <div class="bf"><div class="bf-h"><i></i><i></i><i></i><span class="bf-url">localhost:3000 · DashZone</span></div>
+            <div class="shots" data-shots>
+              <div class="shots-tabs" role="tablist"><button class="on">Landing</button><button>Customer home</button><button>Business page</button><button>Partner</button><button>Rider</button><button>Admin</button></div>
+              <div class="shots-view">
+                <img src="projects/dashzone/landing.webp" alt="DashZone landing page" loading="lazy">
+                <img src="projects/dashzone/home.webp" alt="Customer home with wallet, cart, recommendations and orders on the way" loading="lazy" hidden>
+                <img src="projects/dashzone/business.webp" alt="A business page with rating, delivery time and products" loading="lazy" hidden>
+                <img src="projects/dashzone/partner.webp" alt="Partner home with revenue, best sellers and feedback" loading="lazy" hidden>
+                <img src="projects/dashzone/rider.webp" alt="Rider home with deliveries up next and weekly earnings" loading="lazy" hidden>
+                <img src="projects/dashzone/admin.webp" alt="Admin platform overview with approvals and zone fees" loading="lazy" hidden>
+              </div>
+            </div>
+          </div>
+          <p class="case-note">Real screens from the running app on our test database. The customer pages are my part.</p>
+        </div>
         <div class="case-body">
           <section><h4>What it does</h4><ul>
             <li>Four roles with their own login and home page: customer, partner (business owner), rider and admin (super admin or zone admin).</li>
-            <li>Admins approve or reject new businesses, suspend and reinstate them, create admins and assign them to zones, issue vouchers and blacklist customers.</li>
-            <li>Every action on the site calls the matching stored procedure, function or view in the database. The site never writes to the tables directly.</li>
-            <li>Pages are guarded by role, every role sees live context (recent orders, deliveries, approvals, zone fees), with a light and dark theme.</li>
+            <li>Customers fill one cart from several shops, pay by cash, card or wallet with an optional voucher, and track each shop's part of the order on its own.</li>
+            <li>Admins approve or reject new businesses, suspend and reinstate them, create admins for zones, issue vouchers and blacklist customers.</li>
+            <li>Every action calls the matching stored procedure, function or view in the database. The site never writes to the tables directly.</li>
             <li>A backend test suite exercises every endpoint against the live database: 100 passed, 0 failed.</li>
           </ul></section>
-          <section><h4>How it's built</h4><div class="tags"><span>Python</span><span>FastAPI</span><span>Next.js</span><span>SQL Server</span><span>T-SQL procedures</span><span>pyodbc</span></div></section>
+          <section><h4>My part</h4><p>I built the whole customer side (milestone sections 3.5 and 3.6): sign up and sign in, the customer home, addresses, saved cards (only the last four digits ever shown), cart and checkout with a per-business breakdown and a confirm step, browsing by name or category near an address, favorites and recommendations, and order tracking with estimated arrival, cancel with refund, reorder, feedback and rider rating. I also added the customer API endpoints and two read-only SQL helpers they needed.</p></section>
+          <section><h4>Why it matters</h4><p>It's a full product on a real relational database: every rule lives in T-SQL, and the web app only calls it, so the data stays consistent whichever role is using it.</p></section>
+          <section><h4>How it's built</h4><div class="tags"><span>Next.js</span><span>React</span><span>Python</span><span>FastAPI</span><span>SQL Server</span><span>T-SQL procedures</span><span>pyodbc</span></div></section>
         </div>
       </article>
 
@@ -1758,10 +1778,10 @@ html.embed body::before{display:none}
   document.getElementById('skCount').textContent = DEV_SKILLS.length + ' entries';
   const skOut = document.getElementById('skillsOut');
   const W = 24;
-  const bar = (p, n) => { const f = Math.round(W*p/100*n); return '█'.repeat(f) + '<s>' + '░'.repeat(W-f) + '</s>'; };
+  const bar = (p, n) => '<i style="width:' + (p * n).toFixed(1) + '%"></i>';
   function drawSkills(n){
     skOut.innerHTML = '<span class="p">$</span> skills --list --sort=level\n' + DEV_SKILLS.slice().sort((a,b)=>b[1]-a[1]).map(([nm,p]) =>
-      '<span class="sk-row"><span class="o">' + nm + '</span><span class="bar">' + bar(p,n) + '</span><span class="pct">' + Math.round(p*n) + '%</span></span>').join('');
+      '<span class="sk-row"><span class="o">' + nm + '</span><span class="skb">' + bar(p,n) + '</span><span class="pct">' + Math.round(p*n) + '%</span></span>').join('');
   }
   drawSkills(1);
   const HERO_LINES = [
