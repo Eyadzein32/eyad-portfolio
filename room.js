@@ -503,6 +503,7 @@ head.children.forEach(m => { if (m.isMesh) m.userData = {}; });
 }
 
 const figs = [], figSpin = [];
+const BRANDS = ['MSI', 'TECNO', 'Pico', 'Haier', 'Hollyland', 'Maono', 'Xtrike Me', 'HyperX', 'GameSir', 'Keychron', 'TeraBox', 'Build Tech', 'Technozone', 'PlayVital', 'Fifine', 'ido lighting', 'ADCB', 'Arctic', 'PXN', 'Onikuma'];
 const shelfFace = add(new THREE.PlaneGeometry(1.0, 1.9), new THREE.MeshBasicMaterial({ visible: false }));
 shelfFace.userData = { kind: 'shelf' };
 // ---------- the right side: a wall, a bookcase, a reading chair and a floor lamp ----------
@@ -528,7 +529,7 @@ shelfFace.userData = { kind: 'shelf' };
       if (lean && x >= x1 - 0.03) { b.rotation.z = lean; b.position.x += 0.02; }
     }
   };
-  books(0, -0.44, 0.44, -0.22); books(4, 0.06, 0.44);
+  books(0, -0.44, 0.44, -0.22);
   // a soft warm strip under every shelf so the figures read in the dark corner
   [0.5, 0.88, 1.26, 1.64].forEach(y => add(new THREE.PlaneGeometry(0.88, 0.008), E(0xffd9a8, 0.35), 0, y - 0.016, 0.145, bc).rotation.x = Math.PI / 2);
   // ----- the figures: each one tells a bit about Eyad -----
@@ -593,9 +594,23 @@ shelfFace.userData = { kind: 'shelf' };
     add(new THREE.CylinderGeometry(0.018, 0.026, 0.05, 6), M(0x5b8cff, 0.45), 0.0, 0.073, 0.02, g);   // the print
     add(new THREE.TorusGeometry(0.03, 0.004, 8, 24, Math.PI * 1.4), M(0x9aa6c2, 0.4), 0.06, 0.24, -0.05, g).rotation.z = -0.4;   // filament
   });
-  fig('plant', 2, 0.0, 0.01, 0.01, g => {
-    add(new THREE.CylinderGeometry(0.05, 0.04, 0.08, 16), M(0xd9d4ca, 0.6), 0, 0.04, -0.02, g);
-    add(new THREE.SphereGeometry(0.065, 12, 10), M(0x3f8a55, 0.7), 0, 0.12, -0.02, g).scale.set(1, 0.8, 1);
+  // a phone on a mini tripod under a ring light: his tech channels
+  fig('socials', 2, 0.0, 0.24, 0.28, g => {
+    const dark = M(0x14161c, 0.45, 0.4), metal = M(0x9aa6c2, 0.3, 0.8);
+    add(new THREE.CylinderGeometry(0.035, 0.04, 0.01, 20), dark, 0, 0.005, 0, g);
+    [0, 2.1, 4.2].forEach(a => { const l = add(new THREE.CylinderGeometry(0.004, 0.004, 0.07, 6), dark, Math.cos(a) * 0.02, 0.035, Math.sin(a) * 0.02, g); l.rotation.set(Math.sin(a) * 0.35, 0, -Math.cos(a) * 0.35); });
+    add(new THREE.CylinderGeometry(0.004, 0.004, 0.1, 8), metal, 0, 0.11, -0.01, g);
+    const ring = add(new THREE.TorusGeometry(0.075, 0.009, 10, 48), E(0xfff1dc, 0.55), 0, 0.17, -0.012, g);
+    add(new THREE.TorusGeometry(0.075, 0.012, 8, 48), M(0x1a1d25, 0.5, 0.3), 0, 0.17, -0.02, g);
+    const sc = canvasTex(160, 300), x = sc.ctx;
+    const gr = x.createLinearGradient(0, 0, 0, 300); gr.addColorStop(0, '#1d3a8a'); gr.addColorStop(1, '#05070d'); x.fillStyle = gr; x.fillRect(0, 0, 160, 300);
+    x.fillStyle = 'rgba(255,255,255,.85)'; x.beginPath(); x.moveTo(66, 120); x.lineTo(66, 168); x.lineTo(104, 144); x.closePath(); x.fill();
+    x.fillStyle = '#fff'; x.font = '700 15px Archivo, system-ui, sans-serif'; x.fillText('@eyadzeinyt', 12, 252);
+    x.fillStyle = '#ff4d6d'; x.font = '700 14px Archivo, system-ui, sans-serif'; x.fillText('♥ 872.7K', 12, 276);
+    x.fillStyle = 'rgba(255,255,255,.7)'; x.fillRect(12, 284, 100, 3); sc.t.needsUpdate = true;
+    add(RB(0.054, 0.104, 0.007, 0.006), dark, 0, 0.17, -0.004, g);
+    add(new THREE.PlaneGeometry(0.048, 0.096), new THREE.MeshBasicMaterial({ map: sc.t, color: 0x9a9a9a }), 0, 0.17, 0.0, g);
+    add(RB(0.03, 0.01, 0.012, 0.003), dark, 0, 0.115, -0.004, g);
   });
   // a game controller and an EGYcon badge
   fig('games', 2, 0.26, 0.26, 0.24, g => {
@@ -646,7 +661,7 @@ shelfFace.userData = { kind: 'shelf' };
     add(new THREE.CylinderGeometry(0.0245, 0.0245, 0.012, 20), M(0x5b8cff, 0.4, 0.4), 0, 0.15, 0, g);
   });
   // a desk globe for the languages he speaks
-  fig('globe', 4, -0.25, 0.2, 0.22, g => {
+  fig('travel', 4, -0.27, 0.22, 0.22, g => {
     add(new THREE.CylinderGeometry(0.04, 0.05, 0.015, 24), oak, 0, 0.008, 0, g);
     add(new THREE.CylinderGeometry(0.006, 0.006, 0.04, 8), oak, 0, 0.03, 0, g);
     const gc = canvasTex(256, 128), x = gc.ctx; x.fillStyle = '#1d3a8a'; x.fillRect(0, 0, 256, 128);
@@ -654,8 +669,39 @@ shelfFace.userData = { kind: 'shelf' };
     gc.t.needsUpdate = true;
     const ball = add(new THREE.SphereGeometry(0.065, 32, 20), new THREE.MeshStandardMaterial({ map: gc.t, roughness: 0.4 }), 0, 0.12, 0, g); ball.rotation.z = 0.4; figSpin.push(ball);
     add(new THREE.TorusGeometry(0.072, 0.003, 6, 40, Math.PI * 1.2), M(0x9aa6c2, 0.3, 0.8), 0, 0.12, 0, g).rotation.set(0, Math.PI / 2, 0.4 - Math.PI * 0.1);
+    const pc = canvasTex(256, 176), x2 = pc.ctx, sky = x2.createLinearGradient(0, 0, 0, 176);   // a postcard from Istanbul
+    sky.addColorStop(0, '#ff9a5a'); sky.addColorStop(0.6, '#f5c26b'); sky.addColorStop(1, '#2a3f7a'); x2.fillStyle = sky; x2.fillRect(0, 0, 256, 176);
+    x2.fillStyle = '#1b1f3a'; x2.beginPath(); x2.arc(128, 112, 34, Math.PI, 0); x2.fill(); x2.fillRect(70, 112, 116, 30);
+    [[88, 118, 16], [168, 118, 16]].forEach(([cx, cy, r]) => { x2.beginPath(); x2.arc(cx, cy, r, Math.PI, 0); x2.fill(); });
+    [52, 76, 180, 204].forEach(mx => { x2.fillRect(mx - 3, 52, 6, 90); x2.beginPath(); x2.moveTo(mx - 4, 54); x2.lineTo(mx, 36); x2.lineTo(mx + 4, 54); x2.fill(); });
+    x2.fillRect(0, 140, 256, 36); x2.fillStyle = '#fff'; x2.font = '800 18px Archivo, system-ui, sans-serif'; x2.fillText('İstanbul · 2018', 12, 166); pc.t.needsUpdate = true;
+    const card = add(new THREE.PlaneGeometry(0.1, 0.069), new THREE.MeshStandardMaterial({ map: pc.t, roughness: 0.8 }), 0.075, 0.05, -0.05, g); card.rotation.set(-0.12, -0.35, 0.04);
   });
-  figs.splice(figs.findIndex(f => f.id === 'plant'), 1);   // the plant is only decoration
+  // a trophy and a sticker-covered gear case: the brands he has made content with
+  fig('brands', 4, 0.2, 0.42, 0.22, g => {
+    const gold = M(0xd9a441, 0.3, 0.9);
+    add(RB(0.09, 0.03, 0.07, 0.006), M(0x14161c, 0.4, 0.3), -0.1, 0.015, 0, g);
+    add(new THREE.CylinderGeometry(0.008, 0.014, 0.04, 12), gold, -0.1, 0.05, 0, g);
+    const cup = add(new THREE.LatheGeometry([[0.006, 0], [0.03, 0.01], [0.042, 0.05], [0.046, 0.085], [0.044, 0.087]].map(([a, b]) => new THREE.Vector2(a, b)), 24), M(0xd9a441, 0.3, 0.9, { side: THREE.DoubleSide }), -0.1, 0.07, 0, g);
+    [-1, 1].forEach(s => add(new THREE.TorusGeometry(0.018, 0.004, 8, 20, Math.PI), gold, -0.1 + s * 0.045, 0.125, 0, g).rotation.z = s * -Math.PI / 2);
+    const pl = canvasTex(128, 32), px = pl.ctx; px.fillStyle = '#d9a441'; px.fillRect(0, 0, 128, 32); px.fillStyle = '#2a1d08'; px.font = '800 17px Archivo, system-ui, sans-serif'; px.textAlign = 'center'; px.fillText('COLLABS', 64, 23); pl.t.needsUpdate = true;
+    add(new THREE.PlaneGeometry(0.06, 0.015), new THREE.MeshStandardMaterial({ map: pl.t, roughness: 0.4, metalness: 0.5 }), -0.1, 0.016, 0.0355, g);
+    // the case, covered in brand-name stickers
+    const st = canvasTex(512, 320), x = st.ctx; x.fillStyle = '#20242f'; x.fillRect(0, 0, 512, 320);
+    const COL = ['#ff4d6d', '#f5b95b', '#5b8cff', '#3fb57a', '#e8ecf3', '#b48cff', '#ff8a3d', '#9cc0ff'];
+    BRANDS.forEach((b, i) => {
+      const cx = 60 + (i % 5) * 98 + (Math.floor(i / 5) % 2) * 20, cy = 40 + Math.floor(i / 5) * 72;
+      x.save(); x.translate(cx, cy); x.rotate(((i * 37) % 11 - 5) * 0.04);
+      x.font = '800 20px Archivo, system-ui, sans-serif'; const w = x.measureText(b).width + 20;
+      x.fillStyle = COL[i % COL.length]; x.beginPath(); x.roundRect(-w / 2, -17, w, 34, 9); x.fill();
+      x.fillStyle = i % COL.length === 4 ? '#14161c' : '#fff'; x.textAlign = 'center'; x.fillText(b, 0, 7); x.restore();
+    });
+    st.t.needsUpdate = true;
+    const box = new THREE.Group(); box.position.set(0.09, 0.0, -0.01); box.rotation.y = -0.15; g.add(box);
+    add(RB(0.22, 0.13, 0.12, 0.012), M(0x20242f, 0.5, 0.3), 0, 0.065, 0, box);
+    add(new THREE.PlaneGeometry(0.21, 0.12), new THREE.MeshStandardMaterial({ map: st.t, roughness: 0.6 }), 0, 0.065, 0.0605, box);
+    add(RB(0.07, 0.012, 0.02, 0.005), M(0x9aa6c2, 0.3, 0.8), 0, 0.136, 0, box);
+  });
   bc.updateMatrixWorld(true);
   shelfFace.position.set(3.4 - 0.16, 0.95, 1.15); shelfFace.rotation.y = -Math.PI / 2;
   L(new THREE.PointLight(0xffe4c4, 1.2, 2.6, 2)).position.set(2.55, 1.45, 1.15);   // soft light on the shelves
@@ -876,15 +922,17 @@ HOT.kit = { label: 'My toolkit', obj: null };
 HOT.cv = { label: 'My CV', obj: cvPaper };
 // ---------- the shelf: things Eyad loves, each figure tells a story ----------
 const FIG = {
-  aura: { label: 'AuraCode', title: 'AuraCode', body: '<p><b>My software studio</b></p><p>AuraCode is the AI software company I co-founded and run as CEO. We build whole systems for businesses, from the first idea to the day it goes live.</p><p>Custom apps for iOS, Android and the web, AI features like assistants and forecasts, automation that runs reminders and reports by itself, live dashboards, payments and loyalty, and multi-brand systems with one account across every brand.</p><p>Our first client was Bagha Store, and Bagha OS (in my Code portfolio) is what we built for them.</p><div class="rp-links"><a href="https://www.instagram.com/auracodeeg/" target="_blank" rel="noopener">@auracodeeg ↗</a></div>' },
+  aura: { label: 'AuraCode', title: 'AuraCode', body: '<p><b>My software studio</b></p><p>AuraCode is the AI software company I co-founded and run as CEO. We build whole systems for businesses, from the first idea to the day it goes live.</p><p>Custom apps for iOS, Android and the web, AI features like assistants and forecasts, automation that runs reminders and reports by itself, live dashboards, payments and loyalty, and multi-brand systems with one account across every brand.</p><p>Our first client was Bagha Store, and Bagha OS (in my Code portfolio) is what we built for them.</p><div class="rp-links"><a href="https://auraacode.com" target="_blank" rel="noopener">auraacode.com ↗</a></div>' },
   dars: { label: 'Darsify', title: 'Darsify · meet Dars', body: '<p><b>Teach more. Chase less.</b></p><p>Darsify is an education platform I co-founded and lead as CEO, with Seif Tolba as CTO. It takes the admin off teachers’ plates: classes, payments, attendance, assessments and student progress, all in one place.</p><p>It is built for three kinds of customers: private tutors, academies and schools.</p><p>This little guy is Dars, one of our mascots. He is the Darsify “d”, standing up.</p><div class="rp-links"><a href="https://darsify.net" target="_blank" rel="noopener">darsify.net ↗</a></div>' },
   printer: { label: 'The $120 3D printer', title: 'A 3D printer for $120', body: '<p><b>Ebhar Misr · 2022</b></p><p>In school I won a grant for gifted students from Ebhar Misr and competed with a low-cost 3D printer I priced at $120.</p><p>It is where I fell for building things: hardware first, then software. That same itch is why I study software engineering at GUC today.</p>' },
   games: { label: 'Gaming & anime', title: 'Gaming and Japanese culture', body: '<p><b>EGYcon · 2023</b></p><p>Games and anime are a big part of what I watch, play and make content about.</p><p>In 2023 I covered EGYcon Summer Cosplay as a content creator and went to EGYcon X, Egypt’s yearly event for Japanese culture and gaming, with names like Samsung, Intel and MSI on the floor.</p>' },
   car: { label: 'My EV', title: 'An EV I keep tinkering with', body: '<p>I drive an electric car, and I can’t leave it alone.</p><p>Right now I’m teaching myself to unlock its connected features, which are locked to another region, instead of paying someone to do it. Cars are just computers on wheels.</p>' },
   camera: { label: 'Filmmaking', title: 'Behind the camera since 2019', body: '<p>I taught myself video editing in the summer of 2019 and started freelancing in 2020: editing, shooting and design for clients in all kinds of industries.</p><p>Today that means reels and campaigns for Paragon Developments, UGC for brands with OG-Bees, and anything else worth filming.</p>' },
   mic: { label: 'Podcasts & tech content', title: 'Tech content and podcasts', body: '<p>I make tech content for my own pages, and I edit podcasts for Glassroom: long episodes and the short clips cut from them.</p><p>Good pacing, clean audio and captions that land are most of the job.</p><div class="rp-links"><a href="https://www.instagram.com/eyadzein32/" target="_blank" rel="noopener">@eyadzein32 ↗</a></div>' },
-  globe: { label: 'Languages', title: 'Three languages, one more coming', body: '<p>Arabic is my native language and I work in English every day. German is the one I’m learning now.</p><p>I study software engineering at the German University in Cairo.</p>' }
+  travel: { label: 'Travel', wide: 1, title: 'Travel: Turkey, and Germany next', body: '<p>I love travelling. Turkey in 2018 is still one of my most memorable trips: the old streets, the mosques on the skyline and the Bosphorus at sunset.</p><p>Germany is next on my list. I study at the German University in Cairo and I’m learning German, so I want to see it for myself. Arabic is my native language and I work in English every day.</p><div class="pc-row"><figure class="pc"><svg viewBox="0 0 320 200" aria-hidden="true"><defs><linearGradient id="pcA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff9a5a"/><stop offset=".62" stop-color="#f5c26b"/><stop offset="1" stop-color="#2a3f7a"/></linearGradient></defs><rect width="320" height="200" fill="url(#pcA)"/><circle cx="250" cy="70" r="22" fill="#fff3d6" opacity=".8"/><g fill="#1b1f3a"><path d="M118 128a42 42 0 0 1 84 0z"/><path d="M90 134a20 20 0 0 1 40 0zM190 134a20 20 0 0 1 40 0z"/><rect x="84" y="128" width="152" height="30"/><path d="M62 158V66l4-22 4 22v92zM92 158V78l4-20 4 20v80zM222 158V78l4-20 4 20v80zM252 158V66l4-22 4 22v92z"/><rect y="156" width="320" height="44"/></g><path d="M0 176h320" stroke="#f5c26b" stroke-opacity=".35" stroke-width="2"/></svg><figcaption>İstanbul · 2018</figcaption></figure><figure class="pc next"><svg viewBox="0 0 320 200" aria-hidden="true"><defs><linearGradient id="pcB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9cc0ff"/><stop offset="1" stop-color="#e8ecf3"/></linearGradient></defs><rect width="320" height="200" fill="url(#pcB)"/><g fill="#1d2233"><rect x="232" y="40" width="6" height="120"/><circle cx="235" cy="70" r="11"/><rect x="233.5" y="14" width="3" height="28"/><rect x="60" y="92" width="130" height="14"/><rect x="66" y="106" width="10" height="54"/><rect x="88" y="106" width="10" height="54"/><rect x="110" y="106" width="10" height="54"/><rect x="132" y="106" width="10" height="54"/><rect x="154" y="106" width="10" height="54"/><rect x="174" y="106" width="10" height="54"/><path d="M110 92l15-14 15 14z"/><rect y="158" width="320" height="42"/></g><g transform="translate(16 16)"><rect width="42" height="8" fill="#14161c"/><rect y="8" width="42" height="8" fill="#dd2b2b"/><rect y="16" width="42" height="8" fill="#ffce00"/></g></svg><figcaption>Germany · next</figcaption></figure></div>' },
 };
+  FIG.socials = { label: 'Tech content creator', open: () => openCreator() };
+FIG.brands = { label: 'Brands I’ve worked with', wide: 1, title: 'Brands I’ve made content with', body: '<p>Over five years of tech content I’ve reviewed, unboxed and made campaigns with brands across gaming, audio, phones, PCs and more. Here are some of them:</p><div class="stickers">' + BRANDS.map((b, i) => '<span style="--r:' + (((i * 37) % 11 - 5) * 2) + 'deg;--c:' + ['#ff4d6d', '#f5b95b', '#5b8cff', '#3fb57a', '#e8ecf3', '#b48cff', '#ff8a3d', '#9cc0ff'][i % 8] + '">' + b + '</span>').join('') + '</div><div class="rp-links"><a href="https://www.tiktok.com/@eyadzeinyt" target="_blank" rel="noopener">TikTok ↗</a><a href="https://www.youtube.com/@eyadzeinyt" target="_blank" rel="noopener">YouTube ↗</a><a href="https://www.instagram.com/eyadzein32/" target="_blank" rel="noopener">Instagram ↗</a></div>' };
 HOT.shelf = { label: 'Things I love', obj: shelfFace };
 
 Object.entries(HOT).forEach(([id, h]) => {
@@ -920,10 +968,58 @@ function showBubble(mode) {
 }
 function openPop(id) {
   const h = HOT[id] || FIG[id];
-  popT.textContent = h.title; popB.innerHTML = h.body; pop.hidden = false;
+  if (h.open) { h.open(); return; }
+  popT.textContent = h.title; popB.innerHTML = h.body; pop.classList.toggle('wide', !!h.wide); pop.hidden = false;
   document.getElementById('roomPopX').focus({ preventScroll: true });
 }
 document.getElementById('roomPopX').addEventListener('click', () => { pop.hidden = true; });
+// ---------- the creator panel: his channels and the videos that took off ----------
+const SOC = {
+  tiktok: { name: 'TikTok', handle: '@eyadzeinyt', url: 'https://www.tiktok.com/@eyadzeinyt', stat: '55K followers · 872.7K likes', v: 1,
+    vids: [['7294371441439411461', 'Free up your phone’s storage for free', '737.9K'], ['7263175662784072965', 'How to get 1 TB of cloud storage free', '607.1K'], ['7240164679299960069', 'The new 14% tax on online services, explained', '464.4K'], ['7607497366261746951', 'The slimmest budget phone on the market · TECNO', '462.7K'], ['6997107150438829318', 'A full PC build for 50,000 EGP', '387.1K'], ['7237571132482768133', 'Trying the Pico 4 VR headset', '276.9K']] },
+  youtube: { name: 'YouTube', handle: '@eyadzeinyt', url: 'https://www.youtube.com/@eyadzeinyt', stat: '17.9K subscribers · 542 videos', v: 1,
+    vids: [['UDBX5bxrl6U', 'Mirror your phone’s screen on your PC', '473K', 1], ['DlxXw1aMqlY', 'Unboxing semi-original AirPods Pro 2', '418K', 1], ['qSxPiE9kRgY', 'Getting ChatGPT working in Egypt', '322K', 1], ['7VicgHnFwfA', 'How to open ChatGPT in Egypt and the Arab world', '112K', 0], ['zA5fMiS81Pg', 'PXN V3 review: the cheapest driving wheel', '80K', 0], ['m3j9omhM80s', 'Run any controller on your PC, wired or Bluetooth', '51K', 0]] },
+  instagram: { name: 'Instagram', handle: '@eyadzein32', url: 'https://www.instagram.com/eyadzein32/', stat: '28.5K followers', v: 1,
+    vids: [['Cm8y1bto6mu', 'Reel', '16K'], ['CpgDdTzoi-j', 'Reel', '13.2K'], ['Db0730-OQRR', 'Reel', '5.4K']] }
+};
+const embedOf = (p, v) => p === 'tiktok' ? 'https://www.tiktok.com/embed/v2/' + v[0] : p === 'youtube' ? 'https://www.youtube-nocookie.com/embed/' + v[0] + '?autoplay=1&rel=0&playsinline=1' : 'https://www.instagram.com/reel/' + v[0] + '/embed/';
+const tall = (p, v) => p !== 'youtube' || v[3];
+const creator = document.createElement('div');
+creator.className = 'creator'; creator.hidden = true;
+creator.setAttribute('role', 'dialog'); creator.setAttribute('aria-label', 'Eyad on social media');
+creator.innerHTML = '<div class="cr-card"><button class="room-pop-x cr-x" type="button" aria-label="Close">✕</button><header class="cr-h"><b>Tech it easy</b><h3>I make tech simple, in Arabic</h3><p>Reviews, PC builds, unboxings and how-tos for people who want to get more out of their tech. 100K+ people follow along across three platforms.</p></header><nav class="cr-tabs" role="tablist"></nav><div class="cr-body"><div class="cr-player"></div><div class="cr-list"></div></div></div>';
+section.appendChild(creator);
+const crTabs = creator.querySelector('.cr-tabs'), crPlayer = creator.querySelector('.cr-player'), crList = creator.querySelector('.cr-list');
+function crPlay(p, v) {
+  crPlayer.className = 'cr-player ' + (tall(p, v) ? 'tall' : 'wide') + ' ' + p;
+  crPlayer.innerHTML = '<iframe src="' + embedOf(p, v) + '" title="' + v[1].replace(/"/g, '') + '" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe>';
+  crList.querySelectorAll('.cr-vid').forEach(b => b.classList.toggle('on', b.dataset.id === v[0]));
+}
+function crShow(p) {
+  const s = SOC[p];
+  crTabs.querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.p === p));
+  crList.innerHTML = '<a class="cr-follow" href="' + s.url + '" target="_blank" rel="noopener">' + s.handle + ' on ' + s.name + ' ↗</a>';
+  s.vids.forEach(v => {
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'cr-vid ' + p; b.dataset.id = v[0];
+    const th = p === 'youtube' ? '<img src="https://i.ytimg.com/vi/' + v[0] + '/hqdefault.jpg" alt="" loading="lazy">' : '<i></i>';
+    b.innerHTML = '<span class="cr-th">' + th + '<em>▶</em></span><span class="cr-t"><span>' + v[1] + '</span><small>' + v[2] + (p === 'instagram' ? ' plays' : ' views') + '</small></span>';
+    b.addEventListener('click', () => crPlay(p, v));
+    crList.appendChild(b);
+    if (p === 'tiktok') fetch('https://www.tiktok.com/oembed?url=' + encodeURIComponent('https://www.tiktok.com/@eyadzeinyt/video/' + v[0])).then(r => r.json()).then(j => { if (j.thumbnail_url) b.querySelector('i').outerHTML = '<img src="' + j.thumbnail_url + '" alt="" loading="lazy">'; }).catch(() => {});
+  });
+  crPlay(p, s.vids[0]);
+}
+Object.entries(SOC).forEach(([p, s]) => {
+  const b = document.createElement('button'); b.type = 'button'; b.dataset.p = p; b.setAttribute('role', 'tab');
+  b.innerHTML = '<span>' + s.name + '</span><small>' + s.stat + '</small>';
+  b.addEventListener('click', () => crShow(p)); crTabs.appendChild(b);
+});
+function openCreator() { pop.hidden = true; creator.hidden = false; crShow('tiktok'); creator.querySelector('.cr-x').focus({ preventScroll: true }); }
+function closeCreator() { creator.hidden = true; crPlayer.innerHTML = ''; }
+creator.querySelector('.cr-x').addEventListener('click', closeCreator);
+creator.addEventListener('click', e => { if (e.target === creator) closeCreator(); });
+addEventListener('keydown', e => { if (e.key === 'Escape' && !creator.hidden) { closeCreator(); e.stopImmediatePropagation(); } }, true);
+
 addEventListener('keydown', e => { if (e.key === 'Escape' && !pop.hidden) { pop.hidden = true; e.stopImmediatePropagation(); } });
 
 // ---------- camera poses ----------
@@ -962,7 +1058,8 @@ const SHELF_FOV = 55;
 function shelfPose() {   // a wider lens so the camera can stand past the tripod
   const tanH = Math.tan(THREE.MathUtils.degToRad(SHELF_FOV) / 2);
   const d = Math.min(1.9, Math.max(0.84 / (tanH * 0.95), 0.42 / (tanH * camera.aspect * 0.95)));
-  return { pos: new THREE.Vector3(3.24 - d, 1.18, 1.15), tgt: new THREE.Vector3(3.24, 1.13, 1.15) };
+  const off = camera.aspect > 1.2 ? 0.38 : 0;   // keep the shelves clear of the story card on wide screens
+  return { pos: new THREE.Vector3(3.24 - d, 1.18, 1.15 + off), tgt: new THREE.Vector3(3.24, 1.13, 1.15 + off) };
 }
 let fly = null, inside = null, view = null;
 const ease = t => t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
@@ -1097,7 +1194,7 @@ function enterShelf() {
 }
 function leaveView() {
   if (!view) return;
-  hoverKey = null; setFig(null); pop.hidden = true; shelfBar.classList.remove('on');
+  hoverKey = null; setFig(null); pop.hidden = true; closeCreator(); shelfBar.classList.remove('on');
   sv.classList.remove('on'); kitBar.classList.remove('on'); cvView.classList.remove('on'); section.classList.remove('viewing');
   Object.assign(orbT, ORB0);   // always come back to the full room
   flyTo(homePose(orbT), 1000, () => { view = null; Object.assign(orb, ORB0); });
