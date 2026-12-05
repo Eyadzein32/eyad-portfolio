@@ -25,7 +25,8 @@ try {
   hint.textContent = 'Pick a portfolio below';
   throw e;
 }
-renderer.setPixelRatio(Math.min(devicePixelRatio, coarse ? 1.25 : 1.5));
+const MAX_DPR = Math.min(devicePixelRatio, coarse ? 1.5 : 2);   // sharp on Retina; lowered on the fly only while the frame rate suffers
+let dpr = Math.min(MAX_DPR, 1.5); renderer.setPixelRatio(dpr);
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
 renderer.toneMappingExposure = 1.55;
 
@@ -425,41 +426,84 @@ add(RB(0.5, 0.08, 0.5, 0.035), leather, 0, 0.47, 0, seat);
   add(new THREE.CircleGeometry(0.045, 32), trim, 0, 0.6, 0.118, backG);
   add(new THREE.RingGeometry(0.05, 0.056, 32), M(0x9cc0ff, 0.4), 0, 0.6, 0.119, backG);
 }
-const person = new THREE.Group(); seat.add(person);
-const jeans = M(0x6b6862, 0.95), shoe = M(0xe9ecf3, 0.6);   // grey sweatpants
-const limb = (a, b, r, mat) => { const d = b.clone().sub(a), m = add(new THREE.CapsuleGeometry(r, Math.max(0.01, d.length()), 6, 12), mat, 0, 0, 0, person); m.position.copy(a).addScaledVector(d, 0.5); m.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), d.normalize()); return m; };
+// ---------- Eyad: a poseable figure. He can get up, walk around the room and sit somewhere else ----------
+const jeans = M(0x6b6862, 0.95), shoe = M(0xe9ecf3, 0.6), cuffMat = M(0xa25d46, 0.95);
 const V = (x, y, z) => new THREE.Vector3(x, y, z);
-// hips sit on the cushion, legs go under the desk, feet on the floor
-add(RB(0.36, 0.14, 0.3, 0.06), jeans, 0, 0.585, 0.02, person);
-[-1, 1].forEach(s => {
-  const hip = V(s * 0.095, 0.585, -0.02), knee = V(s * 0.12, 0.6, -0.42), ankle = V(s * 0.12, 0.1, -0.4);
-  limb(hip, knee, 0.068, jeans); limb(knee, ankle, 0.052, jeans);
-  add(RB(0.095, 0.065, 0.22, 0.03), shoe, s * 0.12, 0.035, -0.45, person);
+const body = new THREE.Group(); scene.add(body);          // the root stands on the floor; he faces -z
+const UP = V(0, 1, 0), FWD = V(0, 0, -1), _d = new THREE.Vector3(), _q = new THREE.Quaternion();
+const bpart = (geo, mat, parent = body) => add(geo, mat, 0, 0, 0, parent);
+const bone = (r, mat) => bpart(new THREE.CylinderGeometry(r, r, 1, 12), mat);       // stretched between two joints
+const ball = (r, mat) => bpart(new THREE.SphereGeometry(r, 14, 10), mat);
+const span = (m, a, b) => { _d.copy(b).sub(a); const len = Math.max(0.01, _d.length()); m.position.copy(a).addScaledVector(_d, 0.5); m.quaternion.setFromUnitVectors(UP, _d.divideScalar(len)); m.scale.set(1, len, 1); };
+const RIG = {
+  pelvis: bpart(RB(0.34, 0.15, 0.27, 0.06), jeans),
+  torso: bpart(RB(0.4, 0.46, 0.24, 0.11), hoodie),
+  neck: bpart(new THREE.CylinderGeometry(0.045, 0.05, 0.1, 12), skin),
+  legs: [0, 1].map(() => ({ thigh: bone(0.068, jeans), hipB: ball(0.07, jeans), knee: ball(0.058, jeans), shin: bone(0.052, jeans), shoe: bpart(RB(0.095, 0.065, 0.22, 0.03), shoe) })),
+  arms: [0, 1].map(() => ({ upper: bone(0.05, hoodie), sh: ball(0.06, hoodie), elbow: ball(0.047, hoodie), fore: bone(0.042, hoodie), cuff: bpart(new THREE.CylinderGeometry(0.044, 0.044, 0.03, 12), cuffMat), hand: new THREE.Group() })),
+};
+add(new THREE.CapsuleGeometry(0.1, 0.28, 8, 16), hoodie, 0, 0.2, -0.04, RIG.torso).rotation.z = Math.PI / 2;     // shoulders
+add(new THREE.TorusGeometry(0.105, 0.048, 10, 24), M(0xa25d46, 0.95), 0, 0.27, 0.05, RIG.torso).rotation.x = -1.2;   // hood
+[-1, 1].forEach(s => add(new THREE.CylinderGeometry(0.004, 0.004, 0.13, 6), M(0xf1e4da, 0.8), s * 0.04, 0.14, -0.13, RIG.torso).rotation.x = 0.2);   // drawstrings
+RIG.arms.forEach(a => {
+  body.add(a.hand);
+  add(new THREE.SphereGeometry(0.042, 14, 10), skin, 0, 0, -0.04, a.hand).scale.set(1, 0.55, 1.4);
+  [-0.022, -0.007, 0.008, 0.023].forEach(fx => add(new THREE.CapsuleGeometry(0.0085, 0.035, 4, 8), skin, fx, -0.004, -0.09, a.hand).rotation.x = Math.PI / 2 + 0.3);
 });
-// torso leaning towards the screens
-const torso = add(RB(0.4, 0.46, 0.24, 0.11), hoodie, 0, 0.86, -0.03, person); torso.rotation.x = -0.16;
-const shoulders = add(new THREE.CapsuleGeometry(0.1, 0.28, 8, 16), hoodie, 0, 1.08, -0.08, person); shoulders.rotation.z = Math.PI / 2;
-add(new THREE.TorusGeometry(0.105, 0.048, 10, 24), M(0xa25d46, 0.95), 0, 1.15, 0.0, person).rotation.x = -1.2;   // hood
-[-1, 1].forEach(s => add(new THREE.CylinderGeometry(0.004, 0.004, 0.13, 6), M(0xf1e4da, 0.8), s * 0.04, 1.06, -0.2, person).rotation.x = 0.2);   // drawstrings
-// arms: left hand on the keyboard, right hand on the mouse
-const HANDS = [{ s: -1, at: V(-0.29, 0.805, -0.62) }, { s: 1, at: V(0.15, 0.81, -0.66), mouse: true }];
-HANDS.forEach(({ s, at, mouse }) => {
-  const sh = V(s * 0.2, 1.08, -0.08), wrist = at.clone().add(V(0, 0.015, 0.07));
-  const mid = sh.clone().lerp(wrist, 0.5), elbow = mid.add(V(s * 0.09, -0.12, 0.06));
-  limb(sh, elbow, 0.05, hoodie); limb(elbow, wrist, 0.042, hoodie);
-  add(new THREE.CylinderGeometry(0.043, 0.04, 0.03, 12), M(0xa25d46, 0.95), 0, 0, 0, person).position.copy(wrist);   // cuff
-  const hand = new THREE.Group(); hand.position.copy(at); hand.rotation.y = -s * 0.12; person.add(hand);
-  if (mouse) {   // palm cupped over the mouse
-    add(new THREE.SphereGeometry(0.045, 16, 12), skin, 0, 0.025, 0.005, hand).scale.set(1, 0.55, 1.35);
-    add(new THREE.CapsuleGeometry(0.011, 0.04, 4, 8), skin, -0.04, 0.012, -0.02, hand).rotation.x = Math.PI / 2;   // thumb
-  } else {        // flat on the keys, fingers reaching forward
-    add(RB(0.075, 0.022, 0.075, 0.01), skin, 0, 0.012, 0, hand);
-    [-0.027, -0.009, 0.009, 0.027].forEach((fx, i) => add(new THREE.CapsuleGeometry(0.0085, 0.04 - Math.abs(fx) * 0.3, 4, 8), skin, fx, 0.008, -0.058, hand).rotation.x = Math.PI / 2 + 0.25);
-    add(new THREE.CapsuleGeometry(0.01, 0.03, 4, 8), skin, 0.045, 0.006, -0.012, hand).rotation.set(Math.PI / 2, 0, 0.7);
-  }
-});
-add(new THREE.CylinderGeometry(0.045, 0.05, 0.09, 12), skin, 0, 1.2, -0.08, person);
-const head = new THREE.Group(); head.position.set(0, 1.33, -0.1); person.add(head);
+const head = new THREE.Group(); body.add(head);
+// poses: joint positions relative to the root. hp = hips, k = knees, a = ankles, s = shoulders, e = elbows, w = wrists (left, right)
+const J = (o) => { const p = {}; for (const k in o) p[k] = Array.isArray(o[k][0]) ? o[k].map(v => V(...v)) : V(...o[k]); return p; };
+const POSE = {
+  desk: J({ p: [0, 0.585, 0], n: [0, 1.15, -0.08], h: [0, 1.33, -0.1], hp: [[-0.095, 0.585, -0.02], [0.095, 0.585, -0.02]], k: [[-0.12, 0.6, -0.42], [0.12, 0.6, -0.42]], a: [[-0.12, 0.1, -0.4], [0.12, 0.1, -0.4]],
+    s: [[-0.2, 1.08, -0.08], [0.2, 1.08, -0.08]], e: [[-0.335, 0.83, -0.255], [0.265, 0.833, -0.275]], w: [[-0.29, 0.82, -0.55], [0.15, 0.825, -0.59]] }),
+  deskRelax: J({ s: [[-0.2, 1.08, -0.06], [0.2, 1.08, -0.06]], e: [[-0.3, 0.8, -0.05], [0.3, 0.8, -0.05]], w: [[-0.3, 0.76, -0.32], [0.3, 0.76, -0.32]] }),
+  stand: J({ p: [0, 0.95, 0], n: [0, 1.46, 0], h: [0, 1.65, -0.01], hp: [[-0.095, 0.93, 0], [0.095, 0.93, 0]], k: [[-0.1, 0.51, -0.01], [0.1, 0.51, -0.01]], a: [[-0.1, 0.09, 0.02], [0.1, 0.09, 0.02]],
+    s: [[-0.2, 1.4, 0], [0.2, 1.4, 0]], e: [[-0.24, 1.12, 0.03], [0.24, 1.12, 0.03]], w: [[-0.25, 0.86, -0.01], [0.25, 0.86, -0.01]] }),
+  lounge: J({ p: [0, 0.56, 0.06], n: [0, 1.09, 0.13], h: [0, 1.28, 0.1], hp: [[-0.095, 0.56, 0.04], [0.095, 0.56, 0.04]], k: [[-0.13, 0.57, -0.37], [0.13, 0.57, -0.37]], a: [[-0.16, 0.09, -0.47], [0.16, 0.09, -0.47]],
+    s: [[-0.2, 1.03, 0.11], [0.2, 1.03, 0.11]], e: [[-0.3, 0.74, 0.02], [0.3, 0.74, 0.02]], w: [[-0.31, 0.69, -0.26], [0.31, 0.69, -0.26]] }),
+  bag: J({ p: [0, 0.42, 0.09], n: [0, 0.94, 0.03], h: [0, 1.12, -0.02], hp: [[-0.1, 0.42, 0.07], [0.1, 0.42, 0.07]], k: [[-0.17, 0.53, -0.29], [0.17, 0.53, -0.29]], a: [[-0.21, 0.07, -0.49], [0.21, 0.07, -0.49]],
+    s: [[-0.2, 0.89, 0.03], [0.2, 0.89, 0.03]], e: [[-0.36, 0.71, -0.08], [0.28, 0.66, -0.1]], w: [[-0.43, 0.82, -0.36], [0.05, 0.6, -0.36]] }),
+};
+const jointKeys = ['p', 'n', 'h', 'hp', 'k', 'a', 's', 'e', 'w'];
+const copyPose = (src) => { const o = {}; jointKeys.forEach(k => { o[k] = Array.isArray(src[k]) ? src[k].map(v => v.clone()) : src[k].clone(); }); return o; };
+const mixPose = (out, a, b, t) => { jointKeys.forEach(k => { if (!b[k]) return; if (Array.isArray(out[k])) out[k].forEach((v, i) => v.lerpVectors(a[k][i], b[k][i], t)); else out[k].lerpVectors(a[k], b[k], t); }); return out; };
+const curPose = copyPose(POSE.desk);
+// a walking stride, built from the standing pose
+function walkPose(out, ph) {
+  mixPose(out, POSE.stand, POSE.stand, 0);
+  out.p.y = 0.94 + 0.018 * Math.cos(ph * 2);
+  [0, 1].forEach(i => {
+    const lp = ph + i * Math.PI, sw = 0.42 * Math.sin(lp), flex = 0.75 * Math.max(0, Math.cos(lp)), hip = out.hp[i];
+    hip.y = out.p.y - 0.02;
+    out.k[i].set(hip.x, hip.y - Math.cos(sw) * 0.42, hip.z - Math.sin(sw) * 0.42);
+    out.a[i].set(hip.x, out.k[i].y - Math.cos(sw - flex) * 0.42, out.k[i].z - Math.sin(sw - flex) * 0.42);
+    const arm = -0.35 * Math.sin(lp), sh = out.s[i];
+    sh.y = out.p.y + 0.45;
+    out.e[i].set(sh.x * 1.12, sh.y - Math.cos(arm) * 0.28, sh.z - Math.sin(arm) * 0.28);
+    out.w[i].set(sh.x * 1.15, out.e[i].y - Math.cos(arm + 0.35) * 0.26, out.e[i].z - Math.sin(arm + 0.35) * 0.26);
+  });
+  out.n.y = out.p.y + 0.51; out.h.y = out.p.y + 0.7;
+  return out;
+}
+const _a = new THREE.Vector3(), _b = new THREE.Vector3(), _m = new THREE.Matrix4();
+function applyPose(P) {
+  RIG.pelvis.position.copy(P.p);
+  _a.copy(P.p).add(V(0, 0.06, 0)); _b.copy(P.n).add(V(0, -0.08, 0));
+  _d.copy(_b).sub(_a).normalize(); RIG.torso.quaternion.setFromUnitVectors(UP, _d); RIG.torso.position.lerpVectors(_a, _b, 0.5);
+  span(RIG.neck, P.n, P.h); RIG.neck.scale.set(1, 1, 1);
+  head.position.copy(P.h);
+  RIG.legs.forEach((l, i) => {
+    l.hipB.position.copy(P.hp[i]); span(l.thigh, P.hp[i], P.k[i]); l.knee.position.copy(P.k[i]); span(l.shin, P.k[i], P.a[i]);
+    l.shoe.position.set(P.a[i].x, Math.max(0.035, P.a[i].y - 0.055), P.a[i].z - 0.05);
+  });
+  RIG.arms.forEach((a, i) => {
+    a.sh.position.copy(P.s[i]); span(a.upper, P.s[i], P.e[i]); a.elbow.position.copy(P.e[i]); span(a.fore, P.e[i], P.w[i]);
+    _d.copy(P.w[i]).sub(P.e[i]).normalize();
+    a.cuff.position.copy(P.w[i]).addScaledVector(_d, -0.012); a.cuff.quaternion.setFromUnitVectors(UP, _d);
+    a.hand.position.copy(P.w[i]); a.hand.quaternion.setFromUnitVectors(FWD, _d);
+  });
+}
+
 add(new THREE.SphereGeometry(0.105, 32, 24), skin, 0, 0, 0, head);
 add(new THREE.SphereGeometry(0.11, 32, 24, 0, Math.PI * 2, 0, Math.PI * 0.6), hair, 0, 0.008, 0.008, head).rotation.x = 0.35;   // faded sides
 { // short tight curls with more volume on top, like his
@@ -489,6 +533,7 @@ add(new THREE.TorusGeometry(0.125, 0.013, 8, 40, Math.PI), M(0x0f1220, 0.35, 0.5
   add(new THREE.TorusGeometry(0.044, 0.005, 8, 32), E(0x3b6bff, 2.2), s * 0.147, -0.02, 0, head).rotation.y = Math.PI / 2;
 });
 head.children.forEach(m => { if (m.isMesh) m.userData = {}; });
+const roomRefs = {};
 
 // ---------- things around the room, so the corners aren't empty ----------
 {
@@ -510,7 +555,8 @@ head.children.forEach(m => { if (m.isMesh) m.userData = {}; });
   // bean bag + throw cushion on the left, facing the desk
   const bag = add(new THREE.SphereGeometry(0.42, 32, 20), M(0x2d3a5e, 0.95), -2.05, 0.24, 1.25); bag.scale.set(1, 0.58, 1.05);
   add(new THREE.SphereGeometry(0.3, 24, 16), M(0x2d3a5e, 0.95), -2.18, 0.42, 1.47).scale.set(1, 0.75, 0.55);
-  add(RB(0.3, 0.09, 0.26, 0.04), M(0xf5b95b, 0.9), -1.98, 0.48, 1.2).rotation.set(0.3, 0.4, 0.1);
+  roomRefs.pillow = add(RB(0.3, 0.09, 0.26, 0.04), M(0xf5b95b, 0.9), -2.42, 0.4, 1.05); roomRefs.pillow.rotation.set(0.35, 0.9, 0.45);
+  roomRefs.bagHit = add(new THREE.SphereGeometry(0.5, 12, 8), new THREE.MeshBasicMaterial({ visible: false }), -2.05, 0.35, 1.3);
   // a window on the left wall: the city at night
   const winC = canvasTex(512, 640);
   {
@@ -555,7 +601,9 @@ head.children.forEach(m => { if (m.isMesh) m.userData = {}; });
   add(new THREE.CircleGeometry(0.045, 20), M(0x0b0b0b, 0.8), 0, 0.47, 0.046, gtr);
   add(RB(0.05, 0.5, 0.025, 0.008), M(0x2a1d14, 0.5), 0, 0.88, 0.03, gtr);
   add(RB(0.08, 0.12, 0.03, 0.01), M(0x2a1d14, 0.5), 0, 1.17, 0.03, gtr);
-  [-1, 1].forEach(s => add(new THREE.CylinderGeometry(0.006, 0.006, 0.35, 6), standMat, s * 0.1, 0.17, 0.08, gtr).rotation.z = s * 0.5);
+  const gStand = new THREE.Group(); gStand.position.copy(gtr.position); gStand.rotation.copy(gtr.rotation); scene.add(gStand);
+  [-1, 1].forEach(s => add(new THREE.CylinderGeometry(0.006, 0.006, 0.35, 6), standMat, s * 0.1, 0.17, 0.08, gStand).rotation.z = s * 0.5);
+  roomRefs.gtr = gtr;
 }
 
 const figs = [], figSpin = [];
@@ -806,6 +854,7 @@ shelfFace.userData = { kind: 'shelf' };
   [-1, 1].forEach(s => add(RB(0.14, 0.3, 0.66, 0.06), fabricC, s * 0.36, 0.5, 0.0, ch));
   [[-0.3, -0.28], [0.3, -0.28], [-0.3, 0.28], [0.3, 0.28]].forEach(([x, z]) => add(new THREE.CylinderGeometry(0.018, 0.012, 0.24, 8), oak, x, 0.12, z, ch));
   add(RB(0.36, 0.08, 0.3, 0.04), M(0x5b8cff, 0.9), 0.05, 0.47, 0.05, ch).rotation.set(0.2, 0.3, 0);   // cushion
+  roomRefs.lounge = ch; roomRefs.loungeHit = add(new THREE.BoxGeometry(0.8, 0.95, 0.8), new THREE.MeshBasicMaterial({ visible: false }), 0, 0.48, 0, ch);
   // side table with a mug and a book
   add(new THREE.CylinderGeometry(0.2, 0.2, 0.03, 28), oak, 3.25, 0.52, 2.55);
   add(new THREE.CylinderGeometry(0.02, 0.02, 0.5, 8), shelfDark, 3.25, 0.26, 2.55);
@@ -1013,6 +1062,126 @@ HOT.kit = { label: 'My toolkit', obj: null };
 HOT.cv = { label: 'My CV', obj: cvPaper };
 HOT.music = { label: 'Play music', obj: pHit, open: () => window.roomMusic && window.roomMusic.toggle() };
 HOT.journal = { label: 'My journal', obj: deskNoteHit, open: () => window.openJournal && window.openJournal() };
+// ---------- Eyad moves between his seats: the desk chair, the reading chair and the bean bag (with the guitar) ----------
+const chairHit = add(new THREE.BoxGeometry(0.62, 0.5, 0.62), new THREE.MeshBasicMaterial({ visible: false }), 0, 0.72, 0.05, seat);
+chairHit.userData = { kind: 'hot', id: 'desk' };
+roomRefs.bagHit.userData = { kind: 'hot', id: 'guitar' };
+roomRefs.loungeHit.userData = { kind: 'hot', id: 'lounge' };
+HOT.guitar = { label: 'Play guitar', obj: roomRefs.bagHit, open: () => { window.roomMusic && window.roomMusic.prime(); goSit('bag'); } };
+HOT.lounge = { label: 'Take a break', obj: roomRefs.loungeHit, open: () => goSit('lounge') };
+HOT.desk = { label: 'Back to the desk', obj: chairHit, open: () => goSit('desk') };
+const SEAT_YAW = -0.16;
+let chairSpin = 0, chairSpinT = null;
+const NODE = { dR: [0.75, 1.0], dL: [-0.45, 1.0], back: [0.16, 1.58], lMid: [2.0, 0.98], lA: [2.27, 1.42], bMid: [-1.45, 0.86], bA: [-2.05, 0.8] };
+const ROUTE = {
+  'desk>lounge': ['dR', 'lMid', 'lA'], 'desk>bag': ['dL', 'bMid', 'bA'],
+  'lounge>desk': ['lA', 'lMid', 'dR'], 'bag>desk': ['bA', 'bMid', 'dL'],
+  'lounge>bag': ['lA', 'lMid', 'dR', 'back', 'dL', 'bMid', 'bA'], 'bag>lounge': ['bA', 'bMid', 'dL', 'back', 'dR', 'lMid', 'lA'],
+};
+const seatRoot = (spot) => spot === 'desk' ? { x: seat.position.x, z: seat.position.z, yaw: seat.rotation.y }
+  : spot === 'lounge' ? { x: roomRefs.lounge.position.x, z: roomRefs.lounge.position.z, yaw: roomRefs.lounge.rotation.y + Math.PI }
+  : { x: -2.05, z: 1.17, yaw: 0 };
+const heading = (dx, dz) => Math.atan2(-dx, -dz);
+const angLerp = (a, b, t) => { let d = ((b - a + Math.PI) % (Math.PI * 2) + Math.PI * 2) % (Math.PI * 2) - Math.PI; return a + d * t; };
+const smooth = k => k * k * (3 - 2 * k);
+const rig = { spot: 'desk', q: [], step: null, x: 0, z: 0, yaw: 0, ph: 0, pending: null, guitar: 0 };
+{ const r = seatRoot('desk'); rig.x = r.x; rig.z = r.z; rig.yaw = r.yaw; }
+// the guitar: where it rests on its stand, and where it sits in his lap
+const gRest = { p: new THREE.Vector3(), q: new THREE.Quaternion() };
+roomRefs.gtr.updateMatrixWorld(true); gRest.p.copy(roomRefs.gtr.position); gRest.q.copy(roomRefs.gtr.quaternion);
+const gLap = new THREE.Matrix4();
+{ const n = V(-1, 0.42, -0.12).normalize(), f = V(0.08, 0.18, -1); f.addScaledVector(n, -f.dot(n)).normalize(); const x = new THREE.Vector3().crossVectors(n, f);
+  gLap.makeBasis(x, n, f); const c = V(0, 0.42, 0).applyMatrix4(gLap); gLap.setPosition(V(0.04, 0.62, -0.28).sub(c)); }
+const _gp = new THREE.Vector3(), _gq = new THREE.Quaternion(), _gs = new THREE.Vector3();
+function seatPose(spot, out) {
+  if (spot === 'lounge') return mixPose(out, POSE.lounge, POSE.lounge, 0);
+  if (spot === 'bag') return mixPose(out, POSE.bag, POSE.bag, 0);
+  mixPose(out, POSE.desk, POSE.desk, 0);
+  const k = THREE.MathUtils.clamp((Math.abs(chairSpin) - 0.25) / 0.4, 0, 1);   // turned away from the keyboard: hands go to the armrests
+  if (k > 0) ['s', 'e', 'w'].forEach(j => out[j].forEach((v, i) => v.lerp(POSE.deskRelax[j][i], smooth(k))));
+  return out;
+}
+const tmpPose = copyPose(POSE.stand), tmpPose2 = copyPose(POSE.stand);
+function syncHotspots() {
+  HOT.desk.el.style.display = rig.spot === 'desk' && !rig.step ? 'none' : '';
+  HOT.guitar.el.style.display = rig.spot === 'bag' && !rig.step ? 'none' : '';
+  HOT.lounge.el.style.display = rig.spot === 'lounge' && !rig.step ? 'none' : '';
+}
+if (/[?&]debug\b/.test(location.search)) window.__rig = { rig, goSit, setOrb: o => Object.assign(orbT, o) };
+function goSit(to) {
+  if (rig.step || rig.q.length) { rig.pending = to; return; }
+  if (to === rig.spot) return;
+  const from = rig.spot, pts = ROUTE[from + '>' + to].map(k => NODE[k]);
+  const q = [];
+  if (from === 'bag') q.push({ type: 'guitar', dur: 0.7, on: 0 });
+  q.push({ type: 'up', dur: 0.85, to: pts[0], next: pts[1] });
+  for (let i = 1; i < pts.length; i++) q.push({ type: 'walk', a: pts[i - 1], b: pts[i] });
+  q.push({ type: 'turn', dur: 0.45, spot: to });
+  q.push({ type: 'down', dur: 0.95, spot: to });
+  if (to === 'bag') q.push({ type: 'guitar', dur: 0.8, on: 1 });
+  rig.q = q; rig.spot = to; rig.leaving = from;
+  syncHotspots();
+}
+function nextStep() {
+  const s = rig.q.shift(); rig.step = s || null;
+  if (!s) { syncHotspots(); if (rig.pending) { const p = rig.pending; rig.pending = null; goSit(p); } return; }
+  s.t = 0; s.from = copyPose(curPose); s.x0 = rig.x; s.z0 = rig.z; s.yaw0 = rig.yaw;
+  if (s.type === 'walk') { s.len = Math.hypot(s.b[0] - s.a[0], s.b[1] - s.a[1]); s.dur = s.len / 0.95; }
+  if (s.type === 'up') s.sp = rig.leaving;
+  if (s.type === 'turn' && s.spot === 'desk') s.spin0 = chairSpin;
+  if (s.type === 'guitar') { const m = window.roomMusic; if (m) s.on ? m.guitar(true) : m.guitar(false); }
+}
+function updateRig(t, dt) {
+  // the chair: dragged by hand, or turned back to the desk when he sits down
+  seat.rotation.y = SEAT_YAW + chairSpin;
+  if (!rig.step && rig.q.length) nextStep();
+  const s = rig.step;
+  if (s) {
+    s.t += dt; const k = Math.min(1, s.t / s.dur), e = smooth(k);
+    if (s.type === 'guitar') { rig.guitar = s.on ? e : 1 - e; seatPose(rig.spot === 'bag' && s.on ? 'bag' : (rig.leaving || 'bag'), curPose); }
+    else if (s.type === 'up') {
+      rig.x = THREE.MathUtils.lerp(s.x0, s.to[0], e); rig.z = THREE.MathUtils.lerp(s.z0, s.to[1], e);
+      rig.yaw = angLerp(s.yaw0, heading(s.next[0] - s.to[0], s.next[1] - s.to[1]), smooth(Math.max(0, k * 1.6 - 0.6)));
+      mixPose(curPose, s.from, POSE.stand, e);
+    } else if (s.type === 'walk') {
+      rig.x = THREE.MathUtils.lerp(s.a[0], s.b[0], k); rig.z = THREE.MathUtils.lerp(s.a[1], s.b[1], k);
+      rig.yaw = angLerp(rig.yaw, heading(s.b[0] - s.a[0], s.b[1] - s.a[1]), 1 - Math.pow(0.0005, dt));
+      rig.ph += dt * 0.95 / 0.55 * Math.PI;
+      walkPose(tmpPose, rig.ph); const blend = Math.min(1, s.t / 0.25); mixPose(curPose, s.from, tmpPose, blend);
+    } else if (s.type === 'turn') {
+      const r = seatRoot(s.spot);
+      if (s.spin0 !== undefined) { chairSpin = s.spin0 * (1 - e); seat.rotation.y = SEAT_YAW + chairSpin; }
+      rig.yaw = angLerp(s.yaw0, seatRoot(s.spot).yaw, e);
+      mixPose(curPose, s.from, POSE.stand, Math.min(1, k * 3));
+      void r;
+    } else if (s.type === 'down') {
+      const r = seatRoot(s.spot);
+      rig.x = THREE.MathUtils.lerp(s.x0, r.x, e); rig.z = THREE.MathUtils.lerp(s.z0, r.z, e); rig.yaw = angLerp(s.yaw0, r.yaw, e);
+      mixPose(curPose, s.from, seatPose(s.spot, tmpPose2), e);
+    }
+    if (k >= 1) nextStep();
+  } else {
+    if (rig.spot === 'desk') { const r = seatRoot('desk'); rig.x = r.x; rig.z = r.z; rig.yaw = r.yaw; }
+    seatPose(rig.spot, curPose);
+  }
+  // playing: the strumming hand follows the beat
+  const beat = rig.guitar > 0.5 && window.roomMusic ? window.roomMusic.guitarBeat() : -1;
+  if (rig.spot === 'bag' && !rig.step && beat >= 0) { const f = beat % 1; curPose.w[1].y += 0.06 * (Math.floor(beat) % 2 ? f : 1 - f) - 0.03; curPose.e[1].y += 0.015 * Math.sin(beat * Math.PI); }
+  body.position.set(rig.x, 0, rig.z); body.rotation.y = rig.yaw;
+  applyPose(curPose);
+  // the guitar travels between its stand and his lap
+  const g = roomRefs.gtr;
+  if (rig.guitar > 0) {
+    body.updateMatrix(); _m.multiplyMatrices(body.matrix, gLap); _m.decompose(_gp, _gq, _gs);
+    g.position.lerpVectors(gRest.p, _gp, rig.guitar); g.quaternion.slerpQuaternions(gRest.q, _gq, rig.guitar);
+  } else if (!g.position.equals(gRest.p)) { g.position.copy(gRest.p); g.quaternion.copy(gRest.q); }
+  // where he looks
+  const atDesk = rig.spot === 'desk' && !rig.step;
+  const look = atDesk && Math.abs(chairSpin) < 0.3 && hover && hover.kind === 'screen' ? { dev: 0.45, video: 0, content: -0.45 }[hover.mode]
+    : rig.step ? 0 : rig.spot === 'lounge' ? Math.sin(t * 0.25) * 0.4 : Math.sin(t * 0.3) * 0.08;
+  head.rotation.y = THREE.MathUtils.lerp(head.rotation.y, look, 1 - Math.pow(0.94, dt * 60));
+  head.rotation.x = (rig.spot === 'bag' && !rig.step ? 0.32 : 0) + Math.sin(t * 1.1) * 0.015;
+}
 // ---------- the shelf: things Eyad loves, each figure tells a story ----------
 const FIG = {
   aura: { label: 'AuraCode', theme: 'aura', wide: 1, title: 'AuraCode', body: "<div class=\"ac\"><svg class=\"ac-lock\" aria-label=\"auracode\" role=\"img\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 625 128\" width=\"625\" height=\"128\"><g transform=\"scale(1.0667)\"><path d=\"M95.17 54.10 A38.00 38.00 0 1 1 65.90 24.83\" fill=\"none\" stroke=\"#C6F25B\" stroke-width=\"15.00\" stroke-linecap=\"butt\"></path><rect x=\"73.62\" y=\"23.88\" width=\"22.50\" height=\"22.50\" rx=\"2.70\" fill=\"#C6F25B\"></rect></g><g transform=\"translate(162,0)\"><path d=\"M18.1 101.4Q13.9 101.4 10.4 99.80000000000001Q6.9 98.2 4.8500000000000005 94.95Q2.8000000000000003 91.7 2.8000000000000003 86.7Q2.8000000000000003 82.0 4.6000000000000005 79.0Q6.4 76.0 9.7 74.2Q13.0 72.4 17.35 71.35Q21.700000000000003 70.3 26.700000000000003 69.5Q30.6 68.8 32.8 68.25Q35.0 67.69999999999999 36.0 66.8Q37.0 65.9 37.0 64.19999999999999Q37.0 61.5 35.05 59.849999999999994Q33.1 58.199999999999996 29.3 58.199999999999996Q26.8 58.199999999999996 24.5 59.099999999999994Q22.200000000000003 60.0 20.700000000000003 62.0Q19.200000000000003 64.0 18.8 67.1L4.5 64.19999999999999Q5.2 59.099999999999994 7.450000000000001 55.599999999999994Q9.700000000000001 52.099999999999994 13.150000000000002 49.89999999999999Q16.6 47.699999999999996 20.85 46.75Q25.1 45.8 29.8 45.8Q37.7 45.8 42.800000000000004 48.5Q47.900000000000006 51.199999999999996 50.35000000000001 56.65Q52.800000000000004 62.1 52.800000000000004 70.3V79.0Q52.800000000000004 82.4 52.900000000000006 85.95Q53.0 89.5 53.1 93.0Q53.2 96.5 53.5 100.0H39.400000000000006Q39.1 97.1 38.900000000000006 93.69999999999999Q38.7 90.3 38.6 86.6H37.2Q36.2 90.7 33.6 94.1Q31.0 97.5 27.05 99.45Q23.1 101.4 18.1 101.4ZM25.200000000000003 89.8Q26.900000000000002 89.8 28.800000000000004 89.15Q30.700000000000003 88.5 32.45 87.2Q34.2 85.9 35.45 83.85Q36.7 81.8 37.2 79.0L37.0 73.4L39.400000000000006 73.5Q38.0 74.8 35.900000000000006 75.5Q33.800000000000004 76.2 31.450000000000003 76.65Q29.1 77.1 26.8 77.55Q24.5 78.0 22.65 78.7Q20.8 79.4 19.700000000000003 80.65Q18.6 81.9 18.6 84.0Q18.6 86.7 20.450000000000003 88.25Q22.3 89.8 25.200000000000003 89.8ZM76.30000000000001 101.4Q67.30000000000001 101.4 62.80000000000001 95.2Q58.300000000000004 89.0 58.300000000000004 76.3V47.199999999999996H74.5V74.9Q74.5 81.7 76.45 84.75Q78.4 87.8 82.30000000000001 87.8Q84.80000000000001 87.8 86.70000000000002 86.55Q88.60000000000001 85.3 89.95000000000002 82.9Q91.30000000000001 80.5 92.00000000000001 77.1Q92.70000000000002 73.7 92.70000000000002 69.3V47.199999999999996H108.9V77.6V100.0H95.60000000000001L95.5 81.9H94.0Q92.9 88.8 90.7 93.1Q88.5 97.4 85.0 99.4Q81.5 101.4 76.30000000000001 101.4ZM115.6 100.0V73.8V47.199999999999996H129.1L129.3 66.4H130.8Q131.5 58.8 133.35 54.349999999999994Q135.2 49.9 138.45 47.95Q141.7 46.0 146.2 46.0Q147.5 46.0 148.85 46.25Q150.2 46.5 151.8 47.099999999999994L151.1 64.6Q149.2 63.6 147.25 63.2Q145.3 62.8 143.7 62.8Q140.1 62.8 137.55 64.4Q135.0 66.0 133.55 69.25Q132.1 72.5 131.8 77.3V100.0ZM167.79999999999998 101.4Q163.6 101.4 160.1 99.80000000000001Q156.6 98.2 154.55 94.95Q152.5 91.7 152.5 86.7Q152.5 82.0 154.3 79.0Q156.1 76.0 159.39999999999998 74.2Q162.7 72.4 167.04999999999998 71.35Q171.39999999999998 70.3 176.39999999999998 69.5Q180.29999999999998 68.8 182.5 68.25Q184.7 67.69999999999999 185.7 66.8Q186.7 65.9 186.7 64.19999999999999Q186.7 61.5 184.75 59.849999999999994Q182.79999999999998 58.199999999999996 179.0 58.199999999999996Q176.5 58.199999999999996 174.2 59.099999999999994Q171.89999999999998 60.0 170.39999999999998 62.0Q168.89999999999998 64.0 168.5 67.1L154.2 64.19999999999999Q154.89999999999998 59.099999999999994 157.14999999999998 55.599999999999994Q159.39999999999998 52.099999999999994 162.84999999999997 49.89999999999999Q166.29999999999998 47.699999999999996 170.54999999999998 46.75Q174.79999999999998 45.8 179.5 45.8Q187.39999999999998 45.8 192.5 48.5Q197.6 51.199999999999996 200.05 56.65Q202.5 62.1 202.5 70.3V79.0Q202.5 82.4 202.6 85.95Q202.7 89.5 202.79999999999998 93.0Q202.89999999999998 96.5 203.2 100.0H189.1Q188.79999999999998 97.1 188.59999999999997 93.69999999999999Q188.39999999999998 90.3 188.29999999999998 86.6H186.89999999999998Q185.89999999999998 90.7 183.29999999999998 94.1Q180.7 97.5 176.75 99.45Q172.79999999999998 101.4 167.79999999999998 101.4ZM174.89999999999998 89.8Q176.6 89.8 178.5 89.15Q180.39999999999998 88.5 182.14999999999998 87.2Q183.89999999999998 85.9 185.14999999999998 83.85Q186.39999999999998 81.8 186.89999999999998 79.0L186.7 73.4L189.1 73.5Q187.7 74.8 185.6 75.5Q183.5 76.2 181.14999999999998 76.65Q178.79999999999998 77.1 176.5 77.55Q174.2 78.0 172.35 78.7Q170.5 79.4 169.39999999999998 80.65Q168.29999999999998 81.9 168.29999999999998 84.0Q168.29999999999998 86.7 170.14999999999998 88.25Q172.0 89.8 174.89999999999998 89.8ZM233.7 101.4Q226.8 101.4 221.65 99.4Q216.5 97.4 213.1 93.75Q209.7 90.1 208.0 85.15Q206.3 80.2 206.3 74.3Q206.3 68.2 208.0 63.05Q209.7 57.9 213.05 54.0Q216.4 50.099999999999994 221.5 47.949999999999996Q226.6 45.8 233.3 45.8Q240.7 45.8 245.64999999999998 48.349999999999994Q250.6 50.9 253.25 55.2Q255.9 59.5 256.2 64.8L241.6 68.2Q241.6 64.8 240.39999999999998 62.599999999999994Q239.2 60.4 237.2 59.349999999999994Q235.2 58.3 232.7 58.3Q230.2 58.3 228.35 59.25Q226.5 60.199999999999996 225.2 62.14999999999999Q223.9 64.1 223.25 66.9Q222.6 69.7 222.6 73.5Q222.6 78.7 223.85 82.25Q225.1 85.8 227.6 87.65Q230.1 89.5 233.9 89.5Q237.7 89.5 239.8 87.8Q241.9 86.1 242.7 83.6Q243.5 81.1 243.5 78.6L257.9 80.8Q257.9 84.8 256.54999999999995 88.5Q255.2 92.2 252.25 95.15Q249.3 98.1 244.75 99.75Q240.2 101.4 233.7 101.4ZM285.40000000000003 101.4Q277.5 101.4 271.45000000000005 98.30000000000001Q265.40000000000003 95.2 262.0 89.05000000000001Q258.6 82.9 258.6 73.6Q258.6 64.1 262.05 57.949999999999996Q265.5 51.8 271.6 48.8Q277.7 45.8 285.5 45.8Q293.5 45.8 299.55 48.9Q305.6 52.0 309.0 58.15Q312.40000000000003 64.3 312.40000000000003 73.6Q312.40000000000003 83.2 308.85 89.35Q305.3 95.5 299.15 98.45Q293.0 101.4 285.40000000000003 101.4ZM285.8 89.6Q289.2 89.6 291.5 87.9Q293.8 86.2 294.95000000000005 82.80000000000001Q296.1 79.4 296.1 74.6Q296.1 69.3 294.85 65.7Q293.6 62.1 291.15 60.15Q288.7 58.199999999999996 285.1 58.199999999999996Q281.8 58.199999999999996 279.5 59.89999999999999Q277.2 61.599999999999994 276.05 65.0Q274.90000000000003 68.4 274.90000000000003 73.4Q274.90000000000003 81.3 277.75 85.44999999999999Q280.6 89.6 285.8 89.6ZM335.8 101.4Q329.6 101.4 324.8 98.15Q320.0 94.9 317.25 88.65Q314.5 82.4 314.5 73.3Q314.5 64.8 316.9 58.65Q319.3 52.5 323.9 49.2Q328.5 45.9 335.1 45.9Q339.90000000000003 45.9 343.40000000000003 47.75Q346.90000000000003 49.599999999999994 349.20000000000005 53.39999999999999Q351.5 57.199999999999996 352.70000000000005 63.1H354.5Q353.90000000000003 59.8 353.35 56.65Q352.8 53.5 352.45000000000005 50.65Q352.1 47.8 352.1 45.5V28.89999999999999H368.3V77.2V100.0H354.8L354.6 84.1H353.1Q352.0 90.0 349.70000000000005 93.85Q347.40000000000003 97.7 343.90000000000003 99.55000000000001Q340.40000000000003 101.4 335.8 101.4ZM341.5 88.4Q344.1 88.4 346.1 87.30000000000001Q348.1 86.2 349.45000000000005 84.2Q350.8 82.2 351.5 79.7Q352.20000000000005 77.2 352.20000000000005 74.4V72.9Q352.20000000000005 70.5 351.65000000000003 68.4Q351.1 66.3 350.15000000000003 64.6Q349.20000000000005 62.9 347.85 61.65Q346.5 60.4 344.8 59.7Q343.1 59.0 341.3 59.0Q338.1 59.0 335.85 60.95Q333.6 62.9 332.40000000000003 66.2Q331.20000000000005 69.5 331.20000000000005 73.8Q331.20000000000005 78.0 332.45000000000005 81.35Q333.70000000000005 84.7 336.05000000000007 86.55000000000001Q338.40000000000003 88.4 341.5 88.4ZM400.2 101.4Q393.3 101.4 388.15 99.5Q383.0 97.6 379.6 94.05Q376.2 90.5 374.5 85.55Q372.8 80.6 372.8 74.6Q372.8 68.6 374.45000000000005 63.349999999999994Q376.1 58.099999999999994 379.4 54.14999999999999Q382.7 50.199999999999996 387.7 48.0Q392.7 45.8 399.2 45.8Q405.7 45.8 410.54999999999995 48.0Q415.4 50.199999999999996 418.45 54.25Q421.5 58.3 422.75 63.949999999999996Q424.0 69.6 423.2 76.6L383.2 77.0V68.4L412.7 68.1L408.5 72.5Q409.2 67.6 408.1 64.44999999999999Q407.0 61.3 404.75 59.8Q402.5 58.3 399.3 58.3Q395.7 58.3 393.2 60.2Q390.7 62.1 389.5 65.6Q388.3 69.1 388.3 74.1Q388.3 82.3 391.5 86.0Q394.7 89.7 400.2 89.7Q402.8 89.7 404.5 89.0Q406.2 88.3 407.29999999999995 87.15Q408.4 86.0 408.95 84.5Q409.5 83.0 409.7 81.4L424.0 83.5Q423.7 87.0 422.25 90.2Q420.8 93.4 418.0 95.95Q415.2 98.5 410.85 99.95Q406.5 101.4 400.2 101.4Z\" fill=\"#F4F3EE\"></path><rect x=\"429.10\" y=\"47.20\" width=\"29.04\" height=\"52.80\" rx=\"2\" fill=\"#C6F25B\"></rect></g></svg><p class=\"ac-k\">// AI software solutions</p><h4>Any business. Any problem. <em>Solved in code.</em></h4><p>AuraCode is the software studio I co-founded and run as CEO. We build whole systems for businesses, from the first idea to the day it goes live.</p><div class=\"ac-grid\"><div><i>01</i><b>Custom apps</b><span>iOS, Android and web, designed around how you work.</span></div><div><i>02</i><b>AI features</b><span>Assistants, smart replies, forecasts and recommendations.</span></div><div><i>03</i><b>Automation</b><span>Reminders, follow-ups and reports that run themselves.</span></div><div><i>04</i><b>Dashboards</b><span>Your numbers in one live view, for every branch.</span></div><div><i>05</i><b>Payments & loyalty</b><span>Pay-first ordering, wallets and rewards.</span></div><div><i>06</i><b>Multi-brand systems</b><span>One account and one wallet across all your brands.</span></div></div><p class=\"ac-case\"><i>// first client</i> Bagha Store. We built Bagha OS for them: the store, admin, CRM and ERP in one platform. It’s in my Code portfolio.</p><a class=\"ac-cta\" href=\"https://auraacode.com\" target=\"_blank\" rel=\"noopener\">auraacode.com ↗</a></div>" },
@@ -1036,6 +1205,7 @@ Object.entries(HOT).forEach(([id, h]) => {
   b.addEventListener('click', () => id === 'kit' ? enterKit() : id === 'cv' ? enterCv() : id === 'shelf' ? enterShelf() : openPop(id));
   tagsEl.appendChild(b); h.el = b;
 });
+syncHotspots();
 if (window.roomMusic) window.roomMusic.on(on => { HOT.music.el.querySelector('span').textContent = on ? 'Pause music' : 'Play music'; HOT.music.el.classList.toggle('on', on); drawPlayer(); });
 const bubble = document.createElement('div');
 bubble.className = 'cam-bubble';
@@ -1316,7 +1486,7 @@ section.querySelectorAll('[data-door]').forEach(a => a.addEventListener('click',
 
 // ---------- picking ----------
 const ray = new THREE.Raycaster(), ndc = new THREE.Vector2(-2, -2);
-const pickables = [...monitors.map(m => m.screen), macScreen, deskNoteHit, pHit, camBody, pegFace, cvPaper, shelfFace];
+const pickables = [...monitors.map(m => m.screen), macScreen, deskNoteHit, pHit, chairHit, roomRefs.bagHit, roomRefs.loungeHit, camBody, pegFace, cvPaper, shelfFace];
 const figPick = figs.map(f => f.hit);
 let hover = null;
 function setHover(h) {
@@ -1393,6 +1563,24 @@ canvas.addEventListener('pointermove', e => {
 });
 const dropKey = () => { if (!heldKey) return; heldKey.held = 0; heldKey.amp = 0.4; heldKey = null; section.classList.remove('holding'); };
 addEventListener('pointerup', dropKey); addEventListener('pointercancel', dropKey);
+// grab the desk chair and turn it, with or without him in it
+let chairDrag = null;
+canvas.addEventListener('pointerdown', e => {
+  if (view || fly || rig.step || e.button > 0) return;
+  const r = canvas.getBoundingClientRect();
+  ndc.set((e.clientX - r.left) / r.width * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
+  ray.setFromCamera(ndc, camera);
+  if (!ray.intersectObject(chairHit, false).length) return;
+  e.stopImmediatePropagation(); dragged = 0; chairDrag = { id: e.pointerId, x: e.clientX };
+  canvas.setPointerCapture(e.pointerId); section.classList.add('dragging');
+});
+addEventListener('pointermove', e => {
+  if (!chairDrag || e.pointerId !== chairDrag.id) return;
+  const dx = e.clientX - chairDrag.x; chairDrag.x = e.clientX; dragged += Math.abs(dx);
+  chairSpin = THREE.MathUtils.clamp(chairSpin + dx * 0.01, -Math.PI, Math.PI);
+});
+const endChair = () => { if (chairDrag) { chairDrag = null; section.classList.remove('dragging'); } };
+addEventListener('pointerup', endChair); addEventListener('pointercancel', endChair);
 // drag to look around the room, scroll or pinch to zoom in and out
 const ptrs = new Map(); let dragged = 0, pinch0 = 0, zoom0 = 1;
 canvas.style.touchAction = 'none';
@@ -1420,7 +1608,8 @@ resetBtn.addEventListener('click', () => Object.assign(orbT, ORB0));
 section.appendChild(resetBtn);
 
 // ---------- render loop ----------
-let composer = null, bloom = null, baseFov = 38, noBloom = false, quality = 2, perfT = 0, perfN = 0, roomOnScreen = true;
+let composer = null, bloom = null, baseFov = 38, noBloom = false, perfT = 0, perfN = 0, roomOnScreen = true;
+function setDpr(v) { v = Math.round(THREE.MathUtils.clamp(v, 1, MAX_DPR) * 4) / 4; if (v === dpr) return; dpr = v; renderer.setPixelRatio(v); if (composer) composer.setPixelRatio(v); resize(); }
 new IntersectionObserver(es => { roomOnScreen = es[0].isIntersecting; }).observe(section);
 function setupComposer(w, h) {
   if (small() || noBloom) { composer = null; return; }
@@ -1462,9 +1651,14 @@ function tick(now) {
   if (!active) return;
   const t = now / 1000, dt = Math.min(0.05, (now - last) / 1000 || 0.016); last = now;
   frame++;
-  if (frame > 120 && quality > 0 && !fly) {   // slow machine? step down once, then again
-    perfT += dt; perfN++;
-    if (perfN === 90) { if (perfT / perfN > 1 / 45) { quality--; if (quality === 1) renderer.setPixelRatio(1); else { noBloom = true; composer = null; } resize(); } perfT = 0; perfN = 0; }
+  // close-up views (toolkit, CV, shelf) render sharp at full resolution without bloom; the full room adapts its resolution to keep the motion smooth
+  const close = view && view.type !== 'screen';
+  perfT += dt; perfN++;
+  if (perfN === 45) {
+    const ft = perfT / perfN; perfT = 0; perfN = 0;
+    if (close) setDpr(ft > 1 / 28 ? dpr - 0.25 : MAX_DPR);
+    else if (ft > 1 / 50) setDpr(dpr - 0.25);
+    else if (ft < 1 / 58) setDpr(dpr + 0.25);
   }
   const still = view && !fly;
   if (!started) { started = true; hint.textContent = coarse ? 'Drag to look around · tap a screen' : 'Drag to look around · scroll to zoom · click a screen'; if (!reduce) { const p = homePose(); pose.pos.copy(p.pos).add(new THREE.Vector3(0.6, 0.5, 1.6)); pose.tgt.copy(p.tgt); flyTo(p, 2400); } }
@@ -1489,30 +1683,28 @@ function tick(now) {
     const s = THREE.MathUtils.lerp(m.group.scale.x, m.hot ? 1.035 : 1, 0.15); m.group.scale.setScalar(s);
   });
   if (frame % 3 === 0 && !(view && view.type === 'shelf')) { const m = monitors[(frame / 3) % monitors.length]; if (!(still && view.type === 'screen' && view.m === m)) { m.draw(m.tex.ctx, t); m.tex.t.needsUpdate = true; } }
+  const fr = k => 1 - Math.pow(1 - k, dt * 60);   // frame-rate independent smoothing
   pegTags.forEach(p => {
     if (p.held) {
-      p.pivot.position.lerp(p.target, 0.25); p.pivot.scale.setScalar(THREE.MathUtils.lerp(p.pivot.scale.x, 2.8, 0.15));
-      p.spin += (p.spinT - p.spin) * 0.12; p.pivot.rotation.set(0.1 * Math.sin(t * 1.7), p.spin + 0.25 * Math.sin(t * 1.2), p.tilt * 0.6);
-      p.tilt *= 0.9; return;
+      p.pivot.position.lerp(p.target, fr(0.25)); p.pivot.scale.setScalar(THREE.MathUtils.lerp(p.pivot.scale.x, 2.8, fr(0.15)));
+      p.spin += (p.spinT - p.spin) * fr(0.12); p.pivot.rotation.set(0.1 * Math.sin(t * 1.7), p.spin + 0.25 * Math.sin(t * 1.2), p.tilt * 0.6);
+      p.tilt *= Math.pow(0.9, dt * 60); return;
     }
-    p.amp = Math.max(0.03, p.amp * 0.985);
+    p.amp = Math.max(0.03, p.amp * Math.pow(0.985, dt * 60));
     const hov = p === hoverKey && view && view.type === 'kit';
-    if (hov) { if (!p.up) p.up = p.rest.clone().add(new THREE.Vector3(0, 0.05, 0.14)); p.pivot.position.lerp(p.up, 0.2); p.pivot.scale.setScalar(THREE.MathUtils.lerp(p.pivot.scale.x, 1.9, 0.2)); p.pivot.rotation.set(0, 0, p.pivot.rotation.z * 0.8); return; }
-    p.pivot.position.lerp(p.rest, 0.18); p.pivot.scale.setScalar(THREE.MathUtils.lerp(p.pivot.scale.x, 1, 0.18));
-    p.pivot.rotation.x *= 0.85; p.pivot.rotation.y *= 0.85; p.pivot.rotation.z = Math.sin(t * 2.1 + p.ph) * p.amp;
+    if (hov) { if (!p.up) p.up = p.rest.clone().add(new THREE.Vector3(0, 0.05, 0.14)); p.pivot.position.lerp(p.up, fr(0.2)); p.pivot.scale.setScalar(THREE.MathUtils.lerp(p.pivot.scale.x, 1.9, fr(0.2))); p.pivot.rotation.set(0, 0, p.pivot.rotation.z * 0.8); return; }
+    p.pivot.position.lerp(p.rest, fr(0.18)); p.pivot.scale.setScalar(THREE.MathUtils.lerp(p.pivot.scale.x, 1, fr(0.18)));
+    p.pivot.rotation.x *= Math.pow(0.85, dt * 60); p.pivot.rotation.y *= Math.pow(0.85, dt * 60); p.pivot.rotation.z = Math.sin(t * 2.1 + p.ph) * p.amp;
   });
   figs.forEach(f => {
     const on = f === hoverFig && view && view.type === 'shelf';
-    f.s = THREE.MathUtils.lerp(f.s, on ? 1.18 : 1, 0.18); f.g.scale.setScalar(f.s);
+    f.s = THREE.MathUtils.lerp(f.s, on ? 1.18 : 1, fr(0.18)); f.g.scale.setScalar(f.s);
     f.g.position.set(f.base.x, f.base.y + (f.s - 1) * 0.08, f.base.z + (f.s - 1) * 0.35);
     f.g.rotation.y = on ? Math.sin(t * 1.6) * 0.25 : f.g.rotation.y * 0.9;
   });
   figSpin.forEach(b => { b.rotation.y += dt * 0.3; });
   { const want = view && view.type === 'shelf' ? SHELF_FOV : baseFov; if (Math.abs(camera.fov - want) > 0.01) { camera.fov += (want - camera.fov) * 0.08; camera.updateProjectionMatrix(); } }
-  // Eyad looks at the screen you hover
-  const look = hover && hover.kind === 'screen' ? { dev: 0.45, video: 0, content: -0.45 }[hover.mode] : Math.sin(t * 0.3) * 0.08;
-  head.rotation.y = THREE.MathUtils.lerp(head.rotation.y, look, 0.06);
-  head.rotation.x = Math.sin(t * 1.1) * 0.015;
+  updateRig(t, dt);
   // camera
   if (fly) {
     const k = Math.min(1, (now - fly.t0) / fly.ms), e = ease(k);
@@ -1520,7 +1712,7 @@ function tick(now) {
     if (k >= 1) { const f = fly; fly = null; f.done && f.done(); }
   }
   if (!fly && !view && !inside && started) {
-    const k = 0.12; orb.yaw += (orbT.yaw - orb.yaw) * k; orb.pitch += (orbT.pitch - orb.pitch) * k; orb.zoom += (orbT.zoom - orb.zoom) * k;
+    const k = 1 - Math.pow(0.88, dt * 60); orb.yaw += (orbT.yaw - orb.yaw) * k; orb.pitch += (orbT.pitch - orb.pitch) * k; orb.zoom += (orbT.zoom - orb.zoom) * k;
     const p = homePose(); pose.pos.copy(p.pos); pose.tgt.copy(p.tgt);
   }
   resetBtn.classList.toggle('on', !view && !fly && (Math.abs(orbT.yaw) + Math.abs(orbT.pitch) + Math.abs(orbT.zoom - 1)) > 0.04);
@@ -1538,11 +1730,13 @@ function tick(now) {
   }
   if (still) placeView();
   if (still && frame % 3 && view.type !== 'shelf') return;   // the room is a backdrop while a page or the toolkit is open
-  if (composer) composer.render(); else renderer.render(scene, camera);
+  if (window.__dbgCam) { const c = window.__dbgCam; camera.position.set(...c[0]); camera.lookAt(...c[1]); }
+  if (composer && !(view && view.type !== 'screen')) composer.render(); else renderer.render(scene, camera);
 }
 requestAnimationFrame(tick);
 { // most of the room never moves: skip recomputing those matrices every frame
-  const moving = new Set([...monitors.map(m => m.group), ...fans.map(f => f.ring), head, ...pegTags.map(p => p.pivot), ...figs.map(f => f.g), ...figSpin]);
+  const rigObjs = []; body.traverse(o => rigObjs.push(o));
+  const moving = new Set([...monitors.map(m => m.group), ...fans.map(f => f.ring), ...rigObjs, seat, roomRefs.gtr, ...pegTags.map(p => p.pivot), ...figs.map(f => f.g), ...figSpin]);
   scene.updateMatrixWorld(true);
   scene.traverse(o => { if (!moving.has(o) && !o.isLight && !o.isCamera && o !== scene) { o.updateMatrix(); o.matrixAutoUpdate = false; } });
 }

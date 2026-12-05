@@ -85,6 +85,7 @@
   function play() {
     if (!ctx) init();
     ctx.resume();
+    if (gOn) guitar(false);
     if (!playing) { step = 0; nextT = ctx.currentTime + 0.08; timer = setInterval(schedule, 25); schedule(); }
     playing = true;
     master.gain.cancelScheduledValues(ctx.currentTime); master.gain.setTargetAtTime(0.55, ctx.currentTime, 0.4);
@@ -94,7 +95,7 @@
     if (!ctx || !playing) return;
     playing = false;
     master.gain.cancelScheduledValues(ctx.currentTime); master.gain.setTargetAtTime(0, ctx.currentTime, 0.15);
-    setTimeout(() => { if (!playing) { clearInterval(timer); timer = null; ctx.suspend(); } }, 700);
+    setTimeout(() => { if (!playing) { clearInterval(timer); timer = null; if (!gOn) ctx.suspend(); } }, 700);
     LISTENERS.forEach(f => f(false));
   }
   function level() {
@@ -107,6 +108,61 @@
     for (let i = 0; i < n; i++) { let s = 0; for (let j = 0; j < per; j++) s += data[2 + i * per + j]; out[i] = s / (per * 255); }
     return out;
   }
+  // ---------- the guitar he plays on the bean bag: plucked strings (Karplus-Strong), strummed Am F C G ----------
+  let gOn = false, gTimer = null, gStep = 0, gNext = 0, gStart = 0, gBus = null;
+  const G_EIGHTH = 60 / 88 / 2;
+  const GCH = [[45, 52, 57, 60, 64], [41, 48, 53, 57, 60, 65], [48, 52, 55, 60, 64], [43, 47, 50, 55, 59, 67]];
+  const PATTERN = [[0, 1], [2, 1], [3, -1], [5, -1], [6, 1], [7, -1]];   // eighth, direction (1 down, -1 up)
+  const strCache = {};
+  function stringBuf(m) {
+    if (strCache[m]) return strCache[m];
+    const sr = ctx.sampleRate, f = hz(m), len = Math.floor(sr * 2.6), b = ctx.createBuffer(1, len, sr), d = b.getChannelData(0);
+    const N = Math.max(2, Math.round(sr / f)), ring = new Float32Array(N);
+    let last = 0; for (let i = 0; i < N; i++) { const r = Math.random() * 2 - 1; ring[i] = (r + last) * 0.5; last = r; }
+    const decay = 0.4985 + Math.min(0.0012, f / 400000);
+    for (let i = 0, j = 0; i < len; i++) { const a = ring[j], nj = (j + 1) % N; d[i] = a; ring[j] = (a + ring[nj]) * decay; j = nj; }
+    return (strCache[m] = b);
+  }
+  const ringing = [];
+  function strum(chord, dir, t, vel) {
+    const notes = dir > 0 ? chord : chord.slice(-4).reverse();
+    notes.forEach((m, i) => {
+      const si = chord.indexOf(m), prev = ringing[si];
+      if (prev) { prev.g.gain.setTargetAtTime(0.0001, t + i * 0.011, 0.03); prev.s.stop(t + i * 0.011 + 0.3); }
+      const src = ctx.createBufferSource(); src.buffer = stringBuf(m);
+      const g = ctx.createGain(); g.gain.value = vel * (dir > 0 ? 1 : 0.7) * (0.85 + Math.random() * 0.3);
+      src.connect(g); g.connect(gBus); src.start(t + i * (dir > 0 ? 0.012 : 0.009));
+      ringing[si] = { s: src, g };
+    });
+  }
+  function gSchedule() {
+    while (gNext < ctx.currentTime + 0.15) {
+      const bar = Math.floor(gStep / 8) % 4, e = gStep % 8, hit = PATTERN.find(p => p[0] === e);
+      if (hit) strum(GCH[bar], hit[1], gNext, e === 0 ? 0.36 : 0.26);
+      gStep++; gNext += G_EIGHTH;
+    }
+  }
+  function guitar(on) {
+    if (on) {
+      if (!ctx) init(); ctx.resume();
+      if (playing) pause();
+      if (gOn) return; gOn = true;
+      if (!gBus) {
+        gBus = ctx.createGain(); gBus.gain.value = 0;
+        const tone = ctx.createBiquadFilter(); tone.type = 'lowpass'; tone.frequency.value = 3800;
+        const body = ctx.createBiquadFilter(); body.type = 'peaking'; body.frequency.value = 180; body.gain.value = 4;
+        gBus.connect(body); body.connect(tone); tone.connect(comp); tone.connect(delay);
+      }
+      gBus.gain.cancelScheduledValues(ctx.currentTime); gBus.gain.setTargetAtTime(0.9, ctx.currentTime, 0.2);
+      gStep = 0; gStart = gNext = ctx.currentTime + 0.1; gTimer = setInterval(gSchedule, 25); gSchedule();
+    } else {
+      if (!gOn) return; gOn = false;
+      gBus.gain.setTargetAtTime(0.0001, ctx.currentTime, 0.25);
+      setTimeout(() => { if (!gOn) { clearInterval(gTimer); gTimer = null; if (!playing) ctx.suspend(); } }, 1200);
+    }
+  }
+  const guitarBeat = () => (gOn && ctx ? Math.max(0, (ctx.currentTime - gStart) / G_EIGHTH) : -1);
+  const prime = () => { if (!ctx) init(); ctx.resume(); };
   // a small pill so the music can be paused from anywhere on the site
   let pill;
   LISTENERS.add(on => {
@@ -121,5 +177,5 @@
     pill.hidden = false; pill.classList.toggle('paused', !on);
     pill.querySelector('em').textContent = on ? 'Pause' : 'Play';
   });
-  window.roomMusic = { toggle: () => (playing ? pause() : play()), play, pause, level, bands, get playing() { return playing; }, on: f => LISTENERS.add(f), title: 'Night Shift', artist: 'an original loop for this room' };
+  window.roomMusic = { toggle: () => (playing ? pause() : play()), play, pause, level, bands, get playing() { return playing; }, on: f => LISTENERS.add(f), guitar, guitarBeat, prime, title: 'Night Shift', artist: 'an original loop for this room' };
 })();
