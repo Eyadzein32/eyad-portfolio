@@ -93,117 +93,100 @@ add(new THREE.CylinderGeometry(0.06, 0.05, 0.1, 20), M(0xdfe6f5, 0.5), -1.25, 1.
 add(new THREE.SphereGeometry(0.1, 16, 12), M(0x1f4d3a, 0.8), -1.25, 1.95, -0.74).scale.set(1, 1.15, 1);
 add(RB(0.1, 0.13, 0.08, 0.03), M(0x3b6bff, 0.35, 0.2), -1.5, 1.86, -0.74);
 
-// ---------- tool pegboard: a keychain per tool, stickers for what I do (click it to zoom in) ----------
-const DEV = 'https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/', SI = 'https://cdn.jsdelivr.net/npm/simple-icons@16.39.0/icons/';
-const ICON = {
-  'Premiere Pro': DEV + 'premierepro/premierepro-original.svg', 'After Effects': DEV + 'aftereffects/aftereffects-original.svg',
-  'DaVinci Resolve': [SI + 'davinciresolve.svg', '#233A51'], 'Photoshop': DEV + 'photoshop/photoshop-original.svg',
-  'Canva': DEV + 'canva/canva-original.svg', 'Buffer': [SI + 'buffer.svg', '#231F20'], 'Notion': DEV + 'notion/notion-original.svg',
-  'VS Code': DEV + 'vscode/vscode-original.svg', 'Visual Studio': DEV + 'visualstudio/visualstudio-original.svg',
-  'GitHub': DEV + 'github/github-original.svg', 'Claude': DEV + 'claude/claude-original.svg', 'Python': DEV + 'python/python-original.svg',
-  'JavaScript': DEV + 'javascript/javascript-original.svg', 'C++': DEV + 'cplusplus/cplusplus-original.svg',
-  'OpenGL': DEV + 'opengl/opengl-original.svg', 'HTML': DEV + 'html5/html5-original.svg', 'CSS': DEV + 'css3/css3-original.svg'
-};
+// ---------- tools wall: a keychain for every tool and skill (click it to zoom in, grab a keychain to look at it) ----------
+const DEV = 'https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/', SI = 'https://cdn.jsdelivr.net/npm/simple-icons@16.39.0/icons/', LU = 'https://cdn.jsdelivr.net/npm/lucide-static@1.88.0/icons/';
+const dv = n => DEV + n + '/' + n + '-original.svg', lu = n => [LU + n + '.svg', null];
 const KIT = [
-  { title: 'Video editing', accent: '#5B8CFF', tags: ['Premiere Pro', 'After Effects', 'DaVinci Resolve', 'CapCut'],
-    skills: ['Storytelling cuts', 'Color grading', 'Motion graphics', 'Sound design', 'Music sync', 'AI video', 'Podcasts', 'Documentaries'] },
-  { title: 'Content creation', accent: '#F5B95B', tags: ['Photoshop', 'Canva', 'Buffer', 'Notion'],
-    skills: ['Hooks & scripts', 'Shooting & directing', 'Lighting setups', 'Campaigns', 'Content strategy', 'Thumbnails', 'Captions', 'Posting calendars'] },
-  { title: 'Code', accent: '#9CC0FF', tags: ['VS Code', 'Visual Studio', 'GitHub', 'Claude', 'Python', 'JavaScript', 'C++', 'OpenGL', 'HTML', 'CSS'],
-    skills: ['TypeScript', 'Node.js', 'SQL', 'Three.js', 'Web design', 'Full-stack apps', 'Real-time systems', '3D graphics'] }
+  { title: 'Video editing', accent: '#5B8CFF', w: 0.3, per: 4,
+    tools: [['Premiere Pro', dv('premierepro')], ['After Effects', dv('aftereffects')], ['DaVinci Resolve', [SI + 'davinciresolve.svg', '#233A51']], ['CapCut', [LU + 'scissors.svg', '#0b1224']], ['Blender', dv('blender')]],
+    skills: [['Video editing', lu('film')], ['Storytelling', lu('book-open')], ['Motion graphics', lu('sparkles')], ['Color grading', lu('palette')], ['Sound design', lu('audio-waveform')], ['Videography', lu('video')], ['Podcast editing', lu('mic')], ['AI video', lu('bot')]] },
+  { title: 'Content creation', accent: '#F5B95B', w: 0.3, per: 4,
+    tools: [['Photoshop', dv('photoshop')], ['Canva', dv('canva')], ['Notion', dv('notion')]],
+    skills: [['Campaigns', lu('megaphone')], ['Strategy', lu('target')], ['Directing shoots', lu('clapperboard')], ['Full productions', lu('camera')], ['Page management', lu('layout-dashboard')], ['Idea to launch', lu('rocket')], ['Copywriting', lu('pen-line')], ['UGC', lu('smartphone')], ['Graphic design', lu('pen-tool')], ['Event coverage', lu('party-popper')]] },
+  { title: 'Code', accent: '#9CC0FF', w: 0.4, per: 5,
+    tools: [['VS Code', dv('vscode')], ['Visual Studio', dv('visualstudio')], ['GitHub', dv('github')], ['Claude', dv('claude')], ['Python', dv('python')],
+      ['JavaScript', dv('javascript')], ['HTML', DEV + 'html5/html5-original.svg'], ['CSS', DEV + 'css3/css3-original.svg'], ['Node.js', dv('nodejs')], ['Three.js', [DEV + 'threejs/threejs-original.svg', '#0b1224']],
+      ['C', dv('c')], ['C++', dv('cplusplus')], ['C#', dv('csharp')], ['Java', dv('java')], ['SQL', [LU + 'database.svg', '#2f5bea']],
+      ['OpenGL', dv('opengl')], ['MATLAB', dv('matlab')], ['Haskell', dv('haskell')], ['Prolog', dv('prolog')], ['VHDL', [LU + 'cpu.svg', '#2f5bea']]],
+    skills: [['Web design', lu('layout-template')], ['Full-stack apps', lu('layers')], ['Real-time systems', lu('radio')], ['3D graphics', lu('box')], ['Automation', lu('workflow')], ['Algorithms', lu('git-branch')], ['Databases', lu('database')], ['AI tools', lu('brain-circuit')], ['Networking', lu('network')], ['Digital logic', lu('binary')]] }
 ];
-const PBW = 1.4, PBH = 1.25, COLW = PBW / 3, ROW = 0.165, PEG0 = 0.45;
-const peg = new THREE.Group(); peg.position.set(1.74, 1.76, -0.835); scene.add(peg);
-const pegC = canvasTex(1400, 1250);
-const PX = x => (x + PBW / 2) * 1000, PY = y => (PBH / 2 - y) * 1000;
-const STICK = ['#EEF2FA', '#C9DAFF', '#FFE3A3', '#D9CCFF', '#BFF0DA'];
+const PBW = 1.72, PBH = 1.26, KW = 0.094, KH = 0.112, ROW = 0.15;
+const peg = new THREE.Group(); peg.position.set(1.95, 1.8, -0.835); scene.add(peg);
+const pegC = canvasTex(1720, 1260);
+const PY = y => (PBH / 2 - y) * 1000;
+const COLS = []; { let x0 = -PBW / 2; KIT.forEach(k => { const w = PBW * k.w; COLS.push({ x0, w, cx: x0 + w / 2 }); x0 += w; }); }
+// keychain positions, worked out once so the board drawing and the 3D keychains agree
+KIT.forEach((k, ci) => {
+  const c = COLS[ci], step = (c.w - 0.06) / k.per; let y = PBH / 2 - 0.2;
+  k.toolsLabel = y + 0.035;
+  k.pos = [];
+  const lay = (list, kind) => list.forEach((it, i) => { if (i && i % k.per === 0) y -= ROW; k.pos.push({ name: it[0], src: it[1], kind, x: c.x0 + 0.03 + step * ((i % k.per) + 0.5), y }); });
+  lay(k.tools, 'tool'); y -= ROW + 0.06; k.skillsLabel = y + 0.035; lay(k.skills, 'skill');
+  k.bottom = y - 0.03 - KH - 0.13;
+});
 {
   const x = pegC.ctx;
-  x.fillStyle = '#10141f'; x.fillRect(0, 0, 1400, 1250);
-  x.fillStyle = '#05070c';
-  for (let gy = 22; gy < 1250; gy += 30) for (let gx = 22; gx < 1400; gx += 30) { x.beginPath(); x.arc(gx, gy, 4.5, 0, 7); x.fill(); }
+  x.fillStyle = '#0d1120'; x.fillRect(0, 0, 1720, 1260);
+  x.fillStyle = '#04060b';
+  for (let gy = 20; gy < 1260; gy += 28) for (let gx = 20; gx < 1720; gx += 28) { x.beginPath(); x.arc(gx, gy, 4, 0, 7); x.fill(); }
   KIT.forEach((k, ci) => {
-    const cx = (ci + 0.5) * 1400 / 3, rows = Math.ceil(k.tags.length / 3);
-    // section header plate
-    x.fillStyle = '#05070d'; x.beginPath(); x.roundRect(cx - 200, 26, 400, 70, 12); x.fill();
-    x.fillStyle = k.accent; x.fillRect(cx - 200, 90, 400, 6);
-    x.fillStyle = '#eef2fa'; x.font = '700 30px Unbounded, Archivo, system-ui, sans-serif'; x.textAlign = 'center';
-    x.fillText(k.title.toUpperCase(), cx, 72);
-    if (ci) { x.fillStyle = 'rgba(156,192,255,.1)'; x.fillRect(ci * 1400 / 3 - 2, 120, 4, 1100); }
-    // stickers: what I do with these tools
-    let y = PY(PEG0 - (rows - 1) * ROW - 0.17) + 34;
-    x.fillStyle = k.accent; x.font = '700 19px JetBrains Mono, monospace'; x.fillText('WHAT I CAN DO', cx, y); y += 22;
-    x.font = '700 23px Archivo, system-ui, sans-serif'; x.textAlign = 'left';
-    let lx = cx - 205, line = [];
-    const flush = () => {
-      const wsum = line.reduce((a, l) => a + l.w, 0) + (line.length - 1) * 10; let px = cx - wsum / 2;
-      line.forEach((l, i) => {
-        x.save(); x.translate(px + l.w / 2, y + 23); x.rotate(((ci * 7 + i * 3 + l.w) % 7 - 3) * 0.012);
-        x.fillStyle = 'rgba(0,0,0,.35)'; x.beginPath(); x.roundRect(-l.w / 2 + 2, -21, l.w, 46, 23); x.fill();
-        x.fillStyle = STICK[(ci * 2 + i + Math.round(l.w)) % STICK.length]; x.beginPath(); x.roundRect(-l.w / 2, -23, l.w, 46, 23); x.fill();
-        x.fillStyle = '#0b1224'; x.fillText(l.t, -l.w / 2 + 18, 8); x.restore();
-        px += l.w + 10;
-      });
-      y += 56; line = []; lx = cx - 205;
-    };
-    k.skills.forEach(t => { const w = x.measureText(t).width + 36; if (lx + w > cx + 205 && line.length) flush(); line.push({ t, w }); lx += w + 10; });
-    if (line.length) flush();
+    const c = COLS[ci], cx = (c.cx + PBW / 2) * 1000, hw = c.w * 500 - 26;
+    x.fillStyle = '#05070d'; x.beginPath(); x.roundRect(cx - hw, 22, hw * 2, 74, 12); x.fill();
+    x.fillStyle = k.accent; x.fillRect(cx - hw, 90, hw * 2, 6);
+    x.fillStyle = '#eef2fa'; x.font = '700 32px Unbounded, Archivo, system-ui, sans-serif'; x.textAlign = 'center';
+    x.fillText(k.title.toUpperCase(), cx, 71);
+    if (ci) { x.fillStyle = 'rgba(156,192,255,.12)'; x.fillRect(c.x0 * 1000 + 860 - 2, 120, 4, 1110); }
+    x.font = '700 20px JetBrains Mono, monospace'; x.fillStyle = 'rgba(238,242,250,.55)';
+    x.fillText('TOOLS', cx, PY(k.toolsLabel)); x.fillStyle = k.accent; x.fillText('WHAT I CAN DO', cx, PY(k.skillsLabel));
   });
   pegC.t.needsUpdate = true;
 }
 add(RB(PBW + 0.05, PBH + 0.05, 0.025, 0.012), M(0x0a0c16, 0.6, 0.2), 0, 0, -0.012, peg);
-const pegFace = add(new THREE.PlaneGeometry(PBW, PBH), new THREE.MeshStandardMaterial({ map: pegC.t, roughness: 1, emissiveMap: pegC.t, emissive: 0xffffff, emissiveIntensity: 0.2 }), 0, 0, 0.002, peg);
+const pegFace = add(new THREE.PlaneGeometry(PBW, PBH), new THREE.MeshStandardMaterial({ map: pegC.t, roughness: 1, emissiveMap: pegC.t, emissive: 0xffffff, emissiveIntensity: 0.22 }), 0, 0, 0.002, peg);
 pegFace.userData = { kind: 'kit' };
-const pegTags = [];
-function keychainTexture(name, accent) {
-  const c = canvasTex(256, 300), x = c.ctx;
-  const base = () => {
-    x.clearRect(0, 0, 256, 300);
-    x.fillStyle = '#f6f8fc'; x.beginPath(); x.roundRect(0, 0, 256, 300, 34); x.fill();
-    x.fillStyle = '#0b1224'; let size = 30; x.font = '700 ' + size + 'px Archivo, system-ui, sans-serif'; x.textAlign = 'center';
-    while (x.measureText(name).width > 226 && size > 18) { size -= 2; x.font = '700 ' + size + 'px Archivo, system-ui, sans-serif'; }
-    x.fillText(name, 128, 270);
+function keychainTexture(name, src, kind, accent) {
+  const c = canvasTex(256, 304), x = c.ctx, dark = kind === 'skill';
+  x.fillStyle = dark ? '#0e1730' : '#ffffff'; x.beginPath(); x.roundRect(0, 0, 256, 304, 36); x.fill();
+  if (dark) { x.strokeStyle = accent; x.lineWidth = 10; x.beginPath(); x.roundRect(5, 5, 246, 294, 32); x.stroke(); }
+  x.fillStyle = dark ? '#ffffff' : '#0b1224'; let size = 34; x.font = '800 ' + size + 'px Archivo, system-ui, sans-serif'; x.textAlign = 'center';
+  while (x.measureText(name).width > 228 && size > 20) { size -= 2; x.font = '800 ' + size + 'px Archivo, system-ui, sans-serif'; }
+  x.fillText(name, 128, 276);
+  const url = Array.isArray(src) ? src[0] : src, tint = Array.isArray(src) ? (src[1] || accent) : null;
+  const img = new Image(); img.crossOrigin = 'anonymous';
+  img.onload = () => {
+    const S = 172, ox = 42, oy = 26;
+    if (tint) {
+      const o = document.createElement('canvas'); o.width = o.height = S; const g = o.getContext('2d');
+      g.drawImage(img, 0, 0, S, S); g.globalCompositeOperation = 'source-in'; g.fillStyle = tint; g.fillRect(0, 0, S, S);
+      x.drawImage(o, ox, oy, S, S);
+    } else x.drawImage(img, ox, oy, S, S);
+    c.t.needsUpdate = true;
   };
-  base();
-  const src = ICON[name];
-  if (!src) { // no public icon: a bold monogram instead
-    x.fillStyle = '#0b1224'; x.beginPath(); x.roundRect(53, 34, 150, 150, 36); x.fill();
-    x.fillStyle = '#fff'; x.font = '800 64px Unbounded, Archivo, sans-serif'; x.fillText(name.replace(/[^A-Z]/g, '').slice(0, 2) || name.slice(0, 2), 128, 133);
-  } else {
-    const url = Array.isArray(src) ? src[0] : src, tint = Array.isArray(src) ? src[1] : null;
-    const img = new Image(); img.crossOrigin = 'anonymous';
-    img.onload = () => {
-      if (tint) {
-        const o = document.createElement('canvas'); o.width = o.height = 150; const ox = o.getContext('2d');
-        ox.drawImage(img, 0, 0, 150, 150); ox.globalCompositeOperation = 'source-in'; ox.fillStyle = tint; ox.fillRect(0, 0, 150, 150);
-        x.drawImage(o, 53, 34, 150, 150);
-      } else x.drawImage(img, 53, 34, 150, 150);
-      c.t.needsUpdate = true;
-    };
-    img.src = url;
-  }
-  c.t.needsUpdate = true; return c.t;
+  img.src = url;
+  c.t.anisotropy = 8; c.t.needsUpdate = true; return c.t;
 }
-KIT.forEach((k, ci) => {
-  const colX = (ci - 1) * COLW;
-  k.tags.forEach((name, i) => {
-    const px = colX + ((i % 3) - 1) * 0.142, py = PEG0 - Math.floor(i / 3) * ROW;
-    add(new THREE.CylinderGeometry(0.0055, 0.0055, 0.045, 8), M(0xb7c0d6, 0.3, 0.8), px, py, 0.02, peg).rotation.x = Math.PI / 2;
-    const pivot = new THREE.Group(); pivot.position.set(px, py, 0.034); peg.add(pivot);
-    add(new THREE.TorusGeometry(0.013, 0.003, 8, 20), M(0xd5dcec, 0.2, 0.95), 0, -0.011, 0, pivot);
-    add(new THREE.TorusGeometry(0.006, 0.0022, 6, 14), M(0xd5dcec, 0.2, 0.95), 0, -0.027, 0, pivot).rotation.y = Math.PI / 2;
-    add(RB(0.104, 0.122, 0.012, 0.016), M(0xdfe4ee, 0.45, 0.05), 0, -0.097, 0, pivot);
-    add(new THREE.PlaneGeometry(0.096, 0.1125), new THREE.MeshStandardMaterial({ map: keychainTexture(name, k.accent), transparent: true, roughness: 0.4, emissive: 0xffffff, emissiveIntensity: 0.07 }), 0, -0.097, 0.0065, pivot);
-    pegTags.push({ pivot, ph: ci * 1.7 + i * 0.9, amp: 0.03 });
-  });
-});
+const pegTags = [], keyPick = [];
+const keyFrameMat = { tool: M(0xe6eaf3, 0.4, 0.05), skill: M(0x1a2342, 0.45, 0.2) };
+KIT.forEach((k, ci) => k.pos.forEach((p, i) => {
+  add(new THREE.CylinderGeometry(0.005, 0.005, 0.045, 8), M(0xb7c0d6, 0.3, 0.8), p.x, p.y, 0.02, peg).rotation.x = Math.PI / 2;
+  const pivot = new THREE.Group(); pivot.position.set(p.x, p.y, 0.034); peg.add(pivot);
+  add(new THREE.TorusGeometry(0.012, 0.0028, 8, 20), M(0xd5dcec, 0.2, 0.95), 0, -0.01, 0, pivot);
+  add(new THREE.TorusGeometry(0.0055, 0.002, 6, 14), M(0xd5dcec, 0.2, 0.95), 0, -0.025, 0, pivot).rotation.y = Math.PI / 2;
+  add(RB(KW + 0.008, KH + 0.008, 0.012, 0.016), keyFrameMat[p.kind], 0, -0.03 - KH / 2, 0, pivot);
+  const kmat = new THREE.MeshBasicMaterial({ map: keychainTexture(p.name, p.src, p.kind, k.accent), transparent: true, color: 0xd4d8e2 });
+  const face = add(new THREE.PlaneGeometry(KW, KH), kmat, 0, -0.03 - KH / 2, 0.0065, pivot);
+  add(new THREE.PlaneGeometry(KW, KH), kmat, 0, -0.03 - KH / 2, -0.0065, pivot).rotation.y = Math.PI;
+  const tag = { pivot, ph: ci * 1.7 + i * 0.9, amp: 0.03, rest: pivot.position.clone(), held: 0, name: p.name };
+  face.userData = { kind: 'key', tag }; keyPick.push(face);
+  pegTags.push(tag);
+}));
 { // little figures on ledges under the two creative sections
-  [-COLW, 0].forEach(x => add(RB(0.36, 0.014, 0.07, 0.005), M(0x1a2033, 0.5, 0.3), x, -0.5, 0.04, peg));
-  const clap = new THREE.Group(); clap.position.set(-COLW, -0.447, 0.05); clap.rotation.y = 0.3; peg.add(clap);
+  [0, 1].forEach(ci => add(RB(COLS[ci].w - 0.12, 0.014, 0.07, 0.005), M(0x1a2033, 0.5, 0.3), COLS[ci].cx, KIT[ci].bottom, 0.04, peg));
+  const clap = new THREE.Group(); clap.position.set(COLS[0].cx, KIT[0].bottom + 0.053, 0.05); clap.rotation.y = 0.3; peg.add(clap);
   add(RB(0.13, 0.085, 0.016, 0.004), M(0x111522, 0.5), 0, 0, 0, clap);
   add(RB(0.135, 0.022, 0.016, 0.004), M(0xeef2fa, 0.5), -0.002, 0.058, 0, clap).rotation.z = 0.25;
   [-0.04, 0, 0.04].forEach(x => add(new THREE.BoxGeometry(0.018, 0.022, 0.017), M(0x111522, 0.5), x, 0.058 + x * 0.25, 0, clap).rotation.z = 0.25);
-  const cam = new THREE.Group(); cam.position.set(0, -0.457, 0.05); cam.rotation.y = -0.35; peg.add(cam);
+  const cam = new THREE.Group(); cam.position.set(COLS[1].cx, KIT[1].bottom + 0.043, 0.05); cam.rotation.y = -0.35; peg.add(cam);
   add(RB(0.1, 0.065, 0.05, 0.012), M(0x1a1f33, 0.45, 0.3), 0, 0, 0, cam);
   add(new THREE.CylinderGeometry(0.026, 0.03, 0.05, 20), M(0x0b0d14, 0.35, 0.5), 0.01, 0, 0.045, cam).rotation.x = Math.PI / 2;
   add(new THREE.CircleGeometry(0.02, 20), E(0x5b8cff, 0.6), 0.01, 0, 0.0705, cam);
@@ -341,19 +324,43 @@ add(new THREE.CircleGeometry(0.027, 28), new THREE.MeshPhysicalMaterial({ color:
 const lcd = add(new THREE.PlaneGeometry(0.07, 0.05), E(0x2a4a9a, 0.6), -0.012, 1.152, -0.0365, tripod); lcd.rotation.y = Math.PI;   // screen on the back
 const recLed = add(new THREE.CircleGeometry(0.0055, 12), E(0xff3b3b, 3), 0.05, 1.19, 0.0355, tripod);
 
-// ---------- softbox (the soft key light) ----------
-const softG = new THREE.Group(); softG.position.set(-2.4, 0, -0.1); softG.rotation.y = 1.15; scene.add(softG);
-for (let i = 0; i < 3; i++) {
-  const a = i / 3 * Math.PI * 2, leg = add(new THREE.CylinderGeometry(0.008, 0.008, 0.5, 8), M(0x2a3040, 0.4, 0.7), Math.cos(a) * 0.12, 0.22, Math.sin(a) * 0.12, softG);
-  leg.rotation.set(Math.sin(a) * 0.5, 0, -Math.cos(a) * 0.5);
+// ---------- softbox on a light stand (the soft key light) ----------
+const softG = new THREE.Group(); softG.position.set(-2.35, 0, -0.05); scene.add(softG);
+const standMat = M(0x2c323f, 0.4, 0.75), fabric = M(0x14161c, 0.9, 0.05, { side: THREE.DoubleSide });
+{
+  const up = new THREE.Vector3(0, 1, 0);
+  const strut = (a, b, r) => { const d = b.clone().sub(a), m = add(new THREE.CylinderGeometry(r, r, d.length(), 10), standMat, 0, 0, 0, softG); m.position.copy(a).addScaledVector(d, 0.5); m.quaternion.setFromUnitVectors(up, d.normalize()); };
+  const hub = new THREE.Vector3(0, 0.42, 0);
+  for (let i = 0; i < 3; i++) {
+    const a = i / 3 * Math.PI * 2 + 0.3, foot = new THREE.Vector3(Math.cos(a) * 0.36, 0.01, Math.sin(a) * 0.36);
+    strut(hub, foot, 0.01);
+    add(new THREE.SphereGeometry(0.016, 10, 8), M(0x0d0f14, 0.7), foot.x, 0.012, foot.z, softG);
+    strut(new THREE.Vector3(0, 0.22, 0), hub.clone().lerp(foot, 0.55), 0.005);
+  }
+  add(new THREE.CylinderGeometry(0.022, 0.022, 0.05, 12), M(0x0d0f14, 0.6), 0, 0.42, 0, softG);
+  strut(new THREE.Vector3(0, 0.2, 0), new THREE.Vector3(0, 1.0, 0), 0.016);      // lower pole
+  strut(new THREE.Vector3(0, 1.0, 0), new THREE.Vector3(0, 1.42, 0), 0.011);     // extension
+  add(new THREE.CylinderGeometry(0.02, 0.02, 0.035, 12), M(0x0d0f14, 0.6), 0, 1.0, 0, softG);     // height lock
 }
-add(new THREE.CylinderGeometry(0.011, 0.013, 1.3, 8), M(0x2a3040, 0.4, 0.7), 0, 0.65, 0, softG);
-const box = add(new THREE.CylinderGeometry(0.36, 0.08, 0.32, 8, 1, true), M(0x0d1020, 0.85, 0.05, { side: THREE.DoubleSide }), 0, 1.38, -0.06, softG);
-box.rotation.x = -Math.PI / 2;
-const diff = add(new THREE.CircleGeometry(0.355, 8), E(0xfff0d8, 0.55), 0, 1.38, 0.1, softG);
+// the head: bracket + strobe + octagonal softbox, aimed at the desk chair
+const softHead = new THREE.Group(); softHead.position.set(0, 1.5, 0); softG.add(softHead);
+softG.updateMatrixWorld(true); softHead.lookAt(0.16, 1.05, 0.85);
+softHead.position.set(0, 1.47, 0).sub(new THREE.Vector3(0, -0.05, -0.27).applyQuaternion(softHead.quaternion));   // the bracket sits on top of the pole
+add(RB(0.05, 0.09, 0.05, 0.01), M(0x0d0f14, 0.5, 0.4), 0, -0.05, -0.27, softHead);                                   // tilt bracket
+add(new THREE.CylinderGeometry(0.065, 0.065, 0.17, 20), M(0x1a1d25, 0.45, 0.4), 0, 0, -0.33, softHead).rotation.x = Math.PI / 2;   // strobe body
+add(new THREE.CylinderGeometry(0.07, 0.07, 0.03, 20), M(0x0d0f14, 0.5, 0.4), 0, 0, -0.235, softHead).rotation.x = Math.PI / 2;   // speed ring
+const shell = add(new THREE.CylinderGeometry(0.4, 0.075, 0.34, 8, 1, true), fabric, 0, 0, -0.05, softHead); shell.rotation.x = Math.PI / 2;   // wide end faces forward
+for (let i = 0; i < 8; i++) {   // the rods that hold the shape
+  const a = (i + 0.5) / 8 * Math.PI * 2, b = new THREE.Vector3(Math.cos(a) * 0.072, Math.sin(a) * 0.072, -0.22), f = new THREE.Vector3(Math.cos(a) * 0.392, Math.sin(a) * 0.392, 0.12);
+  const d = f.clone().sub(b), r = add(new THREE.CylinderGeometry(0.004, 0.004, d.length(), 6), M(0x3a3f4a, 0.4, 0.6), 0, 0, 0, softHead);
+  r.position.copy(b).addScaledVector(d, 0.5); r.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), d.normalize());
+}
+add(new THREE.RingGeometry(0.355, 0.405, 8, 1, Math.PI / 8), M(0x101218, 0.9, 0.05, { side: THREE.DoubleSide }), 0, 0, 0.121, softHead);   // fabric rim
+const diff = add(new THREE.CircleGeometry(0.36, 8, Math.PI / 8), E(0xfff0d8, 0.5), 0, 0, 0.118, softHead);                     // diffuser
+add(new THREE.CircleGeometry(0.36, 8, Math.PI / 8), fabric, 0, 0, 0.116, softHead).rotation.y = Math.PI;                    // back of the diffuser
 
 // ---------- chair and Eyad, seen from behind ----------
-const seat = new THREE.Group(); seat.position.set(0.16, 0, 1.02); seat.rotation.y = -0.16; scene.add(seat);
+const seat = new THREE.Group(); seat.position.set(0.16, 0, 0.85); seat.rotation.y = -0.16; scene.add(seat);
 const leather = M(0x0f1322, 0.42, 0.1), trim = M(0x2f5bea, 0.45, 0.1), metal = M(0x161a28, 0.35, 0.75);
 const hoodie = M(0x1a2238, 0.85), skin = M(0xb98466, 0.65), hair = M(0x120e0c, 0.9);
 for (let i = 0; i < 5; i++) {
@@ -382,21 +389,40 @@ add(RB(0.5, 0.08, 0.5, 0.035), leather, 0, 0.47, 0, seat);
   add(new THREE.CircleGeometry(0.045, 32), trim, 0, 0.6, 0.118, backG);
   add(new THREE.RingGeometry(0.05, 0.056, 32), M(0x9cc0ff, 0.4), 0, 0.6, 0.119, backG);
 }
-const person = new THREE.Group(); person.position.set(0, 0.03, -0.1); person.rotation.x = -0.1; seat.add(person);
-add(RB(0.42, 0.5, 0.25, 0.11), hoodie, 0, 0.88, 0.06, person);
-const shoulders = add(new THREE.CapsuleGeometry(0.105, 0.3, 8, 16), hoodie, 0, 1.17, 0.06, person);
-shoulders.rotation.z = Math.PI / 2;
-const hood = add(new THREE.TorusGeometry(0.11, 0.05, 10, 24), M(0x151b2e, 0.9), 0, 1.25, 0.13, person);
-hood.rotation.x = -1.15;
-// arms reaching to keyboard and mouse
-[[-0.24, -0.25, 0.75], [0.24, 0.12, 0.78]].forEach(([sx, hx, hy]) => {
-  const a = new THREE.Vector3(sx, 1.12, 0.03), b = new THREE.Vector3(hx - 0.3, hy + 0.02, -0.72);
-  const dir = b.clone().sub(a), len = dir.length();
-  const arm = add(new THREE.CapsuleGeometry(0.055, len - 0.11, 6, 12), hoodie, (a.x + b.x) / 2, (a.y + b.y) / 2, (a.z + b.z) / 2, person);
-  arm.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), dir.normalize());
+const person = new THREE.Group(); seat.add(person);
+const jeans = M(0x1c2436, 0.85), shoe = M(0xe9ecf3, 0.6);
+const limb = (a, b, r, mat) => { const d = b.clone().sub(a), m = add(new THREE.CapsuleGeometry(r, Math.max(0.01, d.length()), 6, 12), mat, 0, 0, 0, person); m.position.copy(a).addScaledVector(d, 0.5); m.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), d.normalize()); return m; };
+const V = (x, y, z) => new THREE.Vector3(x, y, z);
+// hips sit on the cushion, legs go under the desk, feet on the floor
+add(RB(0.36, 0.14, 0.3, 0.06), jeans, 0, 0.585, 0.02, person);
+[-1, 1].forEach(s => {
+  const hip = V(s * 0.095, 0.585, -0.02), knee = V(s * 0.12, 0.6, -0.42), ankle = V(s * 0.12, 0.1, -0.4);
+  limb(hip, knee, 0.068, jeans); limb(knee, ankle, 0.052, jeans);
+  add(RB(0.095, 0.065, 0.22, 0.03), shoe, s * 0.12, 0.035, -0.45, person);
 });
-add(new THREE.CylinderGeometry(0.045, 0.05, 0.09, 12), skin, 0, 1.29, 0.04, person);
-const head = new THREE.Group(); head.position.set(0, 1.42, 0.03); person.add(head);
+// torso leaning towards the screens
+const torso = add(RB(0.4, 0.46, 0.24, 0.11), hoodie, 0, 0.86, -0.03, person); torso.rotation.x = -0.16;
+const shoulders = add(new THREE.CapsuleGeometry(0.1, 0.28, 8, 16), hoodie, 0, 1.08, -0.08, person); shoulders.rotation.z = Math.PI / 2;
+add(new THREE.TorusGeometry(0.105, 0.048, 10, 24), M(0x151b2e, 0.9), 0, 1.15, 0.0, person).rotation.x = -1.2;   // hood
+// arms: left hand on the keyboard, right hand on the mouse
+const HANDS = [{ s: -1, at: V(-0.29, 0.805, -0.62) }, { s: 1, at: V(0.15, 0.81, -0.66), mouse: true }];
+HANDS.forEach(({ s, at, mouse }) => {
+  const sh = V(s * 0.2, 1.08, -0.08), wrist = at.clone().add(V(0, 0.015, 0.07));
+  const mid = sh.clone().lerp(wrist, 0.5), elbow = mid.add(V(s * 0.09, -0.12, 0.06));
+  limb(sh, elbow, 0.05, hoodie); limb(elbow, wrist, 0.042, hoodie);
+  add(new THREE.CylinderGeometry(0.043, 0.04, 0.03, 12), M(0x10162a, 0.9), 0, 0, 0, person).position.copy(wrist);   // cuff
+  const hand = new THREE.Group(); hand.position.copy(at); hand.rotation.y = -s * 0.12; person.add(hand);
+  if (mouse) {   // palm cupped over the mouse
+    add(new THREE.SphereGeometry(0.045, 16, 12), skin, 0, 0.025, 0.005, hand).scale.set(1, 0.55, 1.35);
+    add(new THREE.CapsuleGeometry(0.011, 0.04, 4, 8), skin, -0.04, 0.012, -0.02, hand).rotation.x = Math.PI / 2;   // thumb
+  } else {        // flat on the keys, fingers reaching forward
+    add(RB(0.075, 0.022, 0.075, 0.01), skin, 0, 0.012, 0, hand);
+    [-0.027, -0.009, 0.009, 0.027].forEach((fx, i) => add(new THREE.CapsuleGeometry(0.0085, 0.04 - Math.abs(fx) * 0.3, 4, 8), skin, fx, 0.008, -0.058, hand).rotation.x = Math.PI / 2 + 0.25);
+    add(new THREE.CapsuleGeometry(0.01, 0.03, 4, 8), skin, 0.045, 0.006, -0.012, hand).rotation.set(Math.PI / 2, 0, 0.7);
+  }
+});
+add(new THREE.CylinderGeometry(0.045, 0.05, 0.09, 12), skin, 0, 1.2, -0.08, person);
+const head = new THREE.Group(); head.position.set(0, 1.33, -0.1); person.add(head);
 add(new THREE.SphereGeometry(0.105, 32, 24), skin, 0, 0, 0, head);
 add(new THREE.SphereGeometry(0.113, 32, 24, 0, Math.PI * 2, 0, Math.PI * 0.62), hair, 0, 0.01, 0.008, head).rotation.x = 0.35;
 [-1, 1].forEach(s => add(new THREE.SphereGeometry(0.022, 12, 10), skin, s * 0.104, -0.01, 0, head));
@@ -407,6 +433,74 @@ add(new THREE.TorusGeometry(0.125, 0.013, 8, 40, Math.PI), M(0x0f1220, 0.35, 0.5
   add(new THREE.TorusGeometry(0.044, 0.005, 8, 32), E(0x3b6bff, 2.2), s * 0.147, -0.02, 0, head).rotation.y = Math.PI / 2;
 });
 head.children.forEach(m => { if (m.isMesh) m.userData = {}; });
+
+// ---------- things around the room, so the corners aren't empty ----------
+{
+  const wood = M(0x2a2119, 0.7, 0.05), darkWood = M(0x1b1612, 0.7, 0.05), leaf = M(0x2f6a43, 0.7), leaf2 = M(0x3f8a55, 0.7), pot = M(0xd9d4ca, 0.6);
+  const plant = (x, z, h, sc = 1) => {
+    const g = new THREE.Group(); g.position.set(x, 0, z); g.scale.setScalar(sc); scene.add(g);
+    add(new THREE.CylinderGeometry(0.17, 0.13, 0.36, 24), pot, 0, 0.18, 0, g);
+    add(new THREE.CylinderGeometry(0.155, 0.155, 0.02, 24), M(0x2a1d14, 0.9), 0, 0.35, 0, g);
+    for (let i = 0; i < 14; i++) {
+      const a = i * 2.4, r = 0.04 + (i % 4) * 0.025, y = 0.4 + (i / 14) * h;
+      const stem = add(new THREE.CylinderGeometry(0.006, 0.008, y - 0.33, 5), M(0x24432c, 0.8), Math.cos(a) * r * 0.5, 0.33 + (y - 0.33) / 2, Math.sin(a) * r * 0.5, g);
+      const l = add(new THREE.SphereGeometry(0.11, 10, 8), i % 2 ? leaf : leaf2, Math.cos(a) * (r + 0.07), y, Math.sin(a) * (r + 0.07), g);
+      l.scale.set(1.2, 0.18, 0.55); l.rotation.set(0.3 * Math.sin(a), -a, 0.5);
+    }
+    return g;
+  };
+  plant(-3.0, -0.45, 0.95, 1.05);       // tall plant, left corner
+  plant(3.05, -0.4, 0.7, 0.9);          // right corner
+  // bean bag + throw cushion on the left, facing the desk
+  const bag = add(new THREE.SphereGeometry(0.42, 32, 20), M(0x2d3a5e, 0.95), -2.05, 0.24, 1.25); bag.scale.set(1, 0.58, 1.05);
+  add(new THREE.SphereGeometry(0.3, 24, 16), M(0x2d3a5e, 0.95), -2.18, 0.42, 1.47).scale.set(1, 0.75, 0.55);
+  add(RB(0.3, 0.09, 0.26, 0.04), M(0xf5b95b, 0.9), -1.98, 0.48, 1.2).rotation.set(0.3, 0.4, 0.1);
+  // a window on the left wall: the city at night
+  const winC = canvasTex(512, 640);
+  {
+    const x = winC.ctx, g = x.createLinearGradient(0, 0, 0, 640); g.addColorStop(0, '#0a1230'); g.addColorStop(0.7, '#1b2a5c'); g.addColorStop(1, '#3a2f55');
+    x.fillStyle = g; x.fillRect(0, 0, 512, 640);
+    for (let i = 0; i < 70; i++) { x.fillStyle = 'rgba(255,255,255,' + (0.3 + Math.random() * 0.6) + ')'; x.fillRect(Math.random() * 512, Math.random() * 260, 2, 2); }
+    x.fillStyle = '#e8eefc'; x.beginPath(); x.arc(400, 110, 26, 0, 7); x.fill();
+    let bx = 0; while (bx < 512) { const w = 40 + Math.random() * 60, h = 160 + Math.random() * 300; x.fillStyle = '#070b1c'; x.fillRect(bx, 640 - h, w, h);
+      for (let wy = 640 - h + 12; wy < 630; wy += 18) for (let wx = bx + 6; wx < bx + w - 8; wx += 12) if (Math.random() < 0.35) { x.fillStyle = Math.random() < 0.7 ? '#ffd58a' : '#9cc0ff'; x.fillRect(wx, wy, 6, 9); }
+      bx += w + 4; }
+    winC.t.needsUpdate = true;
+  }
+  const win = new THREE.Group(); win.position.set(-3.38, 1.55, 0.55); win.rotation.y = Math.PI / 2; scene.add(win);
+  add(new THREE.PlaneGeometry(1.0, 1.25), new THREE.MeshBasicMaterial({ map: winC.t, toneMapped: false, color: 0x9aa6c8 }), 0, 0, 0, win);
+  [[0, 0.645, 1.08, 0.04], [0, -0.645, 1.08, 0.04], [-0.52, 0, 0.04, 1.33], [0.52, 0, 0.04, 1.33], [0, 0, 1.0, 0.025], [0, 0, 0.025, 1.25]].forEach(([x, y, w, h]) => add(RB(w, h, 0.05, 0.005), M(0xd9dce4, 0.5), x, y, 0.02, win));
+  add(RB(1.15, 0.035, 0.12, 0.01), M(0xd9dce4, 0.5), 0, -0.68, 0.06, win);
+  // low cabinet under the tools wall, with a speaker, a 3D printer and a camera bag
+  add(RB(1.25, 0.56, 0.4, 0.02), darkWood, 2.15, 0.28, -0.62);
+  [1.85, 2.45].forEach(x => { add(RB(0.58, 0.24, 0.01, 0.004), wood, x, 0.4, -0.415); add(RB(0.58, 0.24, 0.01, 0.004), wood, x, 0.14, -0.415); add(RB(0.12, 0.012, 0.012, 0.004), M(0x9aa6c2, 0.3, 0.8), x, 0.42, -0.405); add(RB(0.12, 0.012, 0.012, 0.004), M(0x9aa6c2, 0.3, 0.8), x, 0.16, -0.405); });
+  const printer = new THREE.Group(); printer.position.set(1.78, 0.56, -0.62); scene.add(printer);
+  add(RB(0.28, 0.03, 0.26, 0.006), M(0x1a1d25, 0.5, 0.4), 0, 0.015, 0, printer);
+  [[-0.12, -0.11], [0.12, -0.11]].forEach(([x, z]) => add(new THREE.BoxGeometry(0.02, 0.34, 0.02), M(0x9aa6c2, 0.35, 0.8), x, 0.2, z, printer));
+  add(new THREE.BoxGeometry(0.27, 0.02, 0.02), M(0x9aa6c2, 0.35, 0.8), 0, 0.36, -0.11, printer);
+  add(RB(0.05, 0.05, 0.06, 0.008), M(0xf5b95b, 0.5), 0.03, 0.33, -0.09, printer);
+  add(RB(0.2, 0.004, 0.2, 0.002), M(0x3a2f55, 0.4), 0, 0.035, 0.01, printer);
+  add(new THREE.CylinderGeometry(0.03, 0.035, 0.06, 6), E(0x5b8cff, 0.5), 0.02, 0.068, 0.02, printer);
+  add(new THREE.TorusGeometry(0.05, 0.02, 8, 20), M(0x2f6a43, 0.6), -0.15, 0.3, -0.13, printer).rotation.y = Math.PI / 2;   // filament spool
+  const spk = add(RB(0.16, 0.26, 0.17, 0.02), M(0x14161c, 0.6, 0.2), 2.5, 0.69, -0.62);
+  add(new THREE.CircleGeometry(0.055, 24), M(0x2a2f3a, 0.4, 0.4), 2.5, 0.64, -0.533); add(new THREE.CircleGeometry(0.025, 24), M(0x2a2f3a, 0.4, 0.4), 2.5, 0.76, -0.533);
+  add(RB(0.26, 0.16, 0.15, 0.04), M(0x2b2f36, 0.85), 2.22, 0.64, -0.6).rotation.y = 0.2;   // camera bag
+  // neon sign on the back wall
+  const neonC = canvasTex(512, 160);
+  { const x = neonC.ctx; x.font = 'italic 800 92px Unbounded, Archivo, sans-serif'; x.textAlign = 'center'; x.shadowColor = '#ff6fb3'; x.shadowBlur = 24; x.strokeStyle = '#ffd1ea'; x.lineWidth = 5; x.strokeText('create.', 256, 112); x.shadowBlur = 40; x.strokeText('create.', 256, 112); neonC.t.needsUpdate = true; }
+  add(new THREE.PlaneGeometry(0.62, 0.19), new THREE.MeshBasicMaterial({ map: neonC.t, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false }), -1.95, 0.98, -0.84);
+  // LED strip along the floor of the back wall
+  add(new THREE.BoxGeometry(6.6, 0.012, 0.012), E(0x3b6bff, 1.2), 0.1, 0.03, -0.84);
+  // a guitar on a stand by the bean bag
+  const gtr = new THREE.Group(); gtr.position.set(-2.75, 0, 0.75); gtr.rotation.set(0, 0.9, 0); scene.add(gtr);
+  const body = M(0x7a3b1d, 0.35, 0.1);
+  add(new THREE.CylinderGeometry(0.17, 0.17, 0.09, 28), body, 0, 0.32, 0, gtr).rotation.x = Math.PI / 2;
+  add(new THREE.CylinderGeometry(0.13, 0.13, 0.09, 28), body, 0, 0.55, 0, gtr).rotation.x = Math.PI / 2;
+  add(new THREE.CircleGeometry(0.045, 20), M(0x0b0b0b, 0.8), 0, 0.47, 0.046, gtr);
+  add(RB(0.05, 0.5, 0.025, 0.008), M(0x2a1d14, 0.5), 0, 0.88, 0.03, gtr);
+  add(RB(0.08, 0.12, 0.03, 0.01), M(0x2a1d14, 0.5), 0, 1.17, 0.03, gtr);
+  [-1, 1].forEach(s => add(new THREE.CylinderGeometry(0.006, 0.006, 0.35, 6), standMat, s * 0.1, 0.17, 0.08, gtr).rotation.z = s * 0.5);
+}
 
 // ---------- lights ----------
 L(new THREE.HemisphereLight(0xa4abcf, 0x2a2018, 1.6));
@@ -674,12 +768,20 @@ const CV_HTML = `<header class="cv-h"><h2>Eyad Zein</h2><p class="cv-role">Softw
 <div class="cv-job"><h4>UGC creator (freelance) · OG-Bees</h4><span>Nov 2025 – present</span><ul><li>Produce high-performing UGC videos focused on engagement and conversion.</li><li>Create short-form content optimized for Reels, TikTok and Shorts.</li><li>Manage full production: concept, shooting, editing and post-production.</li><li>Work with brands to deliver content aligned with their marketing goals.</li></ul></div>
 <div class="cv-job"><h4>Freelancer · Self-employed</h4><span>2020 – present</span><ul><li>Video editor, graphic designer and videographer for clients across different industries.</li><li>Created tech content for social media, building a personal brand and growing audience engagement.</li><li>Produced videos for products, places and UGC from concept to post-production.</li><li>Delivered high-quality visuals tailored to digital marketing and branding strategies.</li></ul></div></section>
 <section><h3>Courses</h3>
-<div class="cv-job"><h4>Concepts of Computer Programming (Prolog, Haskell, C) · GUC</h4><span>Mar – Jun 2025</span></div>
+<div class="cv-job"><h4>Digital System Design (VHDL) · GUC</h4><span>Sep 2026 – Jan 2027</span></div>
+<div class="cv-job"><h4>Media Engineering (MATLAB, Blender) · GUC</h4><span>Sep 2026 – Jan 2027</span></div>
+<div class="cv-job"><h4>Computer Graphics (OpenGL, C++) · GUC</h4><span>Sep 2026 – Jan 2027</span></div>
+<div class="cv-job"><h4>Databases 1 (SQL) · GUC</h4><span>Sep 2026 – Jan 2027</span></div>
+<div class="cv-job"><h4>Communication Networks (network protocols, HTML, CSS, JavaScript) · GUC</h4><span>Sep 2026 – Jan 2027</span></div>
+<div class="cv-job"><h4>Systems Automation · Self-learned</h4><span>Sep – Dec 2026</span></div>
+<div class="cv-job"><h4>Data Structures and Algorithms · GUC</h4><span>Sep 2025 – Jan 2026</span></div>
 <div class="cv-job"><h4>Algorithmic Toolbox · Coursera</h4><span>Aug – Sep 2025</span></div>
+<div class="cv-job"><h4>Concepts of Computer Programming (Prolog, Haskell, C) · GUC</h4><span>Mar – Jun 2025</span></div>
+<div class="cv-job"><h4>Object-Oriented Programming · GUC</h4><span>Mar – Jun 2025</span></div>
 <div class="cv-job"><h4>Motion Graphics · Self-learned</h4><span>Mar 2022 – May 2023</span></div>
 <div class="cv-job"><h4>C# Programming · Self-learned</h4><span>Jul – Sep 2021</span></div>
 <div class="cv-job"><h4>Video Editing · Self-learned</h4><span>Jun – Aug 2019</span></div></section>
-<section><h3>Skills</h3><p class="cv-tags"><span>Adobe Premiere Pro</span><span>After Effects</span><span>CapCut</span><span>DaVinci Resolve</span><span>UGC</span><span>Videography</span><span>Video editing</span><span>Visual Studio</span><span>Python</span><span>Java</span><span>C</span><span>C#</span><span>Prolog</span><span>Haskell</span></p></section>
+<section><h3>Skills</h3><p class="cv-sub">Video &amp; content</p><p class="cv-tags"><span>Adobe Premiere Pro</span><span>After Effects</span><span>CapCut</span><span>DaVinci Resolve</span><span>Blender</span><span>UGC</span><span>Videography</span><span>Video editing</span></p><p class="cv-sub">Code</p><p class="cv-tags"><span>Visual Studio</span><span>Python</span><span>Java</span><span>C</span><span>C#</span><span>C++</span><span>Prolog</span><span>Haskell</span><span>VHDL</span><span>MATLAB</span><span>OpenGL</span><span>SQL</span><span>HTML</span><span>CSS</span><span>JavaScript</span></p></section>
 <section><h3>Languages</h3><p>Arabic (native) · English (advanced) · German (beginner)</p></section>
 <section><h3>Extra-curricular</h3>
 <div class="cv-job"><h4>Graphics &amp; marketing member · Insider Club, GUC</h4><span>Oct 2025 – present</span><p>Designed visual content and supported marketing campaigns, event promotions and brand-aligned content.</p></div>
@@ -738,7 +840,7 @@ function enter(mode) {
 // the toolkit close-up: just the board, big
 const kitBar = document.createElement('div');
 kitBar.className = 'kit-bar';
-kitBar.innerHTML = '<button type="button" class="sv-back">← Back to the room</button><span class="sv-hint">Every keychain is a tool I use · the stickers are what I do with them</span>';
+kitBar.innerHTML = '<button type="button" class="sv-back">← Back to the room</button><span class="sv-hint">Grab any keychain to pull it off the board and turn it around</span>';
 section.appendChild(kitBar);
 function enterKit() {
   if (fly || view || root.dataset.mode !== 'home') return;
@@ -803,6 +905,38 @@ canvas.addEventListener('click', e => {
   const u = hit.object.userData;
   if (u.kind === 'screen') enter(u.mode); else if (u.kind === 'hot') openPop(u.id); else if (u.kind === 'kit') enterKit(); else if (u.kind === 'cv') enterCv();
 });
+// toolkit view: grab a keychain, pull it off the board and turn it around
+let heldKey = null, lastKX = 0;
+const kPlane = new THREE.Plane(new THREE.Vector3(0, 0, 1), 0), kHit = new THREE.Vector3();
+function keyTarget(e) {
+  const r = canvas.getBoundingClientRect();
+  ndc.set((e.clientX - r.left) / r.width * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
+  ray.setFromCamera(ndc, camera);
+  kPlane.constant = -(peg.position.z + 0.3);
+  if (!ray.ray.intersectPlane(kPlane, kHit)) return null;
+  return new THREE.Vector3(kHit.x - peg.position.x, kHit.y - peg.position.y + (0.03 + KH / 2) * 2.8, 0.3);
+}
+canvas.addEventListener('pointerdown', e => {
+  if (!view || view.type !== 'kit' || fly) return;
+  const r = canvas.getBoundingClientRect();
+  ndc.set((e.clientX - r.left) / r.width * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
+  ray.setFromCamera(ndc, camera);
+  const hit = ray.intersectObjects(keyPick, false)[0]; if (!hit) return;
+  heldKey = hit.object.userData.tag; heldKey.held = 1; heldKey.spin = 0; heldKey.spinT = 0; heldKey.tilt = 0; lastKX = e.clientX;
+  heldKey.target = keyTarget(e) || heldKey.rest.clone();
+  section.classList.add('holding'); canvas.setPointerCapture(e.pointerId);
+});
+canvas.addEventListener('pointermove', e => {
+  if (heldKey) { const t = keyTarget(e); if (t) heldKey.target = t; heldKey.spinT += (e.clientX - lastKX) * 0.02; heldKey.tilt = THREE.MathUtils.clamp((e.clientX - lastKX) * 0.05, -0.6, 0.6); lastKX = e.clientX; return; }
+  if (view && view.type === 'kit' && !fly) {
+    const r = canvas.getBoundingClientRect();
+    ndc.set((e.clientX - r.left) / r.width * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
+    ray.setFromCamera(ndc, camera);
+    section.classList.toggle('grabbable', !!ray.intersectObjects(keyPick, false)[0]);
+  }
+});
+const dropKey = () => { if (!heldKey) return; heldKey.held = 0; heldKey.amp = 0.4; heldKey = null; section.classList.remove('holding'); };
+addEventListener('pointerup', dropKey); addEventListener('pointercancel', dropKey);
 // drag to look around the room, scroll or pinch to zoom in and out
 const ptrs = new Map(); let dragged = 0, pinch0 = 0, zoom0 = 1;
 canvas.style.touchAction = 'none';
@@ -888,7 +1022,16 @@ function tick(now) {
     const s = THREE.MathUtils.lerp(m.group.scale.x, m.hot ? 1.035 : 1, 0.15); m.group.scale.setScalar(s);
   });
   if (frame % 2 === 0) monitors.forEach(m => { if (still && view.type === 'screen' && view.m === m) return; m.draw(m.tex.ctx, t); m.tex.t.needsUpdate = true; });
-  pegTags.forEach(p => { p.amp = Math.max(0.03, p.amp * 0.985); p.pivot.rotation.z = Math.sin(t * 2.1 + p.ph) * p.amp; });
+  pegTags.forEach(p => {
+    if (p.held) {
+      p.pivot.position.lerp(p.target, 0.25); p.pivot.scale.setScalar(THREE.MathUtils.lerp(p.pivot.scale.x, 2.8, 0.15));
+      p.spin += (p.spinT - p.spin) * 0.12; p.pivot.rotation.set(0.1 * Math.sin(t * 1.7), p.spin + 0.25 * Math.sin(t * 1.2), p.tilt * 0.6);
+      p.tilt *= 0.9; return;
+    }
+    p.amp = Math.max(0.03, p.amp * 0.985);
+    p.pivot.position.lerp(p.rest, 0.18); p.pivot.scale.setScalar(THREE.MathUtils.lerp(p.pivot.scale.x, 1, 0.18));
+    p.pivot.rotation.x *= 0.85; p.pivot.rotation.y *= 0.85; p.pivot.rotation.z = Math.sin(t * 2.1 + p.ph) * p.amp;
+  });
   // Eyad looks at the screen you hover
   const look = hover && hover.kind === 'screen' ? { dev: 0.45, video: 0, content: -0.45 }[hover.mode] : Math.sin(t * 0.3) * 0.08;
   head.rotation.y = THREE.MathUtils.lerp(head.rotation.y, look, 0.06);

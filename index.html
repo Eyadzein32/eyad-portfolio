@@ -740,6 +740,58 @@ html.embed body::before{display:none}
 .cv-job ul{grid-column:1/-1;margin:4px 0 0;padding-left:18px;color:#3a4254;display:grid;gap:3px}
 .cv-job h4{font-size:1em}
 .cv-view .sv-bar a[hidden]{display:none}
+/* ============ CODE: real project case studies ============ */
+.cases{display:grid;gap:clamp(64px,9vw,120px)}
+.case{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);grid-template-areas:"h media" "body media";gap:24px clamp(24px,4vw,56px);align-items:start}
+.case-h{grid-area:h;display:grid;gap:12px}
+.case-media{grid-area:media;position:sticky;top:90px;display:grid;gap:10px;min-width:0}
+.case-body{grid-area:body;display:grid;gap:20px;min-width:0}
+#p-site{grid-template-areas:"h" "body";grid-template-columns:1fr}
+.case-h .path{font:500 12px/1 var(--mono);color:var(--accent2)}
+.case-h h3{font-size:clamp(26px,3.2vw,36px)}
+.case-h h3 small{font-size:.5em;color:var(--muted);font-weight:500}
+.case-one{margin:0;font-size:16px;color:var(--fg)}
+.case-meta{display:flex;flex-wrap:wrap;gap:8px 16px;font:500 12px/1.4 var(--mono);color:var(--muted)}
+.case-meta a{color:var(--accent2);text-decoration:none}
+.live-dot{color:#43d17a!important;display:inline-flex;align-items:center;gap:6px}
+.live-dot::before{content:"";width:8px;height:8px;border-radius:50%;background:#43d17a;box-shadow:0 0 10px #43d17a;animation:blink 1.6s steps(1) infinite}
+.case-body h4{margin:0 0 8px;font:700 12px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--accent2)}
+.case-body ul{margin:0;padding:0;list-style:none;display:grid;gap:8px;font-size:14.5px;color:var(--fg)}
+.case-body li{padding-left:20px;position:relative;line-height:1.5}
+.case-body li::before{content:"›";position:absolute;left:4px;color:var(--accent);font-family:var(--mono)}
+.case-body p{margin:0;color:var(--muted);font-size:15px}
+.case-note{margin:0;font:500 12px/1.5 var(--mono);color:var(--muted)}
+.bf-out{margin-left:8px;font:600 11px/1 var(--mono);color:var(--accent2);text-decoration:none;white-space:nowrap}
+.bf-live{position:relative;aspect-ratio:4/3;background:#0b0b0d}
+.bf-live iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#fff}
+.bf-load{position:absolute;inset:0;display:grid;place-content:center;gap:10px;padding:24px;text-align:center;border:0;cursor:pointer;color:#fff;background:radial-gradient(60% 60% at 50% 40%,rgba(245,185,91,.35),transparent 70%),linear-gradient(160deg,#17130c,#05070d);font:400 14px/1.5 var(--body)}
+.bf-load b{font:700 20px/1.2 var(--body);display:inline-flex;align-items:center;gap:10px;justify-content:center}
+.bf-load b::before{content:"▶";display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#F5B95B;color:#111;font-size:15px}
+.bf-load span{color:#d8cfbf;max-width:42ch}
+.bf-load:hover b::before{transform:scale(1.08)}
+.shots{display:grid;gap:0}
+.shots-tabs{display:flex;gap:2px;padding:6px 8px 0;background:#0B1122;border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none}
+.shots-tabs button{appearance:none;border:0;background:none;color:var(--muted);font:600 12px/1 var(--body);padding:9px 12px;border-radius:7px 7px 0 0;cursor:pointer;white-space:nowrap}
+.shots-tabs button.on{background:#0A0F1C;color:var(--fg)}
+.shots-view{position:relative;background:#0A0F1C;min-height:200px}
+.shots-view>img{display:block;width:100%;height:auto;animation:pjIn .35s ease}
+.shots-dev{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#0A0F1C}
+.shots-dev .shots-view>img{padding:14px}
+.phones{display:flex;gap:14px;overflow-x:auto;padding:16px;scroll-snap-type:x mandatory;scrollbar-width:thin}
+.phones figure{margin:0;flex:0 0 170px;scroll-snap-align:start;display:grid;gap:8px}
+.phones img{width:100%;border-radius:18px;border:5px solid #1b2236;background:#fff;aspect-ratio:390/844;object-fit:cover;object-position:top}
+.phones figcaption{font:500 11.5px/1.35 var(--body);color:var(--muted);text-align:center}
+.gm-card{aspect-ratio:16/9;border-radius:12px;border:1px solid var(--line);overflow:hidden;background:radial-gradient(70% 60% at 50% 45%,rgba(255,170,80,.22),transparent 70%),linear-gradient(180deg,#120c07,#05070d);display:grid;place-items:center;position:relative}
+.gm-card::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(255,255,255,.03) 0 2px,transparent 2px 4px);pointer-events:none}
+.gm-card-2{background:radial-gradient(70% 60% at 50% 45%,rgba(201,166,107,.3),transparent 70%),linear-gradient(180deg,#1a140c,#05070d)}
+.gm-card-in{display:grid;gap:8px;text-align:center;padding:20px}
+.gm-card-in b{font:700 20px/1.2 var(--body);color:#fff}
+.gm-card-in span{font:500 12px/1.5 var(--mono);color:#cbbfa8}
+@media (max-width:900px){.case{grid-template-columns:1fr;grid-template-areas:"h" "media" "body"}.case-media{position:static}}
+
+.cv-sub{margin:8px 0 6px!important;font:700 10px/1 var(--mono)!important;letter-spacing:.14em;text-transform:uppercase;color:#5b6478!important}
+.room.grabbable .room-gl{cursor:grab}.room.holding .room-gl{cursor:grabbing}
+
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
   html{scroll-behavior:auto}
@@ -966,129 +1018,171 @@ html.embed body::before{display:none}
   </section>
 
   <section class="wrap block" id="d-work" style="padding-top:0">
-    <div class="sec-head"><h2>Projects</h2><p>Everything from my GitHub, running right here. Click around: each preview works.</p></div>
-    <div class="pjs">
+    <div class="sec-head"><h2>Projects</h2><p>The real things, not mock-ups: a live site you can click through, and screens captured from the apps running.</p></div>
+    <div class="cases">
 
-      <article class="pj" data-demo="bagha">
-        <div class="pj-info">
+      <article class="case" id="p-bagha">
+        <header class="case-h">
           <span class="path">~/projects/bagha-os</span>
           <h3>Bagha OS</h3>
-          <p>The full operating system for a car-care garage: a customer site where people book in four steps and track their car, plus an admin side that runs the whole shop.</p>
-          <ul class="pj-pts"><li>Booking flow, live order tracking and an AI assistant that talks in Egyptian Arabic</li><li>Admin: orders board, POS, CRM, WhatsApp campaigns, inventory, accounting, payroll and QR attendance</li><li>A halogen vs LED simulator so customers can see the upgrade before buying</li></ul>
-          <div class="tags"><span>TypeScript</span><span>Cloudflare</span><span>AI assistant</span><span>Arabic RTL</span></div>
-          <div class="lk"><span class="priv">Private repo · code on request</span></div>
-        </div>
-        <div class="pj-demo">
-          <div class="bf"><div class="bf-h"><i></i><i></i><i></i><span class="bf-url">bagha.store</span></div>
-            <div class="bf-tabs" role="tablist"><button class="on" data-t="0">Book</button><button data-t="1">Orders board</button><button data-t="2">Try the light</button></div>
-            <div class="bf-b" dir="rtl" lang="ar">
-              <div class="bg-pane on">
-                <ol class="bg-steps"><li class="on">الخدمة</li><li>السيارة</li><li>الفرع والموعد</li><li>البيانات</li></ol>
-                <div class="bg-step on"><p class="bg-q">اختار الخدمة</p><div class="bg-grid"><button>إضاءة LED</button><button>تظليل</button><button>تلميع</button><button>فحص كمبيوتر</button></div></div>
-                <div class="bg-step"><p class="bg-q">نوع العربية</p><div class="bg-grid"><button>هيونداي</button><button>تويوتا</button><button>كيا</button><button>نيسان</button></div></div>
-                <div class="bg-step"><p class="bg-q">الفرع والميعاد</p><div class="bg-grid"><button>الفرع الرئيسي · ١١ص</button><button>الفرع الرئيسي · ٢م</button><button>الفرع التاني · ١٢م</button><button>الفرع التاني · ٥م</button></div></div>
-                <div class="bg-step"><p class="bg-q">تم الحجز ✓</p><div class="bg-done"><b>#BS-2417</b><span>تقدر تتابع عربيتك من صفحة التتبع</span><button class="bg-again">حجز جديد</button></div></div>
-              </div>
-              <div class="bg-pane">
-                <div class="kb" data-kb="bagha"></div>
-                <p class="bf-note">اضغط على أي أوردر عشان ينقل للمرحلة اللي بعدها</p>
-              </div>
-              <div class="bg-pane">
-                <div class="lt"><canvas width="560" height="250" aria-label="Headlight simulation"></canvas>
-                  <div class="lt-sw"><button class="on" data-l="h">هالوجين</button><button data-l="l">LED</button></div></div>
-              </div>
+          <p class="case-one">The complete operating system for Bagha Store (BS Garage), a car lighting and car-care garage in Cairo: a customer website and a full admin system running on one live database.</p>
+          <div class="case-meta"><span class="live-dot">Live</span><span>Built through AuraCode, my studio</span><span>Private repo · code on request</span></div>
+        </header>
+        <div class="case-media">
+          <div class="bf"><div class="bf-h"><i></i><i></i><i></i><span class="bf-url">baghastore.net</span><a class="bf-out" href="https://baghastore.net" target="_blank" rel="noopener">Open ↗</a></div>
+            <div class="bf-live" data-live="https://baghastore.net/">
+              <button type="button" class="bf-load"><b>Open the live site here</b><span>This is the real customer site. Browse services, try the light simulator, start a booking.</span></button>
             </div>
           </div>
+          <p class="case-note">Real site, live. Bookings made here reach the shop, so please only explore.</p>
+        </div>
+        <div class="case-body">
+          <section><h4>What it does for customers</h4><ul>
+            <li>A services and prices catalogue (headlight upgrades, LED kits, polishing, washing) that the shop edits from the admin and that updates instantly.</li>
+            <li>Booking in four steps: services, car, branch and time (based on the real capacity of each hour), then details.</li>
+            <li>Live tracking of the car's status with the phone number and order number.</li>
+            <li>An AI assistant that answers in Egyptian Arabic using the shop's real prices and branches.</li>
+            <li>"Try the light": a simulation comparing halogen with the LED kit on a photo of the customer's own street.</li>
+            <li>Tracks where every customer came from (Instagram, Facebook, TikTok, Google, WhatsApp, a campaign).</li>
+          </ul></section>
+          <section><h4>What it does for the shop</h4><ul>
+            <li>A dashboard with sales, gross profit and margin, average ticket, new and returning customers, and today's appointments.</li>
+            <li>An orders board by stage (received, inspection, in progress, review, ready, delivered) with a WhatsApp update to the customer at every step.</li>
+            <li>A point of sale for the counter, a CRM with a file per customer, and WhatsApp campaigns written with AI.</li>
+            <li>Inventory per branch with stocktakes from a phone, suppliers with smart reorder suggestions, accounting with a monthly P&amp;L, and payroll built from attendance.</li>
+            <li>Team roles (owner, branch manager, accountant, reception, technician, marketing) and attendance by QR code plus phone location.</li>
+            <li>Every money or stock movement is linked to its source and kept in an audit log, so nothing goes missing.</li>
+          </ul></section>
+          <section><h4>Why it matters</h4><p>The shop used to run on spreadsheets and WhatsApp chats. Now bookings, stock, money and staff live in one place, and the owner can ask the assistant things like "Which service earns us the most?"</p></section>
+          <section><h4>How it's built</h4><div class="tags"><span>TypeScript</span><span>Cloudflare Workers (Hono)</span><span>D1 / SQLite</span><span>R2</span><span>React 19</span><span>Vite</span><span>Tailwind v4</span><span>AI assistants</span><span>WhatsApp Cloud API</span><span>Arabic RTL</span></div></section>
         </div>
       </article>
 
-      <article class="pj" data-demo="chat">
-        <div class="pj-info">
-          <span class="path">~/projects/realtime-chat-system</span>
-          <h3>LAN Chat</h3>
-          <p>A real-time chat system for a local network, built for my networks course. Clients find the server on their own and talk over WebSockets or raw TCP.</p>
-          <ul class="pj-pts"><li>WebSocket and raw TCP transports, UDP auto-discovery</li><li>Two wire formats: JSON and a custom protocol (CTP)</li><li>SQLite history, a live metrics dashboard, a CLI client, benchmarks and 15 tests</li></ul>
-          <div class="tags"><span>Node.js</span><span>WebSockets</span><span>TCP / UDP</span><span>SQLite</span></div>
-          <div class="lk"><span class="priv">Private repo · code on request</span></div>
-        </div>
-        <div class="pj-demo">
-          <div class="bf"><div class="bf-h"><i></i><i></i><i></i><span class="bf-url">192.168.1.24:8080</span></div>
-            <div class="ch">
-              <div class="ch-c" data-u="Eyad"><header><b>Eyad</b><small>ws</small></header><div class="ch-log"></div><form><input placeholder="Message…" aria-label="Message as Eyad"><button>Send</button></form></div>
-              <div class="ch-c" data-u="Omar"><header><b>Omar</b><small>tcp</small></header><div class="ch-log"></div><form><input placeholder="Message…" aria-label="Message as Omar"><button>Send</button></form></div>
-              <div class="ch-wire"><header><span>wire</span><span class="ch-fmt"><button class="on" data-f="json">JSON</button><button data-f="ctp">CTP</button></span></header><pre></pre><footer><span>msgs <b data-m="n">0</b></span><span>bytes <b data-m="b">0</b></span><span>p50 <b data-m="l">—</b></span></footer></div>
-            </div>
-          </div>
-        </div>
-      </article>
-
-      <article class="pj" data-demo="game">
-        <div class="pj-info">
-          <span class="path">~/projects/akher-talabeya</span>
-          <h3>Akher Talabeya</h3>
-          <p>A 3D horror game in OpenGL, set in an Egyptian ahwa that doubles as a retro gaming café. Everything looks normal until you pick up the key.</p>
-          <ul class="pj-pts"><li>Interactive fan, fanoos, claw machine and arcade cabinets</li><li>Horror mode: flickering lights, camera shake, moving tawla pieces, glitches</li><li>My part: main.cpp, scenes 1 and 2, player movement, every camera and the sound</li></ul>
-          <div class="tags"><span>C++</span><span>OpenGL</span><span>Team project</span></div>
-          <div class="lk"><span class="priv">Private repo · code on request</span></div>
-        </div>
-        <div class="pj-demo">
-          <div class="bf gm"><div class="bf-h"><i></i><i></i><i></i><span class="bf-url">akher_talabeya.exe</span></div>
-            <div class="gm-v"><canvas width="640" height="360" aria-label="Game preview"></canvas>
-              <div class="gm-ui"><div class="gm-cams"><button class="on" data-c="third">3rd person</button><button data-c="first">1st person</button><button data-c="top">Top</button></div><button class="gm-key">Pick up the key</button></div>
-              <p class="gm-tip">Move with ← → or drag</p></div>
-          </div>
-        </div>
-      </article>
-
-      <article class="pj" data-demo="paragon">
-        <div class="pj-info">
+      <article class="case" id="p-paragon">
+        <header class="case-h">
           <span class="path">~/projects/paragon-studio</span>
           <h3>Paragon Studio</h3>
-          <p>The marketing operations app for a real estate developer. The whole team plans, makes, approves and auto-posts content from one place.</p>
-          <ul class="pj-pts"><li>Google sign-in and a Drive footage library sorted by building</li><li>A content board from idea to published, with a calendar</li><li>Auto-posting through Buffer and Meta lead capture</li></ul>
-          <div class="tags"><span>JavaScript</span><span>Vercel</span><span>Neon Postgres</span><span>Google Drive API</span><span>Buffer API</span></div>
-          <div class="lk"><span class="priv">Private repo · code on request</span></div>
-        </div>
-        <div class="pj-demo">
-          <div class="bf"><div class="bf-h"><i></i><i></i><i></i><span class="bf-url">paragon-studio.vercel.app</span></div>
-            <div class="bf-tabs" role="tablist"><button class="on" data-t="0">Board</button><button data-t="1">Footage library</button></div>
-            <div class="bf-b">
-              <div class="bg-pane on"><div class="kb" data-kb="paragon"></div><p class="bf-note">Click a card to move it to the next stage</p></div>
-              <div class="bg-pane"><div class="pl-f"><button class="on" data-b="all">All</button><button data-b="P1">P1 Opera House</button><button data-b="P2">P2 Financial District</button><button data-b="P3">P3 Presidential Palace</button><button data-b="SB">Sumou Boulevard</button></div><div class="pl-g"></div></div>
+          <p class="case-one">The marketing operations platform for PARAGON Developments: every photo and video from the company's shared drives on one screen, sorted by building, plus the content workflow from idea to published post.</p>
+          <div class="case-meta"><span>Internal tool for the marketing team</span><span>Private repo · code on request</span></div>
+        </header>
+        <div class="case-media">
+          <div class="bf"><div class="bf-h"><i></i><i></i><i></i><span class="bf-url">paragon-studio · running in test mode</span></div>
+            <div class="shots" data-shots>
+              <div class="shots-tabs" role="tablist"><button class="on">Sign in</button><button>Footage</button><button>One building</button><button>Tag a shoot</button><button>Team</button></div>
+              <div class="shots-view">
+                <img src="projects/paragon/signin.webp" alt="Paragon Studio sign-in page" loading="lazy">
+                <img src="projects/paragon/footage.webp" alt="Footage library sorted by building" loading="lazy" hidden>
+                <img src="projects/paragon/building.webp" alt="Footage filtered to one building" loading="lazy" hidden>
+                <img src="projects/paragon/tag.webp" alt="Re-tagging a shoot to a building" loading="lazy" hidden>
+                <img src="projects/paragon/team.webp" alt="Team roles page" loading="lazy" hidden>
+              </div>
             </div>
           </div>
+          <p class="case-note">Real screens from the app, captured in its built-in test mode, so no company data is shown.</p>
+        </div>
+        <div class="case-body">
+          <section><h4>What it does</h4><ul>
+            <li>Google sign-in limited to the company domain. The first person becomes admin and sets everyone's role.</li>
+            <li>Lists every photo and video in the company's shared drives through the Drive API. Previews come from Google's servers, so nothing downloads to anyone's laptop.</li>
+            <li>Sorts footage by building (P1 Opera House, P2 Financial District, P3 Presidential Palace, Sumou Boulevard) from folder and file names, dates each shoot, and lets the team re-tag in one click.</li>
+            <li>A content board (idea, copy and brief, design, review, approved, scheduled, published) where each role edits only its own part, with a calendar.</li>
+            <li>When the marketing manager approves a post, it goes to Buffer automatically with its caption, design and time. Meta lead exports become one clean lead list.</li>
+          </ul></section>
+          <section><h4>Why it matters</h4><p>Before, finding one drone shot meant digging through drive folders, and approvals happened in chats. Now the whole team sees the same footage and the same pipeline.</p></section>
+          <section><h4>How it's built</h4><div class="tags"><span>JavaScript</span><span>Vercel serverless</span><span>Neon Postgres</span><span>Google OAuth</span><span>Google Drive API</span><span>Buffer API</span></div></section>
         </div>
       </article>
 
-      <article class="pj" data-demo="lanes">
-        <div class="pj-info">
+      <article class="case" id="p-chat">
+        <header class="case-h">
+          <span class="path">~/projects/realtime-chat-system</span>
+          <h3>LAN Chat</h3>
+          <p class="case-one">A real-time chat system for a local network. One laptop runs the server, and everyone's phone joins as a client from the browser. Built for Computer Networks (CSEN 503) with my team.</p>
+          <div class="case-meta"><span>Team of four</span><span>Private repo · code on request</span></div>
+        </header>
+        <div class="case-media">
+          <div class="shots shots-dev" data-shots>
+            <div class="shots-tabs" role="tablist"><button class="on">Phones</button><button>Laptop</button><button>Live dashboard</button><button>Terminal client</button></div>
+            <div class="shots-view">
+              <div class="phones">
+                <figure><img src="projects/chat/phone-login.webp" alt="Log in and pick JSON or CTP" loading="lazy"><figcaption>Log in and pick the protocol</figcaption></figure>
+                <figure><img src="projects/chat/phone-chats.webp" alt="Chats, presence and search" loading="lazy"><figcaption>Chats, who's online, search</figcaption></figure>
+                <figure><img src="projects/chat/phone-conversation.webp" alt="A conversation" loading="lazy"><figcaption>Conversation with read ticks</figcaption></figure>
+                <figure><img src="projects/chat/phone-group.webp" alt="Group chat" loading="lazy"><figcaption>Group chat</figcaption></figure>
+                <figure><img src="projects/chat/phone-offline.webp" alt="Offline queue" loading="lazy"><figcaption>Offline: messages wait, then sync</figcaption></figure>
+                <figure><img src="projects/chat/phone-network-test.webp" alt="Network test" loading="lazy"><figcaption>Network test: round-trip time</figcaption></figure>
+                <figure><img src="projects/chat/phone-dark-group.webp" alt="Dark mode" loading="lazy"><figcaption>Dark mode</figcaption></figure>
+              </div>
+              <img src="projects/chat/laptop-light.webp" alt="Two-panel laptop layout" loading="lazy" hidden>
+              <img src="projects/chat/dashboard.webp" alt="Server metrics dashboard" loading="lazy" hidden>
+              <img src="projects/chat/terminal.webp" alt="Server and raw-TCP terminal client" loading="lazy" hidden>
+            </div>
+          </div>
+          <p class="case-note">Real screenshots from the running project, taken on four phones chatting through one laptop.</p>
+        </div>
+        <div class="case-body">
+          <section><h4>What it does</h4><ul>
+            <li>Direct and group chats, presence, search and dark mode, on any phone browser on the same Wi-Fi.</li>
+            <li>Two transports: WebSockets for phones and raw TCP for the terminal client and the benchmark. The terminal client finds the server by itself over UDP broadcast, like DHCP.</li>
+            <li>Two wire formats you can pick at login: JSON, or CTP, our own text protocol with Content-Length framing that rebuilds messages from a TCP byte stream.</li>
+            <li>No lost and no duplicated messages: sequence numbers, ACKs with retransmission, duplicate suppression, and an offline queue that syncs the moment you reconnect.</li>
+            <li>SQLite history, a live metrics dashboard, a benchmark and 15 automated tests.</li>
+          </ul></section>
+          <section><h4>Why it matters</h4><p>It shows the whole network stack working end to end, from IP addresses and sockets up to a protocol we designed, in an app people can actually use.</p></section>
+          <section><h4>How it's built</h4><div class="tags"><span>Node.js</span><span>WebSockets (ws)</span><span>TCP / UDP</span><span>SQLite</span><span>Custom protocol</span><span>HTML / CSS / JS</span></div></section>
+        </div>
+      </article>
+
+      <article class="case" id="p-ahwa">
+        <header class="case-h">
+          <span class="path">~/projects/akher-talabeya</span>
+          <h3>Akher Talabeya <small>(The Last Order)</small></h3>
+          <p class="case-one">A 3D horror exploration game in modern OpenGL. You are the ahwagy of a traditional Egyptian coffee house, finishing your last shift after midnight, in the ahwa and the retro gaming café next door.</p>
+          <div class="case-meta"><span>Team of four · DMET 502 Computer Graphics</span><span>Private repo · code on request</span></div>
+        </header>
+        <div class="case-media">
+          <div class="gm-card"><div class="gm-card-in"><b>Gameplay video coming soon</b><span>W A S D to move · arrows to look · E to interact · first, third, top, front and side views</span></div></div>
+        </div>
+        <div class="case-body">
+          <section><h4>The game</h4><ul>
+            <li>Two places to walk through: the ahwa with its tawla boards, shishas, tea glasses and old TV, and the gaming café with arcade cabinets, a claw machine and a pinball table.</li>
+            <li>Interact with objects (spin the ceiling fan, light the fanoos, play the claw machine, switch on an arcade) and each one gets its own camera shot.</li>
+            <li>Press the horror key and the night turns: lights flicker, the camera shakes, tawla pieces move on their own, screens glitch and the plush toys turn to look at you.</li>
+          </ul></section>
+          <section><h4>My part</h4><p>main.cpp, building both scenes (models, floor, walls, boundaries), player movement, every camera and the sound.</p></section>
+          <section><h4>How it's built</h4><div class="tags"><span>C++</span><span>Modern OpenGL</span><span>GLFW</span><span>Assimp</span><span>GLM</span><span>GLSL shaders</span></div></section>
+        </div>
+      </article>
+
+      <article class="case" id="p-lanes">
+        <header class="case-h">
           <span class="path">~/projects/computer-graphics-project</span>
           <h3>Lanes, a 2D OpenGL game</h3>
-          <p>A 2D game built on our own OpenGL framework for a computer graphics course: menus, cards, sand lanes, and arrows fired at rolling balls.</p>
-          <ul class="pj-pts"><li>Menus, cards and gameplay on a small framework we wrote ourselves</li><li>Drawing and transforms done directly in OpenGL, no engine</li></ul>
-          <div class="tags"><span>C / C++</span><span>OpenGL</span><span>Team project</span></div>
-          <div class="lk"><span class="priv">Private repo · code on request</span></div>
+          <p class="case-one">Our 2D game for the computer graphics course, built on a small rendering framework we wrote ourselves on top of OpenGL, with no game engine.</p>
+          <div class="case-meta"><span>Team project</span><span>Private repo · code on request</span></div>
+        </header>
+        <div class="case-media">
+          <div class="gm-card gm-card-2"><div class="gm-card-in"><b>Gameplay video coming soon</b><span>Sand lanes, cards, menus and game states</span></div></div>
         </div>
-        <div class="pj-demo">
-          <div class="bf gm"><div class="bf-h"><i></i><i></i><i></i><span class="bf-url">lanes.exe</span></div>
-            <div class="gm-v"><canvas width="640" height="360" aria-label="Playable mini game"></canvas><p class="gm-tip">Click a lane to fire</p></div>
-          </div>
+        <div class="case-body">
+          <section><h4>What's in it</h4><ul>
+            <li>A renderer with shapes (rectangles, circles, polygons, rounded rects), gradients, textures and text, following learnopengl.com.</li>
+            <li>Hierarchical models: every shape can hang off a parent transform, so characters and objects move as one.</li>
+            <li>Shader effects such as a damage tint and greyed-out locked cards, plus menus, buttons and game states.</li>
+          </ul></section>
+          <section><h4>How it's built</h4><div class="tags"><span>C++</span><span>OpenGL 4.3</span><span>GLFW</span><span>GLAD</span><span>GLM</span><span>CMake</span></div></section>
         </div>
       </article>
 
-      <article class="pj" data-demo="site">
-        <div class="pj-info">
+      <article class="case" id="p-site">
+        <header class="case-h">
           <span class="path">~/projects/eyad-portfolio</span>
           <h3>This portfolio</h3>
-          <p>A 3D room you can walk up to, with three portfolios that each have their own look. Hand-written HTML, CSS and JavaScript, with Three.js for the room.</p>
-          <ul class="pj-pts"><li>A lit 3D scene with live screens, built from code, no models</li><li>Three modes with their own colors, type and transitions</li></ul>
-          <div class="tags"><span>Three.js</span><span>JavaScript</span><span>CSS</span><span>HTML</span></div>
-          <div class="lk"><a href="https://github.com/Eyadzein32/eyad-portfolio" target="_blank" rel="noopener">Code ↗</a><a href="#home" target="_top">Back to the room ↗</a></div>
-        </div>
-        <div class="pj-demo">
-          <div class="bf"><div class="bf-h"><i></i><i></i><i></i><span class="bf-url">eyadzein.vercel.app</span></div>
-            <div class="st"><div class="st-m"><button class="on" data-s="video">Video</button><button data-s="content">Content</button><button data-s="dev">Code</button></div><div class="st-v"><b>Where ideas get cut.</b><span>Video editor · 9 years</span><i></i><i></i><i></i></div></div>
-          </div>
+          <p class="case-one">A 3D room you can walk around, with three portfolios that each have their own look, a tools wall and my CV on the wall.</p>
+          <div class="case-meta"><span>Open source</span><a href="https://github.com/Eyadzein32/eyad-portfolio" target="_blank" rel="noopener">Code ↗</a><a href="#home" target="_top">Back to the room ↗</a></div>
+        </header>
+        <div class="case-body">
+          <section><h4>How it's built</h4><div class="tags"><span>Three.js</span><span>JavaScript</span><span>HTML</span><span>CSS</span></div></section>
         </div>
       </article>
 
@@ -1685,190 +1779,21 @@ if(renderer){
 }
 </script>
 <script>
-/* ---------- code portfolio: live project previews (each starts when it scrolls into view) ---------- */
+/* ---------- code portfolio: real projects (live site on demand, real screenshots) ---------- */
 (() => {
-  const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const $ = (r, q) => r.querySelector(q), $$ = (r, q) => [...r.querySelectorAll(q)];
-  function tabs(root) {
-    const bs = $$(root, '.bf-tabs button'), ps = $$(root, '.bf-b > .bg-pane');
-    bs.forEach((b, i) => b.addEventListener('click', () => { bs.forEach(x => x.classList.toggle('on', x === b)); ps.forEach((p, j) => p.classList.toggle('on', j === i)); root.dispatchEvent(new CustomEvent('tab', { detail: i })); }));
-  }
-  function seg(wrap, cb) {
-    $$(wrap, 'button').forEach(b => b.addEventListener('click', () => { $$(wrap, 'button').forEach(x => x.classList.toggle('on', x === b)); cb(b); }));
-  }
-  function board(el, cols, cards) {
-    const draw = () => {
-      el.innerHTML = cols.map((c, ci) => '<div class="kb-col"><h5><span>' + c + '</span><span>' + cards.filter(k => k.s === ci).length + '</span></h5>' +
-        cards.filter(k => k.s === ci).map(k => '<button class="kb-card' + (ci === cols.length - 1 ? ' last' : '') + '" data-id="' + k.id + '">' + k.t + '<small>' + k.m + '</small></button>').join('') + '</div>').join('');
-    };
-    el.addEventListener('click', e => { const b = e.target.closest('.kb-card'); if (!b) return; const k = cards.find(c => c.id == b.dataset.id); k.s = (k.s + 1) % cols.length; draw(); });
-    draw();
-  }
-  function loop(canvas, frame) { // runs only while visible
-    let on = false, raf = 0, t0 = performance.now();
-    const go = now => { if (!on) return; frame((now - t0) / 1000); raf = requestAnimationFrame(go); };
-    new IntersectionObserver(([e]) => { on = e.isIntersecting; cancelAnimationFrame(raf); if (on) raf = requestAnimationFrame(go); }).observe(canvas);
-    if (RM) frame(0);
-  }
-
-  const DEMOS = {
-    bagha(root) {
-      tabs(root);
-      const steps = $$(root, '.bg-step'), dots = $$(root, '.bg-steps li');
-      let at = 0;
-      const show = i => { at = i; steps.forEach((s, j) => s.classList.toggle('on', j === i)); dots.forEach((d, j) => { d.classList.toggle('on', j === i); d.classList.toggle('done', j < i); }); };
-      steps.forEach((s, i) => $$(s, '.bg-grid button').forEach(b => b.addEventListener('click', () => show(i + 1))));
-      $(root, '.bg-again').addEventListener('click', () => show(0));
-      board($(root, '[data-kb="bagha"]'), ['استلام', 'فحص', 'تنفيذ', 'مراجعة', 'جاهزة', 'تسليم'], [
-        { id: 1, t: 'إضاءة LED', m: 'هيونداي إلنترا', s: 0 }, { id: 2, t: 'تظليل', m: 'كيا سيراتو', s: 1 }, { id: 3, t: 'تلميع', m: 'تويوتا كورولا', s: 2 },
-        { id: 4, t: 'فحص كمبيوتر', m: 'نيسان صني', s: 2 }, { id: 5, t: 'إضاءة LED', m: 'MG 5', s: 4 }, { id: 6, t: 'تظليل', m: 'شيفروليه أوبترا', s: 5 }]);
-      // halogen vs LED: a road at night
-      const cv = $(root, '.lt canvas'), x = cv.getContext('2d'); let mode = 'h', k = 0;
-      seg($(root, '.lt-sw'), b => { mode = b.dataset.l; });
-      loop(cv, t => {
-        k += ((mode === 'l' ? 1 : 0) - k) * 0.08;
-        const W = cv.width, H = cv.height;
-        x.fillStyle = '#04050a'; x.fillRect(0, 0, W, H);
-        x.fillStyle = '#0b0d14'; x.beginPath(); x.moveTo(0, H); x.lineTo(W * 0.43, H * 0.42); x.lineTo(W * 0.57, H * 0.42); x.lineTo(W, H); x.fill();
-        const reach = 0.55 + 0.4 * k, warm = [255, 200 - 0 * k, 120], cool = [225, 238, 255];
-        const c = warm.map((v, i) => Math.round(v + (cool[i] - v) * k));
-        const g = x.createRadialGradient(W / 2, H, 10, W / 2, H * (1 - reach * 0.6), W * (0.35 + 0.25 * k));
-        g.addColorStop(0, 'rgba(' + c + ',' + (0.55 + 0.35 * k) + ')'); g.addColorStop(1, 'rgba(' + c + ',0)');
-        x.fillStyle = g; x.beginPath(); x.moveTo(W * 0.1, H); x.lineTo(W * (0.45 - 0.03 * k), H * (1 - reach * 0.6)); x.lineTo(W * (0.55 + 0.03 * k), H * (1 - reach * 0.6)); x.lineTo(W * 0.9, H); x.fill();
-        x.strokeStyle = 'rgba(' + c + ',' + (0.25 + 0.6 * k) + ')'; x.lineWidth = 3; x.setLineDash([18, 18]); x.lineDashOffset = -t * 120;
-        x.beginPath(); x.moveTo(W / 2, H); x.lineTo(W / 2, H * 0.42); x.stroke(); x.setLineDash([]);
-        x.fillStyle = 'rgba(255,255,255,' + (0.15 + 0.6 * k) + ')'; // a sign the LEDs reach
-        x.fillRect(W * 0.72, H * 0.38, 40, 26); x.fillRect(W * 0.72 + 18, H * 0.38 + 26, 4, 40);
-        x.fillStyle = '#fff'; x.font = '700 15px Archivo, sans-serif'; x.textAlign = 'right';
-        x.fillText(mode === 'l' ? 'LED · مدى أبعد وضوء أبيض' : 'هالوجين · ضوء أصفر ومدى قصير', W - 14, 24);
-      });
-    },
-
-    chat(root) {
-      const pre = $(root, '.ch-wire pre'), stat = n => $(root, '[data-m="' + n + '"]');
-      let fmt = 'json', n = 0, bytes = 0, lat = [];
-      seg($(root, '.ch-fmt'), b => { fmt = b.dataset.f; });
-      const clients = $$(root, '.ch-c');
-      const enc = (from, text) => {
-        if (fmt === 'json') return JSON.stringify({ type: 'msg', room: 'lobby', from, text, ts: Date.now() });
-        const body = text.length + '|' + text;
-        return 'CTP/1 MSG lobby ' + from + ' ' + body;
-      };
-      const send = (from, text) => {
-        text = text.trim(); if (!text) return;
-        const frame = enc(from, text), size = new TextEncoder().encode(frame).length, ms = 1 + Math.random() * 3;
-        clients.forEach(c => { const p = document.createElement('p'); p.textContent = text; if (c.dataset.u === from) p.className = 'me'; const log = $(c, '.ch-log'); setTimeout(() => { log.appendChild(p); log.scrollTop = 1e6; }, c.dataset.u === from ? 0 : ms * 60); });
-        pre.textContent = ('→ ' + frame + '\n' + pre.textContent).slice(0, 600);
-        n++; bytes += size; lat.push(ms); lat.sort((a, b) => a - b);
-        stat('n').textContent = n; stat('b').textContent = bytes; stat('l').textContent = lat[lat.length >> 1].toFixed(1) + 'ms';
-      };
-      clients.forEach(c => $(c, 'form').addEventListener('submit', e => { e.preventDefault(); const i = $(c, 'input'); send(c.dataset.u, i.value); i.value = ''; }));
-      setTimeout(() => send('Omar', 'found the server over UDP 👋'), 600);
-      setTimeout(() => send('Eyad', 'same, connected on ws. try typing here'), 1500);
-    },
-
-    game(root) {
-      const cv = $(root, 'canvas'), x = cv.getContext('2d'), W = cv.width, H = cv.height;
-      let cam = 'third', horror = false, px = 0, vx = 0, keys = {}, drag = null, flick = 1;
-      seg($(root, '.gm-cams'), b => { cam = b.dataset.c; });
-      const keyBtn = $(root, '.gm-key');
-      keyBtn.addEventListener('click', () => { horror = !horror; keyBtn.classList.toggle('on', horror); keyBtn.textContent = horror ? 'Drop the key' : 'Pick up the key'; });
-      addEventListener('keydown', e => { if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') keys[e.key] = 1; });
-      addEventListener('keyup', e => { delete keys[e.key]; });
-      cv.addEventListener('pointerdown', e => { drag = e.clientX; cv.setPointerCapture(e.pointerId); });
-      cv.addEventListener('pointermove', e => { if (drag == null) return; vx += (e.clientX - drag) * 0.004; drag = e.clientX; });
-      cv.addEventListener('pointerup', () => { drag = null; });
-      // the café, as boxes in a little 3D space (x, z, w, h, d, color)
-      const items = [
-        [-2.6, 4, 0.7, 1.6, 0.5, '#2a3fae', 'arcade'], [-1.6, 4, 0.7, 1.6, 0.5, '#7a2fd6', 'arcade'], [2.4, 4.2, 0.9, 1.5, 0.8, '#c8314a', 'claw'],
-        [-1, 2, 0.9, 0.55, 0.9, '#6b4a2e', 'table'], [1.1, 2.3, 0.9, 0.55, 0.9, '#6b4a2e', 'table'], [0, 0.6, 0.6, 0.5, 0.6, '#6b4a2e', 'tawla']];
-      const proj = (X, Y, Z) => {
-        let cx = px, cz = -3.2, cy = 1.4, f = 300;
-        if (cam === 'first') { cz = -1.2; cy = 1.1; f = 330; }
-        if (cam === 'top') { // look down
-          return [W / 2 + (X - px * 0.3) * 62, H * 0.1 + Z * 52 + (Y) * 2];
-        }
-        const dz = Z - cz; return [W / 2 + (X - cx) * f / dz, H * 0.55 - (Y - cy) * f / dz];
-      };
-      const box = (X, Z, w, h, d, col, t) => {
-        const p = [[X - w / 2, 0, Z - d / 2], [X + w / 2, 0, Z - d / 2], [X + w / 2, h, Z - d / 2], [X - w / 2, h, Z - d / 2]].map(v => proj(...v));
-        const q = [[X - w / 2, h, Z - d / 2], [X + w / 2, h, Z - d / 2], [X + w / 2, h, Z + d / 2], [X - w / 2, h, Z + d / 2]].map(v => proj(...v));
-        x.fillStyle = col; x.globalAlpha = flick; poly(p); x.globalAlpha = flick * 0.7; poly(q); x.globalAlpha = 1;
-        if (t === 'arcade') { const s = [[X - w / 2 + 0.1, h * 0.55, Z - d / 2 - 0.01], [X + w / 2 - 0.1, h * 0.55, Z - d / 2 - 0.01], [X + w / 2 - 0.1, h * 0.85, Z - d / 2 - 0.01], [X - w / 2 + 0.1, h * 0.85, Z - d / 2 - 0.01]].map(v => proj(...v)); x.fillStyle = horror && Math.random() < 0.3 ? '#ff2a2a' : '#7fe3ff'; x.shadowColor = x.fillStyle; x.shadowBlur = 14 * flick; poly(s); x.shadowBlur = 0; }
-      };
-      const poly = pts => { x.beginPath(); pts.forEach((p, i) => i ? x.lineTo(...p) : x.moveTo(...p)); x.closePath(); x.fill(); };
-      loop(cv, t => {
-        if (keys.ArrowLeft) vx -= 0.012; if (keys.ArrowRight) vx += 0.012;
-        px = Math.max(-2.2, Math.min(2.2, px + vx)); vx *= 0.85;
-        flick = horror ? (Math.random() < 0.1 ? 0.25 : 0.85 + Math.random() * 0.15) : 1;
-        x.save();
-        if (horror) x.translate((Math.random() - 0.5) * 6, (Math.random() - 0.5) * 6);
-        x.fillStyle = horror ? '#0a0204' : '#120d0a'; x.fillRect(-10, -10, W + 20, H + 20);
-        // floor tiles
-        x.strokeStyle = horror ? 'rgba(120,20,20,.35)' : 'rgba(180,140,90,.18)'; x.lineWidth = 1;
-        for (let i = -4; i <= 4; i++) { const a = proj(i, 0, -0.5), b = proj(i, 0, 5.5); x.beginPath(); x.moveTo(...a); x.lineTo(...b); x.stroke(); }
-        for (let z = 0; z <= 5; z++) { const a = proj(-4, 0, z), b = proj(4, 0, z); x.beginPath(); x.moveTo(...a); x.lineTo(...b); x.stroke(); }
-        // back wall + fanoos
-        if (cam !== 'top') { const a = proj(-4, 3, 5.2), b = proj(4, 0, 5.2); x.fillStyle = horror ? '#16060a' : '#1d1510'; x.fillRect(a[0], a[1], b[0] - a[0], b[1] - a[1]);
-          const f = proj(0, 2.4, 3), r = 14 + 4 * Math.sin(t * 2); x.fillStyle = horror ? '#ff3b2a' : '#ffbf5a'; x.shadowColor = x.fillStyle; x.shadowBlur = 40 * flick; x.globalAlpha = flick; x.beginPath(); x.arc(f[0], f[1], r, 0, 7); x.fill(); x.shadowBlur = 0; x.globalAlpha = 1; }
-        items.slice().sort((a, b) => b[1] - a[1]).forEach(it => {
-          let [X, Z, ...rest] = it; if (horror && it[6] === 'tawla') X += Math.sin(t * 7) * 0.15;
-          box(X, Z, ...rest);
-        });
-        // ceiling fan blades
-        if (cam !== 'top') { const c = proj(0, 2.9, 2); x.strokeStyle = '#3a2d22'; x.lineWidth = 6; for (let i = 0; i < 3; i++) { const a = t * (horror ? 9 : 4) + i * 2.09; x.beginPath(); x.moveTo(c[0], c[1]); x.lineTo(c[0] + Math.cos(a) * 60, c[1] + Math.sin(a) * 10); x.stroke(); } }
-        // the player
-        if (cam !== 'first') { const p = proj(px, 0, -0.6), top = proj(px, 1.7, -0.6); x.fillStyle = '#1b2440'; x.fillRect(p[0] - 10, top[1], 20, p[1] - top[1]); x.beginPath(); x.arc(p[0], top[1] - 9, 10, 0, 7); x.fillStyle = '#b98466'; x.fill(); }
-        if (horror && Math.random() < 0.08) { const y = Math.random() * H; x.drawImage(cv, 0, y, W, 20, (Math.random() - 0.5) * 30, y, W, 20); }
-        x.restore();
-        x.fillStyle = 'rgba(0,0,0,' + (horror ? 0.35 : 0.15) + ')'; x.fillRect(0, 0, W, H);
-        const v = x.createRadialGradient(W / 2, H / 2, H * 0.3, W / 2, H / 2, W * 0.7); v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(0,0,0,.75)'); x.fillStyle = v; x.fillRect(0, 0, W, H);
-      });
-    },
-
-    paragon(root) {
-      tabs(root);
-      board($(root, '[data-kb="paragon"]'), ['Idea', 'Copy & brief', 'Design', 'Review', 'Approved', 'Scheduled', 'Published'], [
-        { id: 1, t: 'Opera House sunset reel', m: 'P1 · Reel', s: 0 }, { id: 2, t: 'Financial District walk-through', m: 'P2 · Video', s: 1 }, { id: 3, t: 'Palace façade carousel', m: 'P3 · Carousel', s: 2 },
-        { id: 4, t: 'Boulevard launch teaser', m: 'Sumou · Story', s: 3 }, { id: 5, t: 'Payment plan explainer', m: 'All · Post', s: 4 }, { id: 6, t: 'Site progress update', m: 'P1 · Reel', s: 5 }, { id: 7, t: 'Ramadan greeting', m: 'Brand · Post', s: 6 }]);
-      const grid = $(root, '.pl-g'), hues = { P1: 220, P2: 260, P3: 30, SB: 160 }, names = { P1: 'Opera House', P2: 'Financial District', P3: 'Presidential Palace', SB: 'Sumou Boulevard' };
-      const clips = ['Drone pass', 'Lobby', 'Façade', 'Golden hour', 'Interior', 'Timelapse'];
-      const draw = f => { grid.innerHTML = Object.keys(hues).filter(k => f === 'all' || k === f).flatMap(k => clips.slice(0, f === 'all' ? 2 : 6).map((c, i) => '<div style="background:linear-gradient(' + (135 + i * 30) + 'deg,hsl(' + hues[k] + ' 45% ' + (18 + i * 4) + '%),hsl(' + (hues[k] + 30) + ' 60% ' + (34 + i * 3) + '%))"><small>0:' + String(12 + i * 7).padStart(2, '0') + '</small><span>' + names[k] + ' · ' + c + '</span></div>')).join(''); };
-      seg($(root, '.pl-f'), b => draw(b.dataset.b)); draw('all');
-    },
-
-    lanes(root) {
-      const cv = $(root, 'canvas'), x = cv.getContext('2d'), W = cv.width, H = cv.height, N = 4, LH = (H - 60) / N;
-      let balls = [], arrows = [], score = 0, miss = 0, last = 0;
-      cv.addEventListener('pointerdown', e => { const r = cv.getBoundingClientRect(), y = (e.clientY - r.top) / r.height * H; const lane = Math.floor((y - 50) / LH); if (lane >= 0 && lane < N) arrows.push({ lane, x: 40 }); });
-      loop(cv, t => {
-        const dt = Math.min(0.05, t - last || 0.016); last = t;
-        if (Math.random() < dt * 0.9) balls.push({ lane: Math.floor(Math.random() * N), x: W + 20, v: 70 + Math.random() * 60, r: 12 + Math.random() * 6 });
-        x.fillStyle = '#1a140c'; x.fillRect(0, 0, W, H);
-        for (let i = 0; i < N; i++) { const y = 50 + i * LH; const g = x.createLinearGradient(0, y, 0, y + LH); g.addColorStop(0, '#c9a66b'); g.addColorStop(1, '#a8834d'); x.fillStyle = g; x.fillRect(0, y + 3, W, LH - 6);
-          x.fillStyle = 'rgba(0,0,0,.08)'; for (let k = 0; k < 14; k++) x.fillRect((k * 53 + i * 31 + t * 8) % W, y + 8 + (k * 17) % (LH - 16), 3, 2); }
-        x.fillStyle = '#3B6BFF'; x.fillRect(0, 50, 26, N * LH);
-        balls.forEach(b => { b.x -= b.v * dt; const y = 50 + b.lane * LH + LH / 2; x.fillStyle = '#e23b3b'; x.beginPath(); x.arc(b.x, y, b.r, 0, 7); x.fill(); x.fillStyle = 'rgba(255,255,255,.4)'; x.beginPath(); x.arc(b.x - b.r * 0.3, y - b.r * 0.3, b.r * 0.3, 0, 7); x.fill(); });
-        arrows.forEach(a => { a.x += 420 * dt; const y = 50 + a.lane * LH + LH / 2; x.strokeStyle = '#eef2fa'; x.lineWidth = 3; x.beginPath(); x.moveTo(a.x - 26, y); x.lineTo(a.x, y); x.stroke(); x.fillStyle = '#eef2fa'; x.beginPath(); x.moveTo(a.x + 8, y); x.lineTo(a.x - 2, y - 6); x.lineTo(a.x - 2, y + 6); x.fill();
-          balls.forEach(b => { if (b.lane === a.lane && Math.abs(b.x - a.x) < b.r + 4) { b.dead = a.dead = 1; score++; } }); });
-        balls.forEach(b => { if (b.x < 20 && !b.dead) { b.dead = 1; miss++; } });
-        balls = balls.filter(b => !b.dead); arrows = arrows.filter(a => !a.dead && a.x < W + 30);
-        x.fillStyle = '#0a0f1c'; x.fillRect(0, 0, W, 44); x.fillStyle = '#eef2fa'; x.font = '700 16px JetBrains Mono, monospace'; x.textAlign = 'left';
-        x.fillText('SCORE ' + score, 14, 28); x.textAlign = 'right'; x.fillStyle = '#ff8a7a'; x.fillText('MISSED ' + miss, W - 14, 28);
-      });
-    },
-
-    site(root) {
-      const v = $(root, '.st-v'), txt = { video: ['Where ideas get cut.', 'Video editor · 9 years'], content: ['Made for the feed.', 'Content creator · 6 years'], dev: ['// I build things.', 'Developer · web and graphics'] };
-      seg($(root, '.st-m'), b => { v.className = 'st-v ' + b.dataset.s; v.querySelector('b').textContent = txt[b.dataset.s][0]; v.querySelector('span').textContent = txt[b.dataset.s][1]; });
-    }
-  };
-
-  const io = new IntersectionObserver(es => es.forEach(e => {
-    if (!e.isIntersecting) return; io.unobserve(e.target);
-    try { DEMOS[e.target.dataset.demo](e.target); } catch (err) { console.warn(err); }
-  }), { rootMargin: '200px' });
-  document.querySelectorAll('.pj[data-demo]').forEach(p => io.observe(p));
+  document.querySelectorAll('.bf-live').forEach(box => {
+    box.querySelector('.bf-load').addEventListener('click', () => {
+      const f = document.createElement('iframe');
+      f.src = box.dataset.live; f.title = 'Bagha Store live site'; f.loading = 'lazy';
+      f.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
+      box.innerHTML = ''; box.appendChild(f);
+    });
+  });
+  document.querySelectorAll('[data-shots]').forEach(s => {
+    const tabs = [...s.querySelectorAll('.shots-tabs button')], views = [...s.querySelector('.shots-view').children];
+    tabs.forEach((b, i) => b.addEventListener('click', () => { tabs.forEach(t => t.classList.toggle('on', t === b)); views.forEach((v, j) => { v.hidden = j !== i; }); }));
+  });
+  document.querySelectorAll('.cases img').forEach(img => img.addEventListener('error', () => { img.style.minHeight = '220px'; img.style.background = 'repeating-linear-gradient(45deg,#0e1528 0 12px,#0b1122 12px 24px)'; img.alt = 'Image loading soon'; }));
 })();
 </script>
 <script type="module">if (!document.documentElement.classList.contains('embed')) import('./room.js');</script>
