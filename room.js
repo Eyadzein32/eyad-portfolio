@@ -522,9 +522,24 @@ add(new THREE.SphereGeometry(0.11, 32, 24, 0, Math.PI * 2, 0, Math.PI * 0.6), ha
 // face details (seen when he turns to a screen): nose, moustache and a little chin beard
 add(new THREE.ConeGeometry(0.018, 0.04, 10), skin, 0, -0.012, -0.11, head).rotation.x = -Math.PI / 2 - 0.25;
 const beard = M(0x16110e, 0.95);
-add(new THREE.CapsuleGeometry(0.007, 0.05, 4, 8), beard, 0, -0.045, -0.097, head).rotation.z = Math.PI / 2;
+add(new THREE.CapsuleGeometry(0.0045, 0.046, 4, 8), beard, 0, -0.047, -0.094, head).rotation.z = Math.PI / 2;   // thin moustache
 add(new THREE.SphereGeometry(0.016, 10, 8), beard, 0, -0.098, -0.075, head).scale.set(1.3, 0.8, 0.8);
-[-1, 1].forEach(s => add(new THREE.CapsuleGeometry(0.005, 0.03, 4, 8), beard, s * 0.032, 0.035, -0.096, head).rotation.set(0, 0, Math.PI / 2 + s * 0.15));   // eyebrows
+[-1, 1].forEach(s => add(new THREE.CapsuleGeometry(0.0065, 0.032, 4, 8), beard, s * 0.035, 0.037, -0.095, head).rotation.set(0, 0, Math.PI / 2 + s * 0.12));   // thick eyebrows
+{ // eyes: whites, dark brown irises, a catch-light, and a heavy upper lid
+  const white = M(0xf2ece6, 0.35), iris = M(0x2a1a12, 0.25), pupil = new THREE.MeshBasicMaterial({ color: 0x050403 }), lid = M(0x7a4d38, 0.6);
+  [-1, 1].forEach(s => {
+    add(new THREE.SphereGeometry(0.0145, 16, 12), white, s * 0.035, 0.012, -0.0905, head).scale.set(1.15, 0.72, 0.7);
+    add(new THREE.SphereGeometry(0.0078, 14, 10), iris, s * 0.034, 0.011, -0.0985, head).scale.set(1, 1, 0.5);
+    add(new THREE.SphereGeometry(0.0038, 10, 8), pupil, s * 0.034, 0.011, -0.1025, head);
+    add(new THREE.SphereGeometry(0.0016, 6, 6), new THREE.MeshBasicMaterial({ color: 0xffffff }), s * 0.031 + 0.002, 0.015, -0.1045, head);
+    add(new THREE.SphereGeometry(0.0155, 16, 8, 0, Math.PI * 2, 0, Math.PI * 0.42), lid, s * 0.035, 0.0125, -0.0905, head).scale.set(1.18, 0.78, 0.76);
+  });
+  // lips: a fuller lower lip, under the moustache
+  const lip = M(0x8c5040, 0.5);
+  add(new THREE.CapsuleGeometry(0.004, 0.026, 4, 10), lip, 0, -0.061, -0.0875, head).rotation.z = Math.PI / 2;
+  add(new THREE.CapsuleGeometry(0.005, 0.022, 4, 10), lip, 0, -0.069, -0.0855, head).rotation.z = Math.PI / 2;
+  // a light beard line along the jaw, like his
+}
 [-1, 1].forEach(s => add(new THREE.SphereGeometry(0.022, 12, 10), skin, s * 0.104, -0.01, 0, head));
 add(new THREE.TorusGeometry(0.125, 0.013, 8, 40, Math.PI), M(0x0f1220, 0.35, 0.5), 0, 0.005, -0.005, head);
 [-1, 1].forEach(s => {
@@ -1071,6 +1086,11 @@ HOT.guitar = { label: 'Play guitar', obj: roomRefs.bagHit, open: () => { window.
 HOT.lounge = { label: 'Take a break', obj: roomRefs.loungeHit, open: () => goSit('lounge') };
 HOT.desk = { label: 'Back to the desk', obj: chairHit, open: () => goSit('desk') };
 const SEAT_YAW = -0.16;
+const deskBtn = document.createElement('button');
+deskBtn.type = 'button'; deskBtn.className = 'room-reset room-desk'; deskBtn.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Back to the desk';
+deskBtn.addEventListener('click', () => goSit('desk'));
+section.appendChild(deskBtn);
+{ const st = document.createElement('style'); st.textContent = '.room-desk{bottom:74px}@media (max-width:700px){.room-desk{bottom:136px}}'; document.head.appendChild(st); }
 let chairSpin = 0, chairSpinT = null;
 const NODE = { dR: [0.75, 1.0], dL: [-0.45, 1.0], back: [0.16, 1.58], lMid: [2.0, 0.98], lA: [2.27, 1.42], bMid: [-1.45, 0.86], bA: [-2.05, 0.8] };
 const ROUTE = {
@@ -1102,12 +1122,18 @@ function seatPose(spot, out) {
   return out;
 }
 const tmpPose = copyPose(POSE.stand), tmpPose2 = copyPose(POSE.stand);
+function setCamFocus(f) {
+  if (view || inside) { camFocus = f; return; }
+  camFocus = f; Object.assign(orbT, ORB0); Object.assign(orb, ORB0);
+  flyTo(homePose(), f ? 1500 : 1200);
+}
 function syncHotspots() {
+  deskBtn.classList.toggle('on', rig.spot !== 'desk');
   HOT.desk.el.style.display = rig.spot === 'desk' && !rig.step ? 'none' : '';
   HOT.guitar.el.style.display = rig.spot === 'bag' && !rig.step ? 'none' : '';
   HOT.lounge.el.style.display = rig.spot === 'lounge' && !rig.step ? 'none' : '';
 }
-if (/[?&]debug\b/.test(location.search)) window.__rig = { rig, goSit, setOrb: o => Object.assign(orbT, o) };
+if (/[?&]debug\b/.test(location.search)) window.__rig = { rig, goSit, setOrb: o => Object.assign(orbT, o), focus: k => setCamFocus(k ? FOCUS[k] : null) };
 function goSit(to) {
   if (rig.step || rig.q.length) { rig.pending = to; return; }
   if (to === rig.spot) return;
@@ -1120,11 +1146,12 @@ function goSit(to) {
   q.push({ type: 'down', dur: 0.95, spot: to });
   if (to === 'bag') q.push({ type: 'guitar', dur: 0.8, on: 1 });
   rig.q = q; rig.spot = to; rig.leaving = from;
+  if (camFocus) setCamFocus(null);   // pull back to the whole room so you can watch him walk
   syncHotspots();
 }
 function nextStep() {
   const s = rig.q.shift(); rig.step = s || null;
-  if (!s) { syncHotspots(); if (rig.pending) { const p = rig.pending; rig.pending = null; goSit(p); } return; }
+  if (!s) { syncHotspots(); if (!rig.pending && FOCUS[rig.spot]) setCamFocus(FOCUS[rig.spot]); if (rig.pending) { const p = rig.pending; rig.pending = null; goSit(p); } return; }
   s.t = 0; s.from = copyPose(curPose); s.x0 = rig.x; s.z0 = rig.z; s.yaw0 = rig.yaw;
   if (s.type === 'walk') { s.len = Math.hypot(s.b[0] - s.a[0], s.b[1] - s.a[1]); s.dur = s.len / 0.95; }
   if (s.type === 'up') s.sp = rig.leaving;
@@ -1308,7 +1335,19 @@ const tmpV = new THREE.Vector3();
 const pose = { pos: new THREE.Vector3(), tgt: new THREE.Vector3() };
 const ORB0 = { yaw: 0, pitch: 0, zoom: 1 }, orb = { ...ORB0 }, orbT = { ...ORB0 };
 const sph = new THREE.Spherical();
+let camFocus = null;   // when he sits somewhere else, the camera orbits around him there
+const FOCUS = {
+  lounge: { tgt: new THREE.Vector3(2.62, 0.95, 1.82), dir: new THREE.Vector3(-0.62, 0.42, -0.5), d: 2.1 },
+  bag: { tgt: new THREE.Vector3(-2.0, 0.75, 1.1), dir: new THREE.Vector3(0.85, 0.6, -0.4), d: 1.8 },
+};
 function homePose(o = orb) {
+  if (camFocus) {
+    sph.setFromVector3(camFocus.dir.clone().normalize());
+    sph.theta += o.yaw; sph.phi = THREE.MathUtils.clamp(sph.phi - o.pitch, 0.6, 1.5);
+    const pos = camFocus.tgt.clone().add(new THREE.Vector3().setFromSpherical(sph).multiplyScalar(camFocus.d * o.zoom));
+    pos.x = THREE.MathUtils.clamp(pos.x, -3.2, 3.3); pos.z = THREE.MathUtils.clamp(pos.z, -0.7, 4); pos.y = Math.max(pos.y, 0.5);
+    return { pos, tgt: camFocus.tgt.clone() };
+  }
   const aspect = camera.aspect, v = THREE.MathUtils.degToRad(camera.fov), tanH = Math.tan(v / 2);
   const tgt = new THREE.Vector3(0.12, 1.08, -0.15);
   const d = Math.max(1.5 / tanH, 0.95 / (tanH * aspect), 2.3) * o.zoom;
