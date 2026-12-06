@@ -624,9 +624,12 @@
   };
 
   /* ============ CASE 7: Zata olive oil ============ */
-  const ZBT = (extra) => ({ kind: "twocam", rows: [["Cameras", "Two: the main camera front-on, and a second camera on a side angle. The side angle also carries the black-and-white cold open and cutaways."], ["Lighting", "A warm light thrown on the back wall makes the peach glow behind the sofa, and a soft key keeps the face bright and detailed."], ["Set", "The teal sofa against a plain wall, the same for every episode."]].concat(extra) });
-  const Z101 = (extra) => ({ kind: "onecam", rows: [["Camera", "One camera, front-on: a wide, plus a tighter punch-in for emphasis."], ["Lighting", "A lavender-blue wash on the back wall, soft key on the face."], ["Graphics", "Cards on screen for every point, so it works on mute."]].concat(extra) });
-  const ZMF = (extra) => ({ kind: "onecam", rows: [["Camera", "One camera, front-on: a wide and a tighter punch-in."], ["Lighting", "A purple-to-pink wash on the back wall, soft key on the face."], ["The myth", "Opens in black and white on a quote card marked “Myth?”, then cuts to colour for “The fact”."]].concat(extra) });
+  const ZLIGHT = "Key light at 45° from the right, white, 5600K. On the left, a warm light at about 2600K aimed more at the wall than the speaker: it makes the warm glow behind and outlines the person.";
+  const ZCAM_C = "a moving camera for the hands and details";
+  const ZBT = (extra) => ({ kind: "zt", cams: "abc", rows: [["Cameras", "Three: the main camera front-on, a side camera on the left close to him for the upper body only, and " + ZCAM_C + "."], ["Lighting", ZLIGHT], ["Set", "The teal sofa against a plain wall, the same for every episode. The black-and-white cold open is cut from the other angles."]].concat(extra) });
+  const ZBT2 = (extra) => ({ kind: "zt", cams: "ac", rows: [["Cameras", "Two: the main camera front-on and " + ZCAM_C + ". No side camera on these two."], ["Lighting", ZLIGHT], ["Set", "The same sofa and wall as episodes 1 to 4."]].concat(extra) });
+  const Z101 = (extra) => ({ kind: "zt", cams: "a", tubes: ["#4F7BFF", "#E85CC8"], rows: [["Camera", "One main camera, front-on, on the speaker's face only."], ["Lighting", ZLIGHT], ["Wall", "Two tubes behind him, one blue and one pink, mixing into the purple on the wall."], ["Graphics", "Cards on screen for every point, so it works on mute."]].concat(extra) });
+  const ZMF = (extra) => ({ kind: "zt", cams: "a", asker: true, tubes: ["#E85CC8"], rows: [["Camera", "One main camera, front-on."], ["Lighting", ZLIGHT], ["Wall", "A pink tube washing the wall behind him."], ["The asker", "Someone stands behind the camera and reads him the myth, so he answers a person, not the lens."], ["The myth", "Opens in black and white on a quote card marked “Myth?”, then cuts to colour for “The fact”."]].concat(extra) });
   const ZATA = {
     tab: "Zata olive oil",
     lead: "Zata is an Egyptian olive-oil brand from its founders' own story. I shot and edited four content series for it: a documentary series about the people behind the brand, a founder's origin story, and two education formats that make olive oil simple.",
@@ -715,7 +718,7 @@
         hook: "حتى انت كمان لازم تبقى عارف الرحلة",
         concept: "The journey from the olive to the bottle in your kitchen, and why you should know it too.",
         why: "Knowing where the oil comes from is the first step to trusting it.", target: "Connects the people to the product.",
-        shoot: ZBT([["Sound", "His voice, subtitles burned in."]]),
+        shoot: ZBT2([["Sound", "His voice, subtitles burned in."]]),
         frames: [["z9", "Cold open, episode card"], ["z-bw2", "The wide"], ["z15", "Same set, Ep.6"], ["z-end", "End card"]],
         palette: ["#F2E2CC", "#5E9C94", "#FFFFFF", "#F2B880"], mood: ["origin", "journey", "warm", "documentary"],
         cols: ["Beat", "On screen", "Job"],
@@ -725,7 +728,7 @@
         hook: "وكل الموضوع إن هما كلهم بيوعدوك بحاجات",
         concept: "Why the idea started: every brand makes promises, but few can prove they keep them.",
         why: "Ends the series on the reason Zata exists.", target: "Closes the series.",
-        shoot: ZBT([["Sound", "His voice, subtitles burned in."]]),
+        shoot: ZBT2([["Sound", "His voice, subtitles burned in."]]),
         frames: [["z15", "Cold open, episode card"], ["z-bw2", "The wide"], ["z9", "Ep.5"], ["z-end", "End card"]],
         palette: ["#F2E2CC", "#5E9C94", "#FFFFFF", "#F2B880"], mood: ["honest", "promise", "warm", "closing"],
         cols: ["Beat", "On screen", "Job"],
@@ -735,7 +738,7 @@
         hook: "أربع شباب متعودين إن هما بيقعدوا كل ويك إند مع بعض",
         concept: "Four friends who met every weekend, and the conversation that turned into a brand.",
         why: "A brand with a beginning people can retell is easier to remember and to trust.", target: "Shares and saves.",
-        shoot: { kind: "twocam", rows: [["Cameras", "Two: a wide front-on and a close angle from the side."], ["Lighting", "A magenta wash on the back wall, soft key on the face."], ["Title", "“The Zata Story · إزاي بدأت الحكاية” over the opening."], ["Sound", "His voice, subtitles burned in."]] },
+        shoot: { kind: "zt", cams: "ab", tubes: ["#E85CC8"], rows: [["Cameras", "Two: the main camera front-on and the side camera close on the left. No moving camera on this one."], ["Lighting", ZLIGHT], ["Wall", "An extra pink tube washing the wall behind him."], ["Title", "“The Zata Story · إزاي بدأت الحكاية” over the opening."], ["Sound", "His voice, subtitles burned in."]] },
         frames: [["z8", "The opening title"], ["z-side", "The close side angle"], ["z-pour", "Same founder, Behind the Taste"], ["z-end", "End card"]],
         palette: ["#2A1030", "#D454C8", "#5E9C94", "#F2E2CC"], mood: ["origin", "friends", "bold colour", "story"],
         cols: ["Beat", "On screen", "Job"],
@@ -838,7 +841,7 @@
   const hd = (n, t, s) => `<header class="cp-h"><span class="cp-n">${String(n).padStart(2, "0")}</span><div><h3>${t}</h3><p>${s}</p></div></header>`;
 
   // A small top-down plan of the set-up.
-  function plan(kind, color) {
+  function plan(kind, color, sh = {}) {
     const cam = (x, y, r) => `<g transform="translate(${x} ${y}) rotate(${r})"><rect x="-11" y="-8" width="22" height="16" rx="3" fill="#F4EEE3"/><path d="M11 -5 L20 -9 L20 9 L11 5Z" fill="#F4EEE3"/></g>`;
     const person = (x, y) => `<circle cx="${x}" cy="${y}" r="13" fill="${color}"/>`;
     const light = (x, y) => `<circle cx="${x}" cy="${y}" r="7" fill="#F2B33D"/><circle cx="${x}" cy="${y}" r="13" fill="none" stroke="#F2B33D" stroke-opacity=".4"/>`;
@@ -852,6 +855,8 @@
     else if (kind === "teaser") g = [0, 1, 2, 3, 4].map((i) => `<rect x="${26 + i * 44}" y="40" width="36" height="64" rx="4" fill="#2A2A2A"/><circle cx="${44 + i * 44}" cy="62" r="9" fill="#8E8C88"/>`).join("") + lbl(130, 130, "five shoots → one grid") + lbl(130, 152, "black & white");
     else if (kind === "cage") g = `<path d="M40 44 L70 14 L190 14 L220 44" stroke="#3A4258" stroke-width="2" fill="none" stroke-dasharray="3 3"/>${lbl(130, 34, "octagon cage · backdrop")}<path d="M60 8 H200" stroke="#F4EEE3" stroke-opacity=".5" stroke-width="2"/>${cone(130, 160, 84)}${person(130, 70)}${lbl(130, 100, "seated · to camera")}<path d="M130 70 L188 128" stroke="#FFFFFF" stroke-opacity=".25" stroke-dasharray="2 4"/><circle cx="196" cy="118" r="8" fill="#FFFFFF"/>${lbl(222, 108, "key · 45°")}${cam(130, 168, -90)}${lbl(130, 198, "one camera · eye level")}`;
     else if (kind === "studio") g = `<rect x="30" y="10" width="200" height="22" rx="6" fill="#06070A" stroke="#1A2030"/>${lbl(130, 25, "dark backdrop")}<rect x="70" y="36" width="120" height="4" rx="2" fill="#6E5BD6" opacity=".9"/>${lbl(130, 52, "blue-violet backlight")}${cone(130, 164, 84)}${person(130, 76)}${lbl(130, 104, "me · to camera")}<path d="M130 76 L188 128" stroke="#FFFFFF" stroke-opacity=".25" stroke-dasharray="2 4"/><circle cx="196" cy="118" r="8" fill="#FFFFFF"/>${lbl(222, 108, "white key")}${cam(130, 170, -90)}${lbl(130, 198, "camera · eye level")}`;
+    else if (kind === "zt") { const cams = sh.cams || "a", tubes = sh.tubes || [];
+      g = `<rect x="34" y="10" width="192" height="22" rx="6" fill="#1A2030"/>${tubes.map((t, i) => `<rect x="${tubes.length > 1 ? 66 + i * 70 : 90}" y="34" width="${tubes.length > 1 ? 58 : 80}" height="5" rx="2.5" fill="${t}"/>`).join("")}${lbl(130, 25, tubes.length ? "wall · tube wash" : "wall · warm glow")}${cone(130, 164, 82)}${person(130, 72)}${lbl(130, 101, "speaker")}<path d="M130 72 L188 128" stroke="#FFFFFF" stroke-opacity=".25" stroke-dasharray="2 4"/><circle cx="196" cy="118" r="8" fill="#FFFFFF"/>${lbl(204, 140, "key 45° · 5600K")}<path d="M50 62 L96 30" stroke="#F2B33D" stroke-opacity=".45" stroke-dasharray="2 4"/><circle cx="46" cy="66" r="8" fill="#F2B33D"/>${lbl(50, 88, "warm 2600K")}${cam(130, 172, -90)}${lbl(130, 200, "A · main")}${cams.includes("b") ? `${cam(70, 104, -20)}${lbl(54, 126, "B · side, close")}` : ""}${cams.includes("c") ? `<path d="M156 136 Q 196 150 204 170" stroke="${color}" stroke-width="2" fill="none" stroke-dasharray="4 4"/>${cam(206, 176, -120)}${lbl(226, 200, "C · moving")}` : ""}${sh.asker ? `<circle cx="96" cy="182" r="7" fill="#93A0C0"/>${lbl(70, 200, "asker")}` : ""}`; }
     else if (kind === "twocam") g = `<rect x="34" y="10" width="192" height="22" rx="6" fill="${color}" opacity=".55"/>${lbl(130, 25, "coloured wall wash")}${cone(130, 164, 82)}${person(130, 70)}${lbl(130, 99, "subject")}<circle cx="196" cy="118" r="8" fill="#FFFFFF"/>${lbl(222, 108, "soft key")}${cam(130, 172, -90)}${lbl(130, 200, "main · front")}${cam(46, 140, -45)}${lbl(46, 166, "side angle")}`;
     else if (kind === "onecam") g = `<rect x="34" y="10" width="192" height="22" rx="6" fill="${color}" opacity=".55"/>${lbl(130, 25, "coloured wall wash")}${cone(130, 164, 82)}${person(130, 70)}${lbl(130, 99, "subject")}<circle cx="196" cy="118" r="8" fill="#FFFFFF"/>${lbl(222, 108, "soft key")}${cam(130, 172, -90)}${lbl(130, 200, "one camera · wide + punch-in")}<rect x="22" y="56" width="60" height="30" rx="6" fill="#F4EEE3" opacity=".85"/>${lbl(52, 100, "cards")}`;
     else if (kind === "athlete") g = `${person(100, 70)}${lbl(100, 44, "athlete")}<circle cx="168" cy="62" r="10" fill="#93A0C0"/>${lbl(168, 40, "coach")}<path d="M30 178 Q 70 120 120 140 T 230 150" stroke="${color}" stroke-width="2" fill="none" stroke-dasharray="5 5"/>${cam(120, 140, -100)}${lbl(130, 198, "handheld · low & wide · moving")}<rect x="216" y="20" width="20" height="70" rx="4" fill="#C8302E" opacity=".6"/>${lbl(226, 104, "red wall")}`;
@@ -892,7 +897,7 @@
             <ol class="cp-chain"><li><span>This piece</span>${esc(p.target)}</li><li><span>Its campaign</span>${esc(c.goal)}</li><li><span>The strategy</span>${esc(c.serves)}</li></ol>
           </section>
           ${p.shoot ? `<section class="cp-blk cp-shoot"><div class="cp-label">How it's shot</div>
-            <div class="cp-shoot-g"><div class="cp-plan">${plan(p.shoot.kind, c.color)}</div>
+            <div class="cp-shoot-g"><div class="cp-plan">${plan(p.shoot.kind, c.color, p.shoot)}</div>
             <dl>${p.shoot.rows.map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl></div>
           </section>` : ""}
           ${p.script ? `<section class="cp-blk"><div class="cp-label">Script</div>
