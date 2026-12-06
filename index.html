@@ -900,6 +900,7 @@ html.embed body::before{display:none}
 </style>
 <link rel="stylesheet" href="journal.css">
 <link rel="stylesheet" href="process.css">
+<script src="purpose.js" defer></script>
 <script src="process.js" defer></script>
 <script src="journal.js" defer></script>
 <script src="music.js"></script>
@@ -1078,29 +1079,8 @@ html.embed body::before{display:none}
   <section class="wrap c-hero">
     <a class="handle-chip rise" href="https://www.instagram.com/eyadzein32/" target="_blank" rel="noopener"><i></i>@eyadzein32</a>
     <h1 class="rise">Content made<br>for the <span class="hl">feed.</span></h1>
-    <p class="lead rise">I plan, shoot and edit short-form content that stops the scroll, then shows the process behind it. My skills are below as stories: tap one to open it.</p>
-    <div class="rings rise" id="rings" role="tablist" aria-label="Content skills"></div>
-  </section>
-
-  <section class="wrap block" style="padding-top:16px">
-    <div class="c-grid">
-      <div class="story" id="story">
-        <div class="segs" id="segs"></div>
-        <div class="who"><i></i>eyadzein32 · skills</div>
-        <div class="body" id="storyBody"></div>
-        <button class="tap prev" id="prev" aria-label="Previous skill"></button>
-        <button class="tap next" id="next" aria-label="Next skill"></button>
-      </div>
-      <div style="display:grid;gap:22px;min-width:0">
-        <div class="sec-head" style="margin:0"><h2>What I post</h2></div>
-        <div class="pillars">
-          <div class="pillar"><div class="sw">B/A</div><div><h3>Before / after edits</h3><p>Raw clip, then the final cut, with the final audio. Shows clients exactly what editing adds.</p></div></div>
-          <div class="pillar"><div class="sw">↻</div><div><h3>Brand reels</h3><p>Short product and behind-the-scenes reels for businesses, built around one clear hook.</p></div></div>
-          <div class="pillar"><div class="sw">✦</div><div><h3>Process &amp; tips</h3><p>How an edit comes together in Premiere Pro and After Effects, step by step.</p></div></div>
-        </div>
-        <div class="btns"><a class="btn" href="https://www.instagram.com/eyadzein32/" target="_blank" rel="noopener">Follow on Instagram ↗</a></div>
-      </div>
-    </div>
+    <p class="lead rise">Seven brands, from the brief to the feed. Pick a case to see the strategy, the campaigns and every piece: what it positions, why I chose it, how it was shot, the script and how it did.</p>
+    <div class="btns rise"><a class="btn" href="https://www.instagram.com/eyadzein32/" target="_blank" rel="noopener">Follow on Instagram ↗</a></div>
   </section>
 
   <section class="cp" id="cProcess" aria-label="Case study: from a brief to the feed"></section>
@@ -1808,59 +1788,6 @@ html.embed body::before{display:none}
   lb.addEventListener('click', e => { if(e.target === lb) closeVideo(); });
   addEventListener('keydown', e => { if(e.key === 'Escape' && !lb.hidden) closeVideo(); });
 
-  /* ---------- CONTENT: story rings ---------- */
-  const CONTENT_SKILLS = [
-    {ico:'H', name:'Hooks', lvl:90, word:'Strong', g:'linear-gradient(160deg,#2F5BEA,#0B1A44)', note:'Opening lines and first frames that make people stop scrolling in under two seconds.'},
-    {ico:'S', name:'Scripting', lvl:80, word:'Solid', g:'linear-gradient(160deg,#5B8CFF,#2F5BEA)', note:'Short scripts with one idea per reel, written to be spoken, not read.'},
-    {ico:'E', name:'Short-form editing', lvl:95, word:'Expert', g:'linear-gradient(160deg,#14286B,#0B1A44)', note:'Fast, clean edits in Premiere Pro and After Effects, sized for 9:16.'},
-    {ico:'T', name:'Trends', lvl:75, word:'Solid', g:'linear-gradient(160deg,#1E3A8A,#5B8CFF)', note:'Spotting formats and sounds early and adapting them to a brand, not copying them.'},
-    {ico:'C', name:'Captions & copy', lvl:85, word:'Strong', g:'linear-gradient(160deg,#3B6BFF,#5B8CFF)', note:'On-screen text and post captions that carry the message with the sound off.'},
-    {ico:'B', name:'Before / after', lvl:92, word:'Expert', g:'linear-gradient(160deg,#0E1F52,#2F5BEA)', note:'Storytelling that shows the raw clip, then the result, so the edit sells itself.'}
-  ];
-  const ringsEl = document.getElementById('rings'), segs = document.getElementById('segs');
-  const R = 36, C = 2*Math.PI*R;
-  const ringBtns = CONTENT_SKILLS.map((k,i) => {
-    const b = document.createElement('button'); b.className = 'ring'; b.setAttribute('role','tab');
-    b.innerHTML = '<svg viewBox="0 0 84 84" aria-hidden="true"><circle class="trk" cx="42" cy="42" r="'+R+'"/><circle class="val" cx="42" cy="42" r="'+R+'" stroke-dasharray="'+C+'" stroke-dashoffset="'+(C*(1-k.lvl/100))+'"/><circle class="core" cx="42" cy="42" r="29"/><text class="ico" x="42" y="49" text-anchor="middle">'+k.ico+'</text></svg><span>'+k.name+'</span>';
-    b.addEventListener('click', () => show(i, true));
-    ringsEl.appendChild(b);
-    const s = document.createElement('i'); s.innerHTML = '<b></b>'; segs.appendChild(s);
-    return b;
-  });
-  const segBars = [...segs.querySelectorAll('b')];
-  const story = document.getElementById('story'), sBody = document.getElementById('storyBody');
-  let si = 0, sStart = performance.now(), paused = false; const DUR = 4500;
-  function show(i, user){
-    si = (i + CONTENT_SKILLS.length) % CONTENT_SKILLS.length; sStart = performance.now();
-    const k = CONTENT_SKILLS[si];
-    story.style.setProperty('--sg', k.g);
-    sBody.innerHTML = '<span class="k">Skill ' + (si+1) + ' of ' + CONTENT_SKILLS.length + '</span><h3>' + k.name + '</h3><p>' + k.note + '</p><span class="lvl">' + k.word + ' · ' + k.lvl + '%</span>';
-    story.classList.remove('swap'); void story.offsetWidth; story.classList.add('swap');
-    ringBtns.forEach((b,j) => b.setAttribute('aria-current', j === si));
-    segBars.forEach((b,j) => b.style.width = j < si ? '100%' : '0');
-    if(reduce) segBars[si].style.width = '100%';
-  }
-  document.getElementById('prev').addEventListener('click', () => show(si-1, true));
-  document.getElementById('next').addEventListener('click', () => show(si+1, true));
-  story.addEventListener('mouseenter', () => paused = true);
-  story.addEventListener('mouseleave', () => { paused = false; sStart = performance.now() - parseFloat(segBars[si].style.width||0)/100*DUR; });
-  show(0);
-  function storyLoop(now){
-    if(current === 'content' && !reduce && !paused){
-      const p = (now - sStart) / DUR;
-      if(p >= 1) show(si+1); else segBars[si].style.width = (p*100) + '%';
-    }
-    requestAnimationFrame(storyLoop);
-  }
-  requestAnimationFrame(storyLoop);
-  onEnter.content = () => {
-    if(reduce) return;
-    const vals = ringsEl.querySelectorAll('.val');
-    vals.forEach(v => { v.style.transition = 'none'; v.style.strokeDashoffset = C; });
-    void ringsEl.offsetWidth;
-    vals.forEach((v,i) => { v.style.transition = ''; setTimeout(() => v.style.strokeDashoffset = C*(1-CONTENT_SKILLS[i].lvl/100), 120 + i*90); });
-    show(0);
-  };
 
   /* ---------- DEV: terminal + skills ---------- */
   const DEV_SKILLS = [['JavaScript',75],['HTML / CSS',85],['Python',65],['MATLAB',80],['Image processing',75],['Computer graphics',60],['Git',70]];

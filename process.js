@@ -836,6 +836,9 @@
   if (!root) return;
   const camp = (id) => DATA.campaigns.find((c) => c.id === id);
   const img = (key) => DATA.img + ((DATA.files && DATA.files[key]) || key) + DATA.ext;
+  const PU = (k, id) => { const P = (window.CP_PURPOSE || {})[DATA.tab] || {}; return k === "strategy" ? P.strategy : (P[k] || {})[id]; };
+  const posBlk = (u, cls) => u ? `<div class="${cls}"><div><span>What it positions</span><p>${esc(u.pos)}</p></div><div><span>Why I chose it</span><p>${esc(u.why)}</p></div></div>` : "";
+  const cover = (c) => { const id = c.order[0], p = c.pieces[id]; return c.planned ? "" : c.img + ((c.files && c.files[p.poster]) || p.poster) + c.ext; };
   const CH = [["brief", "The brief"], ["strategy", "Strategy"], ["campaigns", "Campaigns"], ["calendar", "Calendar"], ["pieces", "The pieces"], ["results", "Results"]];
   const chip = (id) => { const p = DATA.pieces[id], c = camp(p.c); return `<button class="cp-chip" data-go="${id}" data-c="${c.id}" style="--c:${c.color}"><b>${esc(p.format.split(" · ")[1] || p.format)}</b>${esc(p.title)}</button>`; };
   const hd = (n, t, s) => `<header class="cp-h"><span class="cp-n">${String(n).padStart(2, "0")}</span><div><h3>${t}</h3><p>${s}</p></div></header>`;
@@ -895,6 +898,7 @@
             <p>${esc(p.concept)}</p>
             <div class="cp-label">Why it works</div><p>${esc(p.why)}</p>
             <ol class="cp-chain"><li><span>This piece</span>${esc(p.target)}</li><li><span>Its campaign</span>${esc(c.goal)}</li><li><span>The strategy</span>${esc(c.serves)}</li></ol>
+            ${posBlk(PU("pieces", id), "cp-pos cp-pos-s")}
           </section>
           ${p.shoot ? `<section class="cp-blk cp-shoot"><div class="cp-label">How it's shot</div>
             <div class="cp-shoot-g"><div class="cp-plan">${plan(p.shoot.kind, c.color, p.shoot)}</div>
@@ -933,10 +937,10 @@
     DATA = CASES[i];
     const total = DATA.order.length;
     root.innerHTML = `
+  <div class="cp-index wrap" role="tablist" aria-label="Case studies">${CASES.map((c, k) => `<button role="tab" data-case="${k}" aria-selected="${c === DATA}" class="cp-ix${c === DATA ? " on" : ""}${c.planned ? " plan" : ""}">${c.planned ? `<span class="cp-ix-plan">Strategy</span>` : `<img src="${cover(c)}" alt="" loading="lazy">`}<b>0${k + 1}</b><strong>${esc(c.tab)}</strong><em>${esc(c.planned ? "Launch plan" : c.order.length + (c.order.length > 1 ? " pieces" : " piece"))}</em></button>`).join("")}</div>
   <div class="cp-head wrap">
-    <div class="cp-eyebrow"><span>Case study</span><i></i><span>${esc(DATA.client)}</span><i></i><span>${esc(DATA.period)}</span></div>
-    <h2 class="cp-title">From a brief<br>to <em>the feed.</em></h2>
-    <div class="cp-cases" role="tablist">${CASES.map((c, k) => `<button role="tab" data-case="${k}" class="${c === DATA ? "on" : ""}"><span>0${k + 1}</span>${esc(c.tab)}</button>`).join("")}</div>
+    <div class="cp-eyebrow"><span>Case study 0${CASES.indexOf(DATA) + 1}</span><i></i><span>${esc(DATA.client)}</span><i></i><span>${esc(DATA.period)}</span></div>
+    <h2 class="cp-ctitle">${esc(DATA.tab)}</h2>
     <p class="cp-lead">${esc(DATA.lead)}</p>
   </div>
   <div class="cp-body wrap">
@@ -954,6 +958,7 @@
         <div class="cp-strat">
           <p class="cp-big">${esc(DATA.strategy.line[0])} <em>${esc(DATA.strategy.line[1])}</em></p>
           <p class="cp-why">${esc(DATA.strategy.why)}</p>
+          ${posBlk(PU("strategy"), "cp-pos")}
           <div class="cp-pillars">${DATA.strategy.pillars.map(([n, d], k) => `<div style="--c:${(DATA.campaigns[k] || DATA.campaigns[k % DATA.campaigns.length]).color}"><span>Pillar ${k + 1}</span><h4>${n}</h4><p>${d}</p></div>`).join("")}</div>
           <div class="cp-channels"><span class="cp-label">Where it lives</span>${DATA.strategy.channels.map((c) => `<i>${c}</i>`).join("")}</div>
         </div>
@@ -965,6 +970,7 @@
             <span class="cp-camp-n">0${k + 1} · ${c.tag}</span>
             <h4>${c.name}</h4>
             <p>${esc(c.goal)}</p>
+            ${posBlk(PU("campaigns", c.id), "cp-pos cp-pos-s")}
             <span class="cp-camp-k">Measured by · ${esc(c.job)}</span>
             <span class="cp-camp-w">${esc(c.when)} · ${ids.length} piece${ids.length > 1 ? "s" : ""}</span>
             <div class="cp-camp-p">${ids.map((id) => `<button data-go="${id}">${esc(DATA.pieces[id].title)} →</button>`).join("")}</div>
@@ -1017,7 +1023,7 @@
   }
   root.addEventListener("click", (e) => {
     const cs = e.target.closest("[data-case]");
-    if (cs) { mount(+cs.dataset.case); root.scrollIntoView({ behavior: "smooth", block: "start" }); return; }
+    if (cs) { mount(+cs.dataset.case); $(".cp-head", root).scrollIntoView({ behavior: "smooth", block: "start" }); return; }
     const go = e.target.closest("[data-go]");
     if (go) { const el = $("#cpp-" + go.dataset.go); if (el) { el.scrollIntoView({ behavior: "smooth", block: "start" }); el.classList.remove("cp-flash"); void el.offsetWidth; el.classList.add("cp-flash"); } }
   });
