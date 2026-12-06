@@ -472,7 +472,7 @@ h1,h2,h3{letter-spacing:-.035em}
 .fig-dot{position:absolute;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:#fff;box-shadow:0 0 0 6px rgba(59,107,255,.35),0 0 26px #3B6BFF}
 .fig-axis{position:absolute;left:0;right:0;bottom:48px;display:flex;justify-content:space-between;font:500 10px/1 var(--mono);letter-spacing:.12em;color:var(--muted);padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 .fig-bot{bottom:26px}
-@media (max-width:640px){.fig-labels span:not(.on){opacity:0}.fig-labels span{bottom:12px!important}.fig-graph,.fig-labels{height:46%}.fig-axis{display:none}}
+@media (max-width:640px){.fig-labels span.edge-r{translate:calc(-100% + 14px) 0}.fig-labels span.edge-l{translate:-14px 0}.fig-labels span:not(.on){opacity:0}.fig-labels span{bottom:12px!important}.fig-graph,.fig-labels{height:46%}.fig-axis{display:none}}
 
 /* Premiere-style Effect Controls readout */
 .readout{display:block;background:color-mix(in srgb,var(--bg) 55%,var(--surface));min-height:262px;border-top:1px solid var(--line)}
@@ -1337,7 +1337,7 @@ html.embed body::before{display:none}
           <span class="path">~/projects/smart-trunk</span>
           <h3>Smart Trunk <small>(FPGA, VHDL)</small></h3>
           <p class="case-one">A hands-free car trunk on the DE10-Lite FPGA board. Stand behind the unlocked car and the trunk opens by itself; walk away and it closes. Lock the car and it stays shut. Written in VHDL for Digital System Design.</p>
-          <div class="case-meta"><span>Team of five</span><span>CSEN 605 · Digital System Design · GUC</span><span>Private repo · code on request</span></div>
+          <div class="case-meta"><span>Team of five</span><span>CSEN 605 · Digital System Design · GUC</span><a href="https://github.com/Eyadzein32/smart-trunk-fpga" target="_blank" rel="noopener">Code ↗</a></div>
         </header>
         <div class="case-media">
           <div class="bf"><div class="bf-h"><i></i><i></i><i></i><span class="bf-url">DE10-Lite · live demo</span></div>
@@ -1767,7 +1767,7 @@ html.embed body::before{display:none}
   [180, 360, 540, 720].forEach(y => { const l = document.createElementNS(NS, 'line'); l.setAttribute('class', 'gl'); l.setAttribute('x1', 0); l.setAttribute('x2', 1600); l.setAttribute('y1', y); l.setAttribute('y2', y); l.setAttribute('vector-effect', 'non-scaling-stroke'); rGrid.appendChild(l); });
   const marks = CUTS.map(([c, name], i) => {
     const l = document.createElementNS(NS, 'line'); l.setAttribute('class', 'mk'); l.setAttribute('x1', c * 1600); l.setAttribute('x2', c * 1600); l.setAttribute('y1', 0); l.setAttribute('y2', 900); l.setAttribute('vector-effect', 'non-scaling-stroke'); rGrid.appendChild(l);
-    const tag = document.createElement('span'); tag.textContent = name; tag.style.left = (c * 100) + '%'; tag.style.bottom = (i % 2 ? 46 : 12) + 'px'; figLabels.appendChild(tag);
+    const tag = document.createElement('span'); tag.textContent = name; tag.style.left = (c * 100) + '%'; if (c > 0.75) tag.classList.add('edge-r'); else if (c < 0.15) tag.classList.add('edge-l'); tag.style.bottom = (i % 2 ? 46 : 12) + 'px'; figLabels.appendChild(tag);
     return {c, l, tag};
   });
   let figQueued = false;

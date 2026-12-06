@@ -1371,7 +1371,68 @@ addEventListener('keydown', e => { if (e.key === 'Escape' && !pop.hidden) { pop.
 // ---------- camera poses ----------
 const tmpV = new THREE.Vector3();
 const pose = { pos: new THREE.Vector3(), tgt: new THREE.Vector3() };
+
+// ---------- phone only: fill the empty wall, ceiling and floor that a tall screen shows ----------
+const phoneExtras = new THREE.Group(); phoneExtras.visible = false; scene.add(phoneExtras);
+{
+  const G = phoneExtras, P = (geo, mat, x, y, z) => add(geo, mat, x, y, z, G);
+  // ceiling with a blue cove strip and two pendant lamps
+  const ceil = P(new THREE.PlaneGeometry(7.0, 6.2), M(0x161a26, 0.95), 0.1, 3.3, 2.2); ceil.rotation.x = Math.PI / 2;
+  P(new THREE.BoxGeometry(6.8, 0.03, 0.05), E(0x3b6bff, 1.4), 0.1, 3.26, -0.8);
+  [[-0.9, 0.7], [1.9, 0.9]].forEach(([x, z]) => {
+    P(new THREE.CylinderGeometry(0.006, 0.006, 0.55, 6), M(0x111111), x, 3.02, z);
+    const shade = P(new THREE.ConeGeometry(0.2, 0.22, 24, 1, true), M(0x20242e, 0.5, 0.3, { side: THREE.DoubleSide }), x, 2.66, z);
+    P(new THREE.SphereGeometry(0.055, 12, 8), E(0xffd9a0, 2.2), x, 2.58, z);
+    shade.rotation.x = Math.PI;
+  });
+  // neon sign on the back wall
+  const n = canvasTex(1024, 192);
+  n.ctx.font = '700 96px system-ui, sans-serif'; n.ctx.textAlign = 'center'; n.ctx.textBaseline = 'middle';
+  n.ctx.shadowColor = '#5b8cff'; n.ctx.shadowBlur = 28; n.ctx.fillStyle = '#cfe0ff';
+  n.ctx.fillText('CUT · CREATE · CODE', 512, 100); n.t.needsUpdate = true;
+  P(new THREE.PlaneGeometry(2.5, 0.47), new THREE.MeshBasicMaterial({ map: n.t, transparent: true, toneMapped: false, depthWrite: false }), 0.35, 2.78, -0.84);
+  // two framed posters
+  const poster = (x, y, w, h, top, bot, title, sub) => {
+    const c = canvasTex(256, Math.round(256 * h / w));
+    const g = c.ctx.createLinearGradient(0, 0, 0, c.c.height); g.addColorStop(0, top); g.addColorStop(1, bot);
+    c.ctx.fillStyle = g; c.ctx.fillRect(0, 0, 256, c.c.height);
+    c.ctx.fillStyle = 'rgba(255,255,255,.9)'; c.ctx.font = '800 34px system-ui, sans-serif'; c.ctx.fillText(title, 18, c.c.height - 54);
+    c.ctx.font = '500 16px monospace'; c.ctx.fillStyle = 'rgba(255,255,255,.65)'; c.ctx.fillText(sub, 18, c.c.height - 24);
+    c.ctx.beginPath(); c.ctx.arc(170, 90, 46, 0, Math.PI * 2); c.ctx.fillStyle = 'rgba(255,255,255,.18)'; c.ctx.fill(); c.t.needsUpdate = true;
+    P(new THREE.BoxGeometry(w + 0.06, h + 0.06, 0.03), M(0x0d0f14, 0.5), x, y, -0.84);
+    P(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ map: c.t, toneMapped: false }), x, y, -0.82).material.color.setScalar(0.8);
+  };
+  poster(-2.45, 2.55, 0.62, 0.86, '#2f5bea', '#0b1a44', 'FRAME 01', 'cut on the beat');
+  poster(2.95, 2.5, 0.56, 0.78, '#e2703a', '#3a1208', 'ROLL', 'scene 24 · take 3');
+  // vinyl records on the left wall
+  [0.35, 0.95, 1.55].forEach((z, i) => {
+    const r = P(new THREE.CylinderGeometry(0.19, 0.19, 0.012, 32), M(0x0b0b0e, 0.3, 0.2), -3.37, 2.45, z); r.rotation.z = Math.PI / 2;
+    const l = P(new THREE.CylinderGeometry(0.06, 0.06, 0.014, 24), M([0xe2403a, 0xd8b677, 0x5b8cff][i], 0.6), -3.36, 2.45, z); l.rotation.z = Math.PI / 2;
+  });
+  // the front of the room: coffee table, cushions, an amp, a plant and a skateboard
+  P(RB(1.1, 0.06, 0.55, 0.02), M(0x2a1f17, 0.6), 0.45, 0.36, 3.25);
+  [[-0.05, 3.05], [0.95, 3.05], [-0.05, 3.45], [0.95, 3.45]].forEach(([x, z]) => P(new THREE.CylinderGeometry(0.025, 0.025, 0.33, 8), M(0x111111), x, 0.165, z));
+  P(RB(0.36, 0.02, 0.25, 0.01), M(0x9aa6c2, 0.3, 0.6), 0.25, 0.4, 3.25);                     // laptop base
+  const lid = P(RB(0.36, 0.24, 0.015, 0.01), M(0x9aa6c2, 0.3, 0.6), 0.25, 0.52, 3.13); lid.rotation.x = -0.25;
+  P(new THREE.PlaneGeometry(0.32, 0.2), E(0x3b6bff, 0.7), 0.25, 0.52, 3.14).rotation.x = -0.25;
+  P(new THREE.CylinderGeometry(0.04, 0.035, 0.09, 16), M(0xece6da, 0.5), 0.72, 0.435, 3.3);    // mug
+  P(RB(0.16, 0.04, 0.1, 0.02), M(0x1b1e26, 0.5), 0.6, 0.41, 3.15);                            // controller
+  const cushion = (x, z, c) => P(RB(0.55, 0.16, 0.55, 0.08, 4), M(c, 0.95), x, 0.08, z);
+  cushion(-0.7, 3.6, 0x3b4a7a); cushion(1.65, 3.55, 0x7a3b2a);
+  P(RB(0.42, 0.5, 0.28, 0.03), M(0x15161a, 0.7), -2.55, 0.25, 3.05);                          // guitar amp
+  P(new THREE.PlaneGeometry(0.34, 0.3), M(0x2b2d33, 0.95), -2.55, 0.27, 3.195);
+  P(RB(0.36, 0.05, 0.02, 0.01), M(0xd8b677, 0.4, 0.6), -2.55, 0.46, 3.195);
+  const pot = P(new THREE.CylinderGeometry(0.18, 0.14, 0.32, 20), M(0xece6da, 0.7), 2.95, 0.16, 3.25);
+  for (let i = 0; i < 9; i++) { const lf = P(new THREE.ConeGeometry(0.06, 0.55, 6), M(0x2f7a46, 0.8), 2.95 + Math.cos(i * 0.7) * 0.09, 0.55, 3.25 + Math.sin(i * 0.7) * 0.09); lf.rotation.set(Math.sin(i * 0.7) * 0.5, 0, -Math.cos(i * 0.7) * 0.5); }
+  const deck = P(RB(0.8, 0.02, 0.22, 0.01), M(0x101820, 0.6), -0.3, 0.07, 4.15); deck.rotation.y = 0.35;
+  [[-0.58, 0.07], [-0.02, -0.12]].forEach(([dx, dz]) => P(new THREE.CylinderGeometry(0.03, 0.03, 0.03, 12), M(0xe2403a, 0.5), -0.3 + dx, 0.03, 4.15 + dz).rotation.x = Math.PI / 2);
+  // a warm light so the front of the room reads
+  const fl = new THREE.PointLight(0xffc690, 2.2, 6, 1.6); fl.position.set(0.4, 2.4, 3.1); G.add(fl);
+}
 const ORB0 = { yaw: 0, pitch: 0, zoom: 1 }, orb = { ...ORB0 }, orbT = { ...ORB0 };
+window.__roomOrb = orbT;   // lets the phone view be checked from the console
+const isPhoneView = () => camera.aspect < 0.8 && !camFocus;
+const ZMIN = () => isPhoneView() ? 0.14 : 0.45, ZMAX = () => isPhoneView() ? 1 : 1.3, YAW = () => isPhoneView() ? 1.5 : 0.8;
 const sph = new THREE.Spherical();
 let camFocus = null;   // when he sits somewhere else, the camera orbits around him there
 const FOCUS = {
@@ -1394,6 +1455,17 @@ function homePose(o = orb) {
   const d = Math.max(1.5 / tanH, halfW / (tanH * aspect), 2.3) * o.zoom;
   sph.setFromVector3(new THREE.Vector3(-0.2, 0.42, 1).normalize());
   sph.theta += o.yaw; sph.phi = THREE.MathUtils.clamp(sph.phi - o.pitch, 0.75, 1.5);
+  if (phone) {
+    // zoomed in on a phone: the aim slides toward what you turn to (armchair and shelf one way, bean bag the other)
+    const zin = THREE.MathUtils.clamp((1 - o.zoom) / 0.8, 0, 1), f = THREE.MathUtils.clamp(o.yaw / 1.5, -1, 1);
+    tgt.x += (f < 0 ? -f * 2.1 : -f * 2.7) * zin;
+    tgt.z += Math.abs(f) * 1.6 * zin;
+    tgt.y -= 0.5 * zin;
+    sph.theta -= o.yaw * (0.65 - 0.65 * zin);   // turn less while the whole room is in view, fully when close
+    const pos = tgt.clone().add(new THREE.Vector3().setFromSpherical(sph).multiplyScalar(d));
+    pos.x = THREE.MathUtils.clamp(pos.x, -3.25, 3.45); pos.y = Math.max(pos.y, 0.45);
+    return { pos, tgt };
+  }
   const pos = tgt.clone().add(new THREE.Vector3().setFromSpherical(sph).multiplyScalar(d));
   pos.x = THREE.MathUtils.clamp(pos.x, -2.95, 3.15); pos.y = Math.max(pos.y, 0.6);   // stay inside the walls
   return { pos, tgt };
@@ -1668,10 +1740,10 @@ canvas.addEventListener('pointerdown', e => { ptrs.set(e.pointerId, { x: e.clien
 addEventListener('pointermove', e => {
   const p = ptrs.get(e.pointerId); if (!p || fly || view) return;
   const dx = e.clientX - p.x, dy = e.clientY - p.y; p.x = e.clientX; p.y = e.clientY;
-  if (ptrs.size === 2) { const [a, b] = [...ptrs.values()]; orbT.zoom = THREE.MathUtils.clamp(zoom0 * pinch0 / Math.max(20, Math.hypot(a.x - b.x, a.y - b.y)), 0.45, 1.3); dragged = 99; return; }
+  if (ptrs.size === 2) { const [a, b] = [...ptrs.values()]; orbT.zoom = THREE.MathUtils.clamp(zoom0 * pinch0 / Math.max(20, Math.hypot(a.x - b.x, a.y - b.y)), ZMIN(), ZMAX()); dragged = 99; return; }
   dragged += Math.abs(dx) + Math.abs(dy);
   if (dragged < 5) return;
-  orbT.yaw = THREE.MathUtils.clamp(orbT.yaw - dx * 0.005, -0.8, 0.8);
+  orbT.yaw = THREE.MathUtils.clamp(orbT.yaw - dx * (isPhoneView() ? 0.007 : 0.005), -YAW(), YAW());
   orbT.pitch = THREE.MathUtils.clamp(orbT.pitch + dy * 0.004, -0.3, 0.4);
   section.classList.add('dragging');
 });
@@ -1680,7 +1752,7 @@ addEventListener('pointerup', endPtr); addEventListener('pointercancel', endPtr)
 canvas.addEventListener('wheel', e => {
   if (fly || view || root.dataset.mode !== 'home') return;
   e.preventDefault();
-  orbT.zoom = THREE.MathUtils.clamp(orbT.zoom * Math.exp(e.deltaY * 0.0012), 0.45, 1.3);
+  orbT.zoom = THREE.MathUtils.clamp(orbT.zoom * Math.exp(e.deltaY * 0.0012), ZMIN(), ZMAX());
 }, { passive: false });
 const resetBtn = document.createElement('button');
 resetBtn.type = 'button'; resetBtn.className = 'room-reset'; resetBtn.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Full room';
@@ -1707,6 +1779,7 @@ function resize() {
   if (!w || !h) return;
   renderer.setSize(w, h, false);
   camera.aspect = w / h;
+  phoneExtras.visible = camera.aspect < 0.8;
   baseFov = camera.aspect < 0.8 ? 52 : 38; camera.fov = view && view.type === 'shelf' ? SHELF_FOV : baseFov;
   camera.updateProjectionMatrix();
   setupComposer(w, h);
