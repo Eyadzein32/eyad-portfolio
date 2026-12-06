@@ -128,6 +128,7 @@ section.block{padding-block:clamp(48px,7vw,88px)}
 .before{clip-path:inset(0 calc(100% - var(--x)) 0 0)}
 .before .scene{filter:grayscale(.85) contrast(.7) brightness(1.15)}
 .before .ttl{display:none}
+.ba-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;user-select:none;pointer-events:none}
 .ba .tag{position:absolute;top:12px;z-index:2;font:700 11px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;background:rgba(0,0,0,.55);color:#fff;padding:7px 9px;border-radius:4px}
 .ba .tag.l{left:12px}.ba .tag.r{right:12px}
 .handle{position:absolute;top:0;bottom:0;left:var(--x);width:2px;background:#fff;z-index:2;pointer-events:none;transform:translateX(-1px)}
@@ -483,6 +484,14 @@ h1,h2,h3{letter-spacing:-.035em}
 @media (max-width:640px){.ec-tabs span:not(.on){display:none}}
 .readout .ec-clip{border-bottom:1px solid var(--line);transform-origin:top;animation:ecIn .5s cubic-bezier(.2,.7,.2,1) both}
 .readout .ec-clip:nth-of-type(3){animation-delay:.09s}
+.readout .ec-static{animation:none;transition:background .4s,opacity .4s;opacity:.55}
+.readout .ec-static.on{opacity:1;background:color-mix(in srgb,var(--accent) 10%,transparent)}
+.readout .ec-static .ec-title{background:none}
+.readout .ec-static.on .ec-title .fx{background:#4A9BFF}
+.readout .ec-sub{min-height:30px;padding-top:2px;padding-bottom:8px}
+.ec-lvl{position:absolute;left:0;top:7px;bottom:7px;border-radius:3px;background:color-mix(in srgb,#4A9BFF 35%,transparent);transition:background .4s}
+.ec-static.on .ec-lvl{background:#4A9BFF}
+.ec-lane .ec-v{position:absolute;right:6px;top:50%;transform:translateY(-50%);border:0;padding:0}
 @keyframes ecIn{from{opacity:0;clip-path:inset(0 0 100% 0);transform:translateY(-6px)}to{opacity:1;clip-path:inset(0 0 0 0);transform:none}}
 .readout .ec-row{display:grid;grid-template-columns:minmax(0,220px) 84px minmax(0,1fr);align-items:center;gap:14px;padding:7px 16px;min-height:38px}
 .readout .ec-row + .ec-row{border-top:1px solid color-mix(in srgb,var(--line) 60%,transparent)}
@@ -1035,13 +1044,13 @@ html.embed body::before{display:none}
     <div class="v-work">
       <div style="display:grid;gap:18px">
         <div class="eyebrow">What an edit adds</div>
-        <h2 class="big">Drag to see the edit.</h2>
-        <p class="lead">Raw footage on one side, final grade and titles on the other. Every video gets the same treatment: color, pacing, captions and sound.</p>
+        <h2 class="big">Drag to see the grade.</h2>
+        <p class="lead">A real frame from one of my Sumou Boulevard interviews: the raw camera file on the left, my colour grade on the right. Deeper reds, more contrast, and a background that falls away so the face leads.</p>
       </div>
       <div class="ba" id="ba">
-        <div class="scene-wrap after" style="position:absolute;inset:0"><div class="scene"><div class="sun"></div><div class="subj"></div><div class="ttl">New drop.<br>Out now</div></div></div>
-        <div class="scene-wrap before" style="position:absolute;inset:0"><div class="scene"><div class="sun"></div><div class="subj"></div><div class="ttl"></div></div></div>
-        <span class="tag l">Before</span><span class="tag r">After</span>
+        <div class="scene-wrap after" style="position:absolute;inset:0"><img class="ba-img" src="projects/grade/graded.jpg" alt="The same frame after my colour grade" loading="lazy" draggable="false"></div>
+        <div class="scene-wrap before" style="position:absolute;inset:0"><img class="ba-img" src="projects/grade/raw.jpg" alt="Raw camera frame from a Sumou Boulevard interview, before grading" loading="lazy" draggable="false"></div>
+        <span class="tag l">Raw</span><span class="tag r">Graded</span>
         <div class="handle"></div>
         <input type="range" min="0" max="100" value="50" id="baRange" aria-label="Before and after comparison">
       </div>
@@ -1490,7 +1499,15 @@ html.embed body::before{display:none}
   clips.forEach(c => { c.style.font = ''; });
   const ph = document.getElementById('ph'), readout = document.getElementById('readout');
   const tlTc = document.getElementById('tlTc'), heroTc = document.getElementById('heroTc');
-  const LOOP = 20000; let pos = .2, tStart = performance.now() - pos*LOOP, lastKey = '';
+  const LOOP = 20000; let pos = .2, tStart = performance.now() - pos*LOOP, lastKey = null;
+  // Effect Controls: every skill listed once; the clips under the playhead just light up.
+  const TR = ['V2', 'V1', 'A1'];
+  readout.innerHTML = '<div class="ec-head"><span class="ec-tabs"><span class="on">Effect Controls</span><span>Lumetri Color</span><span>Audio Clip Mixer</span></span><span id="ecCount"></span></div>' +
+    VIDEO_SKILLS.map(a => '<div class="ec-clip ec-static">' +
+      '<div class="ec-row ec-title"><span class="ec-k"><i class="fx">fx</i><b>' + a.name + '</b></span><span class="ec-trk">' + TR[a.t] + '</span><span class="ec-lane"><span class="ec-lvl" style="width:' + a.lvl + '%"></span><span class="ec-v">' + a.lvl + ' %</span></span></div>' +
+      '<div class="ec-row ec-sub"><span class="ec-k"><i class="sw off"></i>Notes</span><span class="ec-note">' + a.note + '</span></div>' +
+    '</div>').join('');
+  const ecClips = [...readout.querySelectorAll('.ec-clip')], ecCount = document.getElementById('ecCount');
   const fmt = ms => { const f = Math.floor(ms/40)%25, s = Math.floor(ms/1000); const p = n => String(n).padStart(2,'0'); return '00:' + p(Math.floor(s/60)%60) + ':' + p(s%60) + ':' + p(f); };
   function render(){
     ph.style.left = (pos*100) + '%';
@@ -1500,23 +1517,9 @@ html.embed body::before{display:none}
     const key = active.map(a => a.name).join('|');
     if(key !== lastKey){
       lastKey = key;
-      const TR = ['V2', 'V1', 'A1'];
-      readout.innerHTML = '<div class="ec-head"><span class="ec-tabs"><span class="on">Effect Controls</span><span>Lumetri Color</span><span>Audio Clip Mixer</span></span><span>' + (active.length ? active.length + (active.length > 1 ? ' clips' : ' clip') + ' under playhead' : 'No clip under playhead') + '</span></div>' +
-        (active.length ? active.map(a => {
-          const aud = a.t === 2, lv = (18 - a.lvl * .16).toFixed(1), ph = '<i class="ec-ph" data-s="' + a.s + '" data-l="' + a.l + '"></i>';
-          return '<div class="ec-clip">' +
-            '<div class="ec-row ec-title"><span class="ec-k"><i class="tw">▸</i><i class="fx">fx</i><b>' + a.name + '</b></span><span class="ec-trk">' + TR[a.t] + '</span><span class="ec-lane"><span class="ec-cb' + (aud ? ' aud' : '') + '">' + a.name + '</span>' + (aud ? '<span class="vu">' + '<i></i>'.repeat(10) + '</span>' : '') + ph + '</span></div>' +
-            '<div class="ec-row"><span class="ec-k"><i class="sw"></i>Skill level</span><span class="ec-v" data-to="' + a.lvl + '">0.0 %</span><span class="ec-lane"><svg viewBox="0 0 100 20" preserveAspectRatio="none"><polyline points="0,18 30,' + lv + ' 100,' + lv + '"/></svg><i class="kf" style="left:0%"></i><i class="kf kf2" style="left:30%"></i>' + ph + '</span></div>' +
-            '<div class="ec-row"><span class="ec-k"><i class="sw off"></i>Notes</span><span class="ec-note">' + a.note + '</span></div>' +
-          '</div>';
-        }).join('') : '<div class="ec-empty">Gap in the sequence. Click any clip on the timeline to load it here.</div>');
-      readout.querySelectorAll('.ec-v').forEach(el => {
-        const to = +el.dataset.to, t0 = performance.now();
-        if(reduce){ el.textContent = to.toFixed(1) + ' %'; return; }
-        (function step(now){ const k = Math.min(1, (now - t0) / 800), e = 1 - Math.pow(1 - k, 3); el.textContent = (to * e).toFixed(1) + ' %'; if(k < 1) requestAnimationFrame(step); })(t0);
-      });
+      ecClips.forEach((el, i) => el.classList.toggle('on', active.includes(VIDEO_SKILLS[i])));
+      ecCount.textContent = active.length ? active.length + (active.length > 1 ? ' clips' : ' clip') + ' under playhead' : 'Playhead in a gap';
     }
-    readout.querySelectorAll('.ec-ph').forEach(p => { p.style.left = Math.max(0, Math.min(100, (x - +p.dataset.s) / +p.dataset.l * 100)) + '%'; });
   }
   render();
   const t0 = performance.now();
@@ -1546,7 +1549,8 @@ html.embed body::before{display:none}
     {key:'podcast', name:'Podcast', v:false, blurb:'Teasers and clips cut from long conversations.'},
     {key:'ai', name:'AI Creations', v:false, blurb:'Videos built with AI-generated visuals, edited like any other film.'},
     {key:'brands', name:'Brand campaigns', v:true, blurb:'Full campaigns I shot and edited for brands: launches, testimonial series, athlete films and education series. Each one has a full case study in Content mode.'},
-    {key:'promo', name:'Promos', v:false, blurb:'Product promos with motion graphics and voice-over.'}
+    {key:'promo', name:'Promos', v:false, blurb:'Product promos with motion graphics and voice-over.'},
+    {key:'mine', name:'My content', v:true, blurb:'My own channel, @eyadzein32: tech explainers, gear reels and sponsored work, planned, shot and edited by me.'}
   ];
   const D = 'drive:';
   const WORK = [
@@ -1624,6 +1628,12 @@ html.embed body::before{display:none}
     {c:'brands', tags:['Sumou Boulevard'], t:'Sumou interview 05', src:'mp4:projects/sumou/iv5.mp4', poster:'projects/sumou/iv5.jpg'},
     {c:'brands', tags:['Sumou Boulevard'], t:'Sumou interview 06', src:'mp4:projects/sumou/iv6.mp4', poster:'projects/sumou/iv6.jpg'},
     {c:'brands', tags:['Sumou Boulevard'], t:'Sumou interview 07', src:'mp4:projects/sumou/iv7.mp4', poster:'projects/sumou/iv7.jpg'},
+    {c:'mine', tags:['Tech explainers'], t:'Tech explainer 1', src:'mp4:projects/mine/np1.mp4', poster:'projects/mine/np1.jpg'},
+    {c:'mine', tags:['Tech explainers'], t:'Tech explainer 2', src:'mp4:projects/mine/np2.mp4', poster:'projects/mine/np2.jpg'},
+    {c:'mine', tags:['Tech explainers'], t:'Tech explainer 3', src:'mp4:projects/mine/np3.mp4', poster:'projects/mine/np3.jpg'},
+    {c:'mine', tags:['Tech explainers'], t:'Tech explainer 4', src:'mp4:projects/mine/np4.mp4', poster:'projects/mine/np4.jpg'},
+    {c:'mine', tags:['Gear'], t:'The new camera', src:'mp4:projects/mine/np5.mp4', poster:'projects/mine/np5.jpg'},
+    {c:'mine', tags:['Sponsored'], t:'ADCB', src:'mp4:projects/mine/np6.mp4', poster:'projects/mine/np6.jpg'},
     {c:'promo', tags:['Motion graphics'], t:'Darsify promo', src:'mp4:projects/reels/darsify.mp4', poster:'projects/reels/darsify.jpg'}
   ];
   document.getElementById('vidCount').dataset.to = WORK.length;
