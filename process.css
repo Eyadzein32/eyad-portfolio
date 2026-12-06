@@ -357,3 +357,33 @@
 .cp-pos-s span{color:var(--pc,var(--c,var(--gold)));font-size:10px}
 .cp-pos-s p{font-size:14px}
 @media (max-width:760px){.cp-pos{grid-template-columns:1fr}}
+
+/* Collapsible piece sections (closed by default on phones) */
+.cp-acc>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.cp-acc>summary::-webkit-details-marker{display:none}
+.cp-acc>summary::after{content:"+";font:400 20px/1 var(--body);color:var(--muted);transition:transform .25s}
+.cp-acc[open]>summary::after{transform:rotate(45deg)}
+.cp-acc:not([open])>summary{margin-bottom:0}
+
+/* ===== Phone polish ===== */
+@media (max-width:640px){
+  /* a launch week as a list of the days that matter, not 7 squeezed columns */
+  .cp-week{grid-template-columns:1fr;gap:8px}
+  .cp-wday{min-height:0;grid-template-columns:52px minmax(0,1fr);align-items:start;column-gap:12px;padding:12px}
+  .cp-wday>span,.cp-wday>b{grid-column:1}
+  .cp-wday>b{font-size:26px;margin:0}
+  .cp-wday>.cp-chip,.cp-wday>.cp-story{grid-column:2;grid-row:span 2}
+  .cp-wday:not(.has):not(:has(.cp-story)){display:none}
+  .cp-more .cp-chip{min-width:0;flex:1 1 140px}
+  /* readable labels */
+  .cp-label,.cp-pos span,.cp-pos-s span,.cp-kpis span,.cp-ix em,.cp-wday>span{font-size:11px}
+  .cp-acc>summary{min-height:28px}
+  .cp-blk{padding:18px}
+  .cp-pp{padding:18px 14px}
+  /* bigger tap targets */
+  .cp-ig-a{width:40px;height:40px}
+  .cp-chip,.cp-camp-p button{min-height:40px}
+  .cp-rail a{min-height:40px}
+  .cp-live{min-height:46px;display:flex;align-items:center;justify-content:center}
+}
+@media (max-width:640px){.cp-acc>summary{min-height:44px;margin:-10px 0 -10px}.cp-acc[open]>summary{margin-bottom:4px}}

@@ -906,6 +906,35 @@ html.embed body::before{display:none}
   *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
   html{scroll-behavior:auto}
 }
+
+/* ===== Phone polish ===== */
+.grid-more{display:none}
+.panel .p-info em{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+@media (max-width:640px){
+  .modes button{min-height:40px}
+  .cat-tabs button,.chips button{min-height:40px;padding:11px 16px}
+  .shots-tabs button{padding:12px 14px;font-size:13px}
+  .btn{min-height:46px}
+  .rhot{width:40px;height:40px;margin:-20px 0 0 -20px}
+  .room-doors{gap:2px;padding:4px}
+  .room-doors a{padding:11px 12px;font-size:13px;gap:6px}
+  .hero2 .fx{opacity:.45}
+  .hero2-in{padding-block:96px 64px}
+  .chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:-16px;padding:2px 16px 6px;scroll-padding-inline:16px;-webkit-mask:linear-gradient(90deg,transparent,#000 16px calc(100% - 24px),transparent);mask:linear-gradient(90deg,transparent,#000 16px calc(100% - 24px),transparent)}
+  .chips::-webkit-scrollbar{display:none}
+  .chips button{flex:0 0 auto}
+  .grid3d.vert{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .grid-more{display:flex;justify-content:center;margin-top:18px}
+  .grid-more button{appearance:none;border:1px solid var(--line);background:var(--surface);color:var(--fg);font:600 15px/1 var(--body);padding:15px 22px;border-radius:999px;cursor:pointer;width:100%}
+  .vc .tg{max-width:calc(100% - 20px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .fig{height:170vh}
+  .readout .ec-static:not(.on) .ec-sub{display:none}
+  .readout{min-height:0}
+  .cv-sub{font-size:11px!important}
+  .rtag{padding:11px 14px;font-size:12px}
+  .cv-contact{gap:2px 16px;font-size:1.1em}
+  .cv-contact a{display:inline-flex;align-items:center;min-height:36px}
+}
 </style>
 <link rel="stylesheet" href="journal.css">
 <link rel="stylesheet" href="process.css">
@@ -1799,8 +1828,20 @@ html.embed body::before{display:none}
     const c = CATS[cur], items = WORK.filter(w => w.c === c.key && (tag === 'All' || w.tags.includes(tag)));
     grid.classList.toggle('vert', !!c.v);
     grid.innerHTML = '';
-    items.forEach((it, i) => grid.appendChild(card(it, i, c.v)));
-    bindTilt(grid.querySelectorAll('.tilt'));
+    // On phones, show 12 at a time with a "Show more" button instead of the whole list.
+    const step = matchMedia('(max-width: 640px)').matches ? 12 : items.length;
+    let shown = 0;
+    const more = document.getElementById('gridMore') || (() => { const d = document.createElement('div'); d.className = 'grid-more'; d.id = 'gridMore'; d.innerHTML = '<button type="button"></button>'; grid.after(d); return d; })();
+    const add = () => {
+      items.slice(shown, shown + step).forEach((it, i) => grid.appendChild(card(it, i, c.v)));
+      shown = Math.min(items.length, shown + step);
+      bindTilt(grid.querySelectorAll('.tilt'));
+      const left = items.length - shown;
+      more.hidden = left <= 0;
+      more.firstChild.textContent = 'Show more · ' + left + ' left';
+    };
+    more.firstChild.onclick = add;
+    add();
   }
   function setCat(i){
     if(i === cur) return;

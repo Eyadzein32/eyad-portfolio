@@ -839,6 +839,8 @@
   const PU = (k, id) => { const P = (window.CP_PURPOSE || {})[DATA.tab] || {}; return k === "strategy" ? P.strategy : (P[k] || {})[id]; };
   const posBlk = (u, cls) => u ? `<div class="${cls}"><div><span>What it positions</span><p>${esc(u.pos)}</p></div><div><span>Why I chose it</span><p>${esc(u.why)}</p></div></div>` : "";
   const cover = (c) => { const id = c.order[0], p = c.pieces[id]; return c.planned ? "" : c.img + ((c.files && c.files[p.poster]) || p.poster) + c.ext; };
+  const PHONE = () => matchMedia("(max-width: 640px)").matches;
+  let ACC = " open";
   const CH = [["brief", "The brief"], ["strategy", "Strategy"], ["campaigns", "Campaigns"], ["calendar", "Calendar"], ["pieces", "The pieces"], ["results", "Results"]];
   const chip = (id) => { const p = DATA.pieces[id], c = camp(p.c); return `<button class="cp-chip" data-go="${id}" data-c="${c.id}" style="--c:${c.color}"><b>${esc(p.format.split(" · ")[1] || p.format)}</b>${esc(p.title)}</button>`; };
   const hd = (n, t, s) => `<header class="cp-h"><span class="cp-n">${String(n).padStart(2, "0")}</span><div><h3>${t}</h3><p>${s}</p></div></header>`;
@@ -900,21 +902,21 @@
             <ol class="cp-chain"><li><span>This piece</span>${esc(p.target)}</li><li><span>Its campaign</span>${esc(c.goal)}</li><li><span>The strategy</span>${esc(c.serves)}</li></ol>
             ${posBlk(PU("pieces", id), "cp-pos cp-pos-s")}
           </section>
-          ${p.shoot ? `<section class="cp-blk cp-shoot"><div class="cp-label">How it's shot</div>
+          ${p.shoot ? `<details class="cp-blk cp-shoot cp-acc"${ACC}><summary class="cp-label">How it's shot</summary>
             <div class="cp-shoot-g"><div class="cp-plan">${plan(p.shoot.kind, c.color, p.shoot)}</div>
             <dl>${p.shoot.rows.map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl></div>
-          </section>` : ""}
-          ${p.script ? `<section class="cp-blk"><div class="cp-label">Script</div>
+          </details>` : ""}
+          ${p.script ? `<details class="cp-blk cp-acc"${ACC}><summary class="cp-label">Script</summary>
             <div class="cp-sheet">
               <div class="cp-row cp-row-h"><span>${p.cols[0]}</span><span>${p.cols[1]}</span><span>${p.cols[2]}</span></div>
               ${p.script.map(([t, a, b]) => `<div class="cp-row"><span>${esc(t)}</span><span${p.rtl ? ' dir="rtl" lang="ar"' : ""}>${esc(a)}</span><span>${esc(b)}</span></div>`).join("")}
             </div>
-          </section>` : ""}
-          ${p.frames ? `<section class="cp-blk"><div class="cp-label">Look & feel</div>
+          </details>` : ""}
+          ${p.frames ? `<details class="cp-blk cp-acc"${ACC}><summary class="cp-label">Look & feel</summary>
             <div class="cp-strip">${p.frames.map(([src, cap]) => `<figure><img src="${img(src)}" alt="${esc(cap)}" loading="lazy"><figcaption>${esc(cap)}</figcaption></figure>`).join("")}</div>
             <div class="cp-look"><div class="cp-pal">${p.palette.map((h) => `<i style="background:${h}" title="${h}"></i>`).join("")}</div><div class="cp-words">${p.mood.map((w) => `<em>${esc(w)}</em>`).join("")}</div></div>
             ${p.refs && p.refs.length ? `<div class="cp-refs"><span class="cp-label">References</span>${p.refs.map((l) => `<a href="${l.u}" target="_blank" rel="noopener">${esc(l.t)} ↗</a>`).join("")}</div>` : ""}
-          </section>` : ""}
+          </details>` : ""}
         </div>
       </div>
     </article>`;
@@ -935,6 +937,7 @@
 
   function mount(i) {
     DATA = CASES[i];
+    ACC = PHONE() ? "" : " open";
     const total = DATA.order.length;
     root.innerHTML = `
   <div class="cp-index wrap" role="tablist" aria-label="Case studies">${CASES.map((c, k) => `<button role="tab" data-case="${k}" aria-selected="${c === DATA}" class="cp-ix${c === DATA ? " on" : ""}${c.planned ? " plan" : ""}">${c.planned ? `<span class="cp-ix-plan">Strategy</span>` : `<img src="${cover(c)}" alt="" loading="lazy">`}<b>0${k + 1}</b><strong>${esc(c.tab)}</strong><em>${esc(c.planned ? "Launch plan" : c.order.length + (c.order.length > 1 ? " pieces" : " piece"))}</em></button>`).join("")}</div>
