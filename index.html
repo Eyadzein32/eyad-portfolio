@@ -915,7 +915,10 @@ html.embed body::before{display:none}
   .cat-tabs button,.chips button{min-height:40px;padding:11px 16px}
   .shots-tabs button{padding:12px 14px;font-size:13px}
   .btn{min-height:46px}
-  .rhot{width:40px;height:40px;margin:-20px 0 0 -20px}
+  .rhot{width:40px;height:40px;margin:-20px 0 0 -20px;border:8px solid transparent;background-clip:padding-box;background-color:rgba(156,192,255,.3)}
+  .rhot::before{width:8px;height:8px;box-shadow:0 0 8px #9CC0FF}
+  .rhot::after{animation:none;opacity:.75}
+  .rhot span{left:30px}
   .room-doors{gap:2px;padding:4px}
   .room-doors a{padding:11px 12px;font-size:13px;gap:6px}
   .hero2 .fx{opacity:.45}
@@ -1329,6 +1332,39 @@ html.embed body::before{display:none}
         </div>
       </article>
 
+      <article class="case" id="p-trunk">
+        <header class="case-h">
+          <span class="path">~/projects/smart-trunk</span>
+          <h3>Smart Trunk <small>(FPGA, VHDL)</small></h3>
+          <p class="case-one">A hands-free car trunk on the DE10-Lite FPGA board. Stand behind the unlocked car and the trunk opens by itself; walk away and it closes. Lock the car and it stays shut. Written in VHDL for Digital System Design.</p>
+          <div class="case-meta"><span>Team of five</span><span>CSEN 605 · Digital System Design · GUC</span><span>Private repo · code on request</span></div>
+        </header>
+        <div class="case-media">
+          <div class="bf"><div class="bf-h"><i></i><i></i><i></i><span class="bf-url">DE10-Lite · live demo</span></div>
+            <video class="gm-vid" src="projects/dsd/demo.mp4" poster="projects/dsd/poster.jpg" controls playsinline preload="none"></video>
+          </div>
+          <p class="case-note">The board running the design: lock and unlock, the trunk opening when someone comes close, the five-second override and the manual close.</p>
+          <div class="bf" style="margin-top:14px"><div class="bf-h"><i></i><i></i><i></i><span class="bf-url">tb_smart_trunk · simulation</span></div>
+            <img src="projects/dsd/waveform.jpg" alt="Simulation waveform and console: every test in the self-checking testbench passes" loading="lazy" style="display:block;width:100%;height:auto">
+          </div>
+          <p class="case-note">The self-checking testbench: every scenario passes, and the servo pulse widths measure exactly as designed.</p>
+        </div>
+        <div class="case-body">
+          <section><h4>What it does</h4><ul>
+            <li>An infrared sensor (KY-032) watches for a person behind the car. Unlocked plus someone close: a servo opens the trunk.</li>
+            <li>Nobody there for a second: the trunk closes again. A lock switch blocks automatic opening, and the seven-segment display reads CLOSEd or OPEn.</li>
+            <li>Two buttons for manual control: hold one for five seconds to override and open even when locked, press the other to close at any time.</li>
+            <li>Red LEDs show locked, trunk open and person detected. Locking never moves the trunk, and the trunk never changes the lock.</li>
+          </ul></section>
+          <section><h4>Under the hood</h4><ul>
+            <li>A controller with a fixed priority: manual close, then auto-close, then the five-second override, then auto-open.</li>
+            <li>Every input passes through a two-flip-flop synchronizer so nothing goes metastable.</li>
+            <li>A 50 Hz servo PWM generator built from the 50 MHz clock, updated only at the period boundary so the servo never twitches.</li>
+            <li>A self-checking testbench that scales time down and measures every servo pulse, so a wrong result fails loudly.</li>
+          </ul></section>
+          <section><h4>How it's built</h4><div class="tags"><span>VHDL</span><span>Intel MAX 10 FPGA</span><span>DE10-Lite</span><span>Quartus Prime</span><span>Servo PWM</span><span>KY-032 IR sensor</span><span>Testbench</span></div></section>
+        </div>
+      </article>
       <article class="case" id="p-lanes">
         <header class="case-h">
           <span class="path">~/projects/computer-graphics-project</span>

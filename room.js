@@ -20,12 +20,12 @@ const small = () => section.clientWidth < 700;
 
 let renderer;
 try {
-  renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
+  renderer = new THREE.WebGLRenderer({ canvas, antialias: !coarse, powerPreference: 'high-performance' });
 } catch (e) {
   hint.textContent = 'Pick a portfolio below';
   throw e;
 }
-const MAX_DPR = Math.min(devicePixelRatio, coarse ? 1.5 : 2);   // sharp on Retina; lowered on the fly only while the frame rate suffers
+const MAX_DPR = Math.min(devicePixelRatio, coarse ? 1.25 : 2);   // sharp on Retina; lowered on the fly only while the frame rate suffers
 let dpr = Math.min(MAX_DPR, 1.5); renderer.setPixelRatio(dpr);
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
 renderer.toneMappingExposure = 1.55;
@@ -1387,8 +1387,11 @@ function homePose(o = orb) {
     return { pos, tgt: camFocus.tgt.clone() };
   }
   const aspect = camera.aspect, v = THREE.MathUtils.degToRad(camera.fov), tanH = Math.tan(v / 2);
-  const tgt = new THREE.Vector3(0.12, 1.08, -0.15);
-  const d = Math.max(1.5 / tanH, 0.95 / (tanH * aspect), 2.3) * o.zoom;
+  const phone = aspect < 0.8;
+  const tgt = new THREE.Vector3(phone ? 0.67 : 0.12, phone ? 1.4 : 1.08, -0.15);
+  // portrait phones: pull back far enough that the whole room (shelf, camera, both chairs) fits the width
+  const halfW = phone ? 3.4 : 0.95;
+  const d = Math.max(1.5 / tanH, halfW / (tanH * aspect), 2.3) * o.zoom;
   sph.setFromVector3(new THREE.Vector3(-0.2, 0.42, 1).normalize());
   sph.theta += o.yaw; sph.phi = THREE.MathUtils.clamp(sph.phi - o.pitch, 0.75, 1.5);
   const pos = tgt.clone().add(new THREE.Vector3().setFromSpherical(sph).multiplyScalar(d));
@@ -1719,7 +1722,12 @@ const proj = (obj, out, dy = 0) => {
   return out;
 };
 const pt = {};
-function place(el, obj, dy) { proj(obj, pt, dy); el.style.transform = 'translate(' + pt.x.toFixed(1) + 'px,' + pt.y.toFixed(1) + 'px)'; el.style.visibility = pt.vis ? '' : 'hidden'; }
+function place(el, obj, dy) {
+  proj(obj, pt, dy);
+  const x = Math.round(pt.x), y = Math.round(pt.y), v = pt.vis ? '' : 'hidden';
+  if (el._x !== x || el._y !== y) { el._x = x; el._y = y; el.style.transform = 'translate3d(' + x + 'px,' + y + 'px,0)'; }
+  if (el._v !== v) { el._v = v; el.style.visibility = v; }
+}
 monitors.forEach(m => { const a = new THREE.Object3D(); a.position.set(0, SH / 2 + 0.06, 0.02); m.group.add(a); m.anchor = a; });
 
 function tick(now) {
@@ -1733,9 +1741,9 @@ function tick(now) {
   perfT += dt; perfN++;
   if (perfN === 45) {
     const ft = perfT / perfN; perfT = 0; perfN = 0;
-    if (close) setDpr(ft > 1 / 28 ? dpr - 0.25 : MAX_DPR);
+    if (close) setDpr(ft > 1 / 28 ? dpr - 0.25 : coarse ? dpr : MAX_DPR);
     else if (ft > 1 / 50) setDpr(dpr - 0.25);
-    else if (ft < 1 / 58) setDpr(dpr + 0.25);
+    else if (ft < 1 / 58 && !coarse) setDpr(dpr + 0.25);
   }
   const still = view && !fly;
   if (!started) { started = true; hint.textContent = coarse ? 'Drag to look around · tap a screen' : 'Drag to look around · scroll to zoom · click a screen'; if (!reduce) { const p = homePose(); pose.pos.copy(p.pos).add(new THREE.Vector3(0.6, 0.5, 1.6)); pose.tgt.copy(p.tgt); flyTo(p, 2400); } }
@@ -1759,7 +1767,8 @@ function tick(now) {
     const target = m.hot ? 0.86 : 0.74; m.screenMat.color.setScalar(THREE.MathUtils.lerp(m.screenMat.color.r, target, 0.15));
     const s = THREE.MathUtils.lerp(m.group.scale.x, m.hot ? 1.035 : 1, 0.15); m.group.scale.setScalar(s);
   });
-  if (frame % 3 === 0 && !(view && view.type === 'shelf')) { const m = monitors[(frame / 3) % monitors.length]; if (!(still && view.type === 'screen' && view.m === m)) { m.draw(m.tex.ctx, t); m.tex.t.needsUpdate = true; } }
+  const every = coarse ? 6 : 3;
+  if (frame % every === 0 && !(view && view.type === 'shelf')) { const m = monitors[(frame / every) % monitors.length]; if (!(still && view.type === 'screen' && view.m === m)) { m.draw(m.tex.ctx, t); m.tex.t.needsUpdate = true; } }
   const fr = k => 1 - Math.pow(1 - k, dt * 60);   // frame-rate independent smoothing
   pegTags.forEach(p => {
     if (p.held) {
