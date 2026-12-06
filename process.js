@@ -550,7 +550,80 @@
     }
   };
 
-  const CASES = [SHOBEIR, BEFIT, EVERGOLD, MSI, HD];
+  /* ============ CASE 6: Paragon Next Gen internship ============ */
+  const NEXTGEN = {
+    tab: "Paragon Next Gen interns",
+    lead: "Paragon's Next Gen internship: two weeks, every department, then one choice. I helped build the program and turned it into a three-part series, told like a story with a cliffhanger at the end of every part.",
+    calNote: "One part per stage of the program: before day one, after the rotation week, and after the final week. Tap a piece to jump to it.",
+    client: "Paragon Developments · People & Culture", img: "projects/interns/", ext: ".jpg",
+    period: "Employer-branding series · 3 parts",
+    files: { ep1: "p-ep1", ep2: "p-ep2", ep3: "p-ep3" },
+    brief: {
+      ask: [
+        "The interns arrive tomorrow: cover the whole program in content.",
+        "Show Paragon's culture and every department, and attract future interns and talent.",
+        "Keep it authentic and fun, not a corporate recap.",
+        "Run Marketing's rotation day so interns actually want to choose Marketing."
+      ],
+      notes: [
+        ["The program", "Week one: an orientation day in every department. Week two: each intern picks one department and works on real tasks there."],
+        ["Real tasks", "Engineering drew real drawings, Marketing built a campaign and content, People & Culture screened CVs, Sales learned to sell, Finance learned the numbers."],
+        ["People & Culture day", "Culture mapping, a spaghetti tower with hidden roles, the moonwalking-bear awareness test, and a case study where interns interview two role-played candidates."],
+        ["Marketing day", "Guess-the-role game, a build-a-campaign competition, a behind-the-scenes tour and a 30-second reel challenge."],
+        ["Content pillars", "Intern reactions, department culture, behind the scenes, people of Paragon."]
+      ]
+    },
+    strategy: {
+      line: ["Two weeks,", "told like a series."],
+      why: "An internship recap is something people scroll past. So the program is told as a three-part story: a relatable panic to open, a week of rotations that ends on a cliffhanger, and a final part that loops back to the start. Each part ends by asking you to watch the next, and the interns' own voices carry the proof.",
+      pillars: [["The Setup", "Why every intern sees every department."], ["The Rotation", "A week of real tasks, ending on a question."], ["The Choice", "Who picked what, and what they took away."]],
+      channels: ["Instagram Reels", "TikTok", "Paragon's employer brand"]
+    },
+    campaigns: [
+      { id: "series", name: "Next Gen: the series", tag: "Employer branding", color: "#6FB7A8", when: "Across the program",
+        goal: "Turn a two-week internship into a story people follow to the end.", job: "Watch-through and part-to-part follow",
+        serves: "The whole strategy: three parts, each ending on a reason to watch the next." }
+    ],
+    timeline: { label: "Before day 1 → end of week 2", items: [["Before day 1", ["ep1"]], ["End of week 1", ["ep2"]], ["End of week 2", ["ep3"]]] },
+    order: ["ep1", "ep2", "ep3"],
+    pieces: {
+      ep1: { c: "series", title: "The interns are coming tomorrow", format: "Reel · part 1", date: "Before day 1",
+        hook: "“Eyad, Eyad, the interns are coming tomorrow. Is the content plan ready? There's no time.”",
+        concept: "Someone from People & Culture rushes to my desk: the interns arrive tomorrow and there's no plan. Black-and-white panic, a POV walk through the office, then the plan takes shape: interns from different majors, an orientation in every department. A finger snap asks the real question, why they all go through every department, and Mostafa answers it.",
+        why: "Opening on a relatable panic turns an HR program into a story, and the question sets up the rest of the series.",
+        target: "Gets people to follow the series from part 1.",
+        shoot: { kind: "handheld", rows: [["Scene 1", "Two-shot at my desk: someone from People & Culture walks in with the news."], ["Scene 2", "Black and white, hands on my head."], ["Scene 3", "POV: I walk the office toward the camera, “what do I do, what do I do”."], ["Scene 4–5", "Me writing the plan, then a low angle and a finger snap for the question."], ["Scene 6", "Mostafa, seated on the orange sofa, explains why interns rotate through every department."], ["Out", "The first orientation in the meeting room."]] },
+        frames: [["ep1", "The news"], ["i1-bw", "Black-and-white panic"], ["i1-pov", "POV walk"], ["i1-mostafa", "Mostafa explains"]],
+        palette: ["#1B1B1E", "#E9E6E1", "#D9773A", "#6FB7A8"], mood: ["relatable", "panic", "funny", "setup"],
+        cols: ["Scene", "Picture", "Voice-over (as scripted)"],
+        script: [["1", "People & Culture comes to my desk", "Eyad Eyad, fy interns gayen bokra, gahez el content plan? Mafesh w2t"], ["2", "Hands on my head, black and white", "—"], ["3", "POV walk through the office", "A3ml eh, a3ml eh"], ["4", "Interns footage", "Interns, bydrso t5asosat mo5tlfa, hyt3mlhom orientation le kol department"], ["5", "Low angle, finger snap", "Tb leh kolhom hy3do 3la kol department?"], ["6", "Mostafa answers", "Why every intern sees every department"]],
+        video: "ep1", poster: "ep1", stats: [] },
+      ep2: { c: "series", title: "Let me tell you how we got here", format: "Reel · part 2", date: "End of week 1",
+        hook: "“Let me tell you how we got here.”",
+        concept: "The first week, fast: sessions in every department, then real tasks. Engineering drew real drawings, Marketing built a campaign, People & Culture screened CVs, Sales learned to sell, Finance learned the hard part. It ends with each intern walking off to the department they chose, and a cliffhanger: “Guess where you're going? Wait for part 3.”",
+        why: "Real tasks are the proof that this isn't a tour, and ending on the choice makes part 3 a must-watch.",
+        target: "Carries viewers from part 1 to part 3.",
+        shoot: { kind: "handheld", rows: [["Sessions", "Handheld wide shots in the meeting rooms while each department presents."], ["Tasks", "Close shots of interns working, matched to each line of the voice-over."], ["Me", "Selfie-style talking to camera between the sessions."], ["Interviews", "A word from each intern."], ["The hook", "Each intern walking off to their chosen department."]] },
+        frames: [["ep2", "Orientation sessions"], ["i2-session", "Departments present"], ["i2-present", "Real tasks"], ["i2-wall", "Paragon"]],
+        palette: ["#F2F0EC", "#2F3A2F", "#6FB7A8", "#D9773A"], mood: ["fast", "busy", "real tasks", "cliffhanger"],
+        cols: ["Scene", "Picture", "Voice-over (as scripted)"],
+        script: [["1", "Interns eating, arguing, anything unexpected", "T3ala 2a2olk ehna wslna le henna ezay"], ["2", "Footage of the sessions", "B3d ma 3ado 3la kol department w et3almo kteer 3n kol magal"], ["3", "Tasks in each department", "Engineering rasamo rasm handasy, marketing 3amalo campaign w content, people and culture 3amlo cv screening, sales 3erfo ybe3o, finance… w fhmo ahm 7aga: communication"], ["4", "Interviews", "A word from each intern"], ["5", "Each one walks to their chosen department", "Estno ento rayhen feen, wait for part 3"]],
+        video: "ep2", poster: "ep2", stats: [] },
+      ep3: { c: "series", title: "And that's the program", format: "Reel · part 3", date: "End of week 2",
+        hook: "“After seeing every department, each one had a hard choice to make.”",
+        concept: "The second week: each intern picks a department, gets real tasks from that team, and settles into Paragon's way of working. Short interviews with questions on screen, then the certificates on the last day. The ending loops straight back to the opening scene of part 1: here we go again.",
+        why: "The interns' own words close the story, and the loop ending makes the series rewatchable.",
+        target: "Testimonials that attract the next round of interns.",
+        shoot: { kind: "handheld", rows: [["Me", "At my desk, telling the story to camera."], ["Interviews", "Seated in the Rawda meeting room, one question at a time on screen: expectations, the journey, what they learned, first-day impressions."], ["Tasks", "Interns working with their chosen teams."], ["Certificates", "Each intern holding their certificate, with one or two sentences."], ["The loop", "Ends on part 1's opening scene: someone from People & Culture walks in again."]] },
+        frames: [["i3-talk", "Telling the story"], ["i3-int1", "Interviews"], ["i3-tasks", "Working with their team"], ["ep3", "Certificate day"]],
+        palette: ["#F2F0EC", "#1B1B1E", "#6FB7A8", "#C9A96E"], mood: ["honest", "proud", "testimonial", "loop"],
+        cols: ["Scene", "Picture", "Voice-over (as scripted)"],
+        script: [["1", "At my desk", "B3d ma shafo kol el departments… kol wahed kan lazem y3ml e5tyar s3b: y5taro 3ayzen ykmlo fy anhy department"], ["2", "Working on tasks", "El tasks bd2t ttwaz3 3la kol wa7ed mn el department el e5tarha w bd2 el gd"], ["3", "Interviews, question on screen", "What have you learned? What was your first day like?"], ["4", "Interns footage", "Youm wra el tany byt3lmo aktr w bynbsto fy el environment bta3 Paragon"], ["5", "Certificates, one or two sentences each", "L7d a5er youm a5ado el certificates"], ["6", "Loop to part 1, scene 1", "W kda yb2a el program 5eles… here we go again"]],
+        video: "ep3", poster: "ep3", stats: [] }
+    }
+  };
+
+  const CASES = [SHOBEIR, BEFIT, EVERGOLD, MSI, NEXTGEN, HD];
   let DATA = CASES[0];
 
   const $ = (s, r = document) => r.querySelector(s);
