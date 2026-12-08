@@ -2113,9 +2113,12 @@ if(renderer){
 </script>
 <script type="module">if (!document.documentElement.classList.contains('embed')) import('./room.js');</script>
 
-<script>
-  window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+<!-- Vercel Web Analytics -->
+<script type="module">
+  import { inject } from 'https://esm.sh/@vercel/analytics@2.0.1';
+  inject();
 </script>
+
 <script defer src="/_vercel/insights/script.js"></script>
 
 </body>
