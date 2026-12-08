@@ -1,0 +1,23 @@
+{
+  "name": "primary",
+  "version": "1.0.0",
+  "description": "An interactive single-page portfolio that switches its whole identity between three modes: **Video Editing**, **Content Creation** and **Software Engineering**. Each mode has its own color system, typography and an animated way of visualizing skills.",
+  "main": "journal.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Eyadzein32/eyad-portfolio.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/Eyadzein32/eyad-portfolio/issues"
+  },
+  "homepage": "https://github.com/Eyadzein32/eyad-portfolio#readme",
+  "dependencies": {
+    "@vercel/analytics": "^2.0.1"
+  }
+}
