@@ -1,56 +1,48 @@
-# Eyad Zein — Portfolio
+# Eyad Zein: Portfolio
 
-An interactive single-page portfolio that switches its whole identity between three modes: **Video Editing**, **Content Creation** and **Software Engineering**. Each mode has its own color system, typography and an animated way of visualizing skills.
+My portfolio is a 3D room you can look around. Each of the three monitors on the desk opens a different side of my work: code, video editing and content creation.
 
-Built with plain **HTML, CSS and JavaScript**: no framework, no build step, no dependencies.
+[![The 3D room, with a monitor for each portfolio](docs/room.jpg)](https://eyadzein.vercel.app)
 
-## Features
+**[Visit eyadzein.vercel.app](https://eyadzein.vercel.app)**
 
-- **Three modes in one page.** A segmented switcher swaps theme tokens, content and layout, with a full-screen wipe transition between modes.
-- **Deep links per mode.** Hash-based routing (`#video`, `#content`, `#dev`) means each audience can be sent straight to the right mode, and the browser back button works.
-- **Animated skill visualizations, one per mode:**
-  - **Video:** skills laid out as clips on an NLE-style timeline, with a looping playhead driven by `requestAnimationFrame`, a live SMPTE-style timecode (`HH:MM:SS:FF` at 25 fps) and a readout panel for the clips under the playhead.
-  - **Content:** Instagram-style story rings drawn in SVG (`stroke-dashoffset` progress), plus an auto-advancing story viewer with segmented progress bars and tap-to-navigate.
-  - **Code:** a typewriter terminal intro and `skills --list` output rendered as text progress bars with eased count-up.
-- **Before/after slider** using `clip-path` and a native range input, so it works with mouse, touch and keyboard.
-- **Pointer-tracked glow** on project cards using CSS custom properties.
-- **Responsive** from 320px phones up to wide desktops, with safe-area insets for notched devices.
-- **Accessible:** ARIA tab roles on the mode switcher, visible focus states, and full support for `prefers-reduced-motion`.
+| Code | Content creation |
+| --- | --- |
+| [![Code page with a terminal intro and skills list](docs/code.jpg)](https://eyadzein.vercel.app/#dev) | [![Content page with brand case studies](docs/content.jpg)](https://eyadzein.vercel.app/#content) |
 
-## Tech
+## What's inside
 
-| Area | Approach |
-|---|---|
-| Markup | Semantic HTML5 |
-| Styling | CSS custom properties as design tokens, Grid/Flexbox, `color-mix()`, `clip-path`, keyframe animations |
-| Behavior | Vanilla JavaScript (ES2020), `requestAnimationFrame` loops, hash routing |
-| Graphics | Inline SVG with gradients |
-| Fonts | Google Fonts (Big Shoulders Display, Bricolage Grotesque, Instrument Sans, JetBrains Mono) |
-| Hosting | Vercel (static) |
+- **The room:** a three.js scene you can drag, zoom and click. The character leaves the desk to sit elsewhere and play guitar.
+- **Three portfolios in one page:** each has its own colours, type and layout, and its own link: [`#dev`](https://eyadzein.vercel.app/#dev), [`#video`](https://eyadzein.vercel.app/#video) and [`#content`](https://eyadzein.vercel.app/#content).
+- **Case studies:** brand campaigns from the brief to the final posts, with the idea, the shoot plan, the script and the result.
+- **The journal:** a two-page book. Drag a page to turn it.
+- **The desk player:** an original synthwave loop generated live with the Web Audio API, with no audio files.
+- **Phones and accessibility:** the room has its own phone version, and animations respect the reduced-motion setting.
 
-## Project structure
+## How it's built
 
-```
-eyad-portfolio/
-├── index.html   # markup, styles and scripts for all three modes
-├── README.md
-└── LICENSE
-```
+Plain HTML, CSS and JavaScript with [three.js](https://threejs.org). No framework and no build step.
 
-Skill data lives in plain arrays near the bottom of `index.html` (`VIDEO_SKILLS`, `CONTENT_SKILLS`, `DEV_SKILLS`, `STACK`). The timeline, rings and terminal bars are all generated from them, so updating a skill is a one-line change.
+| File | Role |
+| --- | --- |
+| `index.html` | Page structure, the three portfolios, themes and routing |
+| `room.js` | The 3D room |
+| `journal.js`, `journal.css` | The journal |
+| `music.js` | The desk player |
+| `process.js`, `process.css` | Content case studies |
+| `purpose.js` | The strategy notes shown in the case studies |
+| `projects/`, `brands/` | Videos, screenshots and brand logos |
 
-## Run locally
-
-No install needed. Open `index.html` in a browser, or serve the folder:
+## Run it locally
 
 ```bash
 npx serve .
 ```
 
-## Deployment
+Then open the address it prints. The 3D room loads as a JavaScript module, so opening `index.html` directly from disk won't show it.
 
-The site is deployed on Vercel as a static project. Every push to `main` triggers a new production deployment.
+Every push to `main` is deployed by Vercel.
 
 ## License
 
-MIT © Eyad Zein
+The code is under the [MIT License](LICENSE). Videos, photos and brand logos belong to their owners and aren't covered by it.
